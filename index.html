@@ -87,15 +87,15 @@ button:disabled{opacity:.55;cursor:default}[inert]{opacity:.5}
 #caja p{margin:0 0 14px}
 #caja .fila{flex-wrap:wrap}
 #clis{max-height:42vh;overflow-y:auto}
-/* mandos del móvil: dos zonas amplias; el dibujo aparece bajo el pulgar y vuelve a su sitio al soltar */
+/* mandos del móvil: dos zonas amplias; el dibujo está siempre en el mismo sitio */
 #tactil{position:absolute;inset:0;display:none}.tac .corre #tactil{display:block}
 .zona{position:absolute;top:0;bottom:0;width:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#zgiro{left:0}#zfre{right:0}
-.mando{position:absolute;pointer-events:none;background:#14161959;border:2px solid #eceae64d;color:#eceae6;opacity:.8;transition:opacity .15s}
-.zona.on .mando{opacity:1;border-color:#eceae6a6}
-#zgiro .mando{width:132px;height:132px;border-radius:50%;left:calc(26px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom))}
-#zgiro .mando i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#1a1c1fd9;border:2px solid #eceae6b3}#zgiro.on .mando i{border-color:var(--rojo)}
+.mando{position:absolute;pointer-events:none;background:#14161940;border:2px solid #eceae640;color:#eceae6;opacity:.7;transition:opacity .15s}
+.zona.on .mando{opacity:.85;border-color:#eceae6a6}
+#zgiro .mando{width:132px;height:132px;border-radius:50%;left:calc(18px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom))}
+#zgiro .mando i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#1a1c1f99;border:2px solid #eceae699}#zgiro.on .mando i{border-color:var(--rojo)}
 #zgiro .mando svg{position:absolute;inset:0;width:100%;height:100%}#zgiro .mando i svg{padding:7px}
-#zfre .mando{width:104px;height:104px;border-radius:22px;right:calc(26px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));display:grid;place-content:center;justify-items:center;gap:3px;font:700 20px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}#zfre .mando svg{width:46px;height:40px}
+#zfre .mando{width:104px;height:104px;border-radius:22px;right:calc(18px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:grid;place-content:center;justify-items:center;gap:3px;font:700 20px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}#zfre .mando svg{width:46px;height:40px}
 #zfre.on .mando{background:#c8402ce6;border-color:#fff;transform:scale(.95)}
 .pista_{position:absolute;bottom:calc(168px + env(safe-area-inset-bottom));max-width:44vw;padding:6px 12px;border-radius:8px;background:#1a1c1fe6;font:600 18px/1.2 "Barlow Condensed","Arial Narrow",Arial,sans-serif;pointer-events:none}#zgiro .pista_{left:calc(22px + env(safe-area-inset-left))}#zfre .pista_{right:calc(22px + env(safe-area-inset-right));text-align:right}#tactil:not(.ensena) .pista_{display:none}@media(max-height:350px){.pista_{bottom:calc(150px + env(safe-area-inset-bottom));font-size:16px}}
 #gira{position:absolute;inset:0;z-index:3;background:#1a1c1ff2;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px}#gira b{font-size:30px;line-height:1.1}#gira svg{width:84px;height:84px;fill:none;stroke:var(--rojo);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
@@ -129,7 +129,7 @@ button:disabled{opacity:.55;cursor:default}[inert]{opacity:.5}
 .tac .dep i{width:38px;height:13px;margin-left:5px}.tac .dep svg{margin-left:0}.tac #bpausa{font-size:17px;padding:4px 14px;min-height:40px}
 .tac #aviso{font-size:21px;top:5%;padding:5px 14px}.tac #luces{top:5%;padding:8px 12px}.tac #luces i{width:30px;height:30px}
 .tac .hud>div{flex:none}
-@media(max-width:640px){.tac .hud{gap:0 11px}.tac .hud div>span{display:none}}@media(max-width:480px){.tac .hud{justify-content:space-between}.tac .hud b{font-size:20px}.tac #ddan,.tac .hud div:nth-child(3){display:none}}
+@media(max-width:359px){.tac .hud{padding:4px 6px!important;gap:0 5px!important}.tac .hud b{font-size:16px!important}.tac .hud button{font-size:14px;padding:5px 7px}}@media(max-width:820px){.tac .hud{gap:0 11px}.tac .hud div>span{display:none}}@media(max-width:480px){.tac .hud{justify-content:space-between}.tac .hud b{font-size:20px}.tac #ddan,.tac .hud div:nth-child(3){display:none}}
 @media(max-height:520px) and (orientation:landscape){
  #app:not(.corre){height:100dvh;grid-template:minmax(0,1fr)/minmax(0,.62fr) minmax(0,1fr)}#app:not(.corre) #pista{height:auto}
  #menu{overflow-y:auto;padding:10px calc(14px + env(safe-area-inset-right)) 10px 14px;gap:12px;overscroll-behavior:contain}
@@ -847,10 +847,15 @@ document.addEventListener('visibilitychange',()=>{if(au)document.hidden?au.x.sus
 
 /* ---------- Pintar ---------- */
 const cv=$('c'),g=cv.getContext('2d');let cw=1,ch=1,dpr=1;
-function talla(){const r=$('pista').getBoundingClientRect();dpr=Math.min(1.5,devicePixelRatio||1);cw=r.width;ch=r.height;cv.width=cw*dpr;cv.height=ch*dpr;if(P)fijar()}
-const deCerca=()=>op.encima&&modo!='menu',todo=()=>Math.min(cw/(W+10),ch/(H+10));
+// en el móvil, el rectángulo que dejan libre los mandos y el plano pequeño; en el ordenador, toda la ventana
+let marco={x:0,y:0,w:1,h:1};
+function mideMarco(){marco={x:0,y:0,w:cw,h:ch};if(!tactil||modo=='menu'||!cw)return;const r=$('pista').getBoundingClientRect(),a=$('zgiro').querySelector('.mando').getBoundingClientRect(),b=$('zfre').querySelector('.mando').getBoundingClientRect(),A=12;if(!a.width)return;
+ const alto=Math.min(a.top,b.top)-r.top-A,ancho=b.left-a.right-2*A;
+ if(ancho>=230)marco={x:a.right-r.left+A,y:0,w:ancho,h:ch};else{const y=op.encima?Math.min(150,cw*.3,ch*.42*W/H)*H/W+20:0;marco={x:0,y,w:cw,h:Math.max(120,alto-y)}}}
+function talla(){const r=$('pista').getBoundingClientRect();dpr=Math.min(1.5,devicePixelRatio||1);cw=r.width;ch=r.height;cv.width=cw*dpr;cv.height=ch*dpr;if(P){mideMarco();fijar()}}
+const deCerca=()=>op.encima&&modo!='menu',todo=()=>Math.min(marco.w/(W+10),marco.h/(H+10)),dx=()=>marco.x+marco.w/2-cw/2,dy=()=>marco.y+marco.h/2-ch/2;
 // el circuito entero se dibuja una sola vez al tamaño de la ventana; de cerca se mueve la capa grande
-function fijar(){const f=$('fijo'),c=deCerca();$('capa').hidden=!c;f.hidden=c;$('pista').style.background=P.bg;if(!c){f.width=cw*dpr;f.height=ch*dpr;const h=f.getContext('2d'),e=todo()*dpr;h.setTransform(e,0,0,e,f.width/2-W/2*e,f.height/2-H/2*e);h.imageSmoothingQuality='high';h.drawImage(P.fondo,-PX,-PY,W+2*PX,H+2*PY)}pintar(true)}
+function fijar(){const f=$('fijo'),c=deCerca();$('capa').hidden=!c;f.hidden=c;$('pista').style.background=P.bg;if(!c){f.width=cw*dpr;f.height=ch*dpr;const h=f.getContext('2d'),e=todo()*dpr;h.setTransform(e,0,0,e,f.width/2+dx()*dpr-W/2*e,f.height/2+dy()*dpr-H/2*e);h.imageSmoothingQuality='high';h.drawImage(P.fondo,-PX,-PY,W+2*PX,H+2*PY)}pintar(true)}
 // --- gradas: el público se dibuja una vez en láminas de 4 posturas para 4 grados de ánimo; en cada grado se levantan unas pocas personas más
 const GW=312,GH=84,GE=1.5,publico=[],telas={},pancartas={};
 function lamGente(v){if(publico[v])return publico[v];const c=lienzo(GW*GE*4,GH*GE*4),h=c.getContext('2d'),ropa=['#ebebe6','#c23b30','#2f68b0','#e0b73a','#2f8f80','#24272b','#d9702c','#8db7d1','#7d55a6','#d78ba3'],piel=['#f0c9a4','#d9a577','#b07a4e','#7c5233','#543621'],pelo=['#2a1f19','#4b3423','#8a6239','#c9a25a','#1b1a1c','#8c8c8c'],moda=[[1,0],[2,0],[3,4],[6,5]][v];let q=v*977+31;const z=()=>(q=q*16807%2147483647)/2147483647;const P_=[];
@@ -917,9 +922,11 @@ function banderazo(){if(yo.fin==null||modo!='corre')return;const t=reloj-yo.fin;
 let zb=1,dtp=.016;const mira2={x:0,y:0};
 function pintar(ya){
  const cerca=deCerca();{const o=calmo||!yo.humano?1:yo.box=='para'?2.8:yo.box=='entra'?1.5:1;zb=ya?1:zb+(o-zb)*(1-Math.exp(-3.2*dtp))}
- zoom=cerca?Math.max(todo()*1.25,clamp(Math.min(cw,ch)/780,tactil?.56:.62,1.4))*zb:todo();let tx=W/2,ty=H/2;
- if(cerca){const q=ya?1:1-Math.exp(-3*dtp);mira2.x+=(yo.vx*.46-mira2.x)*q;mira2.y+=(yo.vy*.46-mira2.y)*q;tx=yo.x+mira2.x;ty=yo.y+mira2.y;const mx=cw/2/zoom,my=ch/2/zoom,lx=W/2+PX-mx,ly=H/2+PY-my;tx=lx>0?clamp(tx,W/2-lx,W/2+lx):W/2;ty=ly>0?clamp(ty,H/2-ly,H/2+ly):H/2}
+ zoom=cerca?Math.max(Math.min(cw/(W+10),ch/(H+10))*1.25,clamp(Math.min(cw,ch)/780,tactil?.56:.62,1.4))*zb:todo();let tx=W/2-dx()/zoom,ty=H/2-dy()/zoom;
+ if(cerca){const q=ya?1:1-Math.exp(-3*dtp);mira2.x+=(yo.vx*.46-mira2.x)*q;mira2.y+=(yo.vy*.46-mira2.y)*q;tx=yo.x+mira2.x-dx()/zoom;ty=yo.y+mira2.y-dy()/zoom;const mx=cw/2/zoom,my=ch/2/zoom,lx=W/2+PX-mx,ly=H/2+PY-my;tx=lx>0?clamp(tx,W/2-lx,W/2+lx):W/2;ty=ly>0?clamp(ty,H/2-ly,H/2+ly):H/2}
  const s=ya||!cerca?1:1-Math.exp(-16*dtp);cam.x+=(tx-cam.x)*s;cam.y+=(ty-cam.y)*s;
+ // aunque la cámara tope con el borde del mapa, el coche se queda en la zona libre
+ if(cerca&&tactil&&yo.humano){const m=30*Math.max(1,zoom),q=(p,c,lado,ini,lar)=>clamp(c,p+(lado/2-(ini+lar-m))/zoom,p+(lado/2-(ini+m))/zoom);cam.x=q(yo.x,cam.x,cw,marco.x,marco.w);cam.y=q(yo.y,cam.y,ch,marco.y,marco.h)}
  const e=zoom*dpr;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(e,0,0,e,cv.width/2-cam.x*e,cv.height/2-cam.y*e);
  if(cerca)$('capa').style.transform=`translate3d(${cw/2-(cam.x+PX)*zoom}px,${ch/2-(cam.y+PY)*zoom}px,0) scale(${zoom/P.fe})`;
  pintaGradas();
@@ -1038,7 +1045,7 @@ function acabar(){apuntaLlegada();if(car)car.visto=true;$('aviso').hidden=true;c
  pitido(660,.3);setTimeout(()=>{if(modo=='corre'&&yo.fin){if(enGira)cierraCarrera();$('caja').hidden=false;visto=false;tabla();(car||enGira?$('bmenu'):$('botra')).focus()}},1700)}
 $('bfull').hidden=!document.fullscreenEnabled;$('bfull').onclick=e=>{e.currentTarget.blur();(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{$('bfull').hidden=true})};document.addEventListener('fullscreenchange',()=>$('bfull').textContent=document.fullscreenElement?tr('reducir'):tr('ampliar'));
 $('ya').onclick=$('botra').onclick=()=>{if(enGira){correGira(metaViva);return}if(sala?.rapida){dejar();buscaRapida();return}if(!sala&&op.vista=='azar'&&modo=='menu'){buscaRapida();return}apaisar();sala?lanzar():salir()};$('bmenu').onclick=volver;$('bseguir').onclick=()=>pausa(false);$('bpausa').onclick=()=>pausa(true);
-const son=()=>{op.sonido=!op.sonido;guarda();sonar();menuPinta()},vis=()=>{op.encima=!op.encima;guarda();menuPinta();fijar()};
+const son=()=>{op.sonido=!op.sonido;guarda();sonar();menuPinta()},vis=()=>{op.encima=!op.encima;guarda();menuPinta();mideMarco();fijar()};
 $('bson').onclick=e=>{son();e.currentTarget.blur()};$('bvista').onclick=e=>{vis();e.currentTarget.blur()};
 const MAPA={ArrowLeft:'izq',KeyA:'izq',ArrowRight:'der',KeyD:'der',ArrowUp:'ace',KeyW:'ace',ArrowDown:'fre',KeyS:'fre',Space:'fre'};
 addEventListener('keydown',e=>{if(modo=='menu'||e.ctrlKey||e.metaKey||e.altKey)return;const k=MAPA[e.code];
@@ -1048,15 +1055,14 @@ addEventListener('blur',()=>{if(car)sueltaTodo();else pausa(true)});document.add
 // --- móvil: el pulgar izquierdo apunta en la pantalla hacia donde se quiere ir, el coche acelera solo y el derecho frena.
 // No conduce por ti: el coche gira hacia donde apuntas con el mismo giro y el mismo agarre que con las teclas
 let tactil=null,verticalVale=false;
-function ponTactil(si){if(tactil===si)return;tactil=si;document.documentElement.classList.toggle('tac',si);$('pintro').dataset.t=si?'introTactil':'intro';$('pintro').textContent=tr($('pintro').dataset.t);(si?$('cop'):$('bpausa').parentNode).prepend($('bvista'),$('bson'),$('bmus'),$('bfull'));miraGiro()}
-const HUELGO=9,RADIO=44;
-// el centro es el punto donde se apoya el pulgar; si se aleja mucho, el centro lo sigue
-{const z=$('zgiro'),m=z.querySelector('.mando'),b=m.querySelector('i'),dib=b.querySelector('svg');let id=null,X=0,Y=0;
- const pon=()=>{const r=z.getBoundingClientRect();m.style.cssText=`left:${X-r.left-66}px;top:${Y-r.top-66}px;bottom:auto`};
- const mueve=e=>{if(e.pointerId!=id)return;let x=e.clientX-X,y=e.clientY-Y,d=Math.hypot(x,y);if(d>RADIO+14){const k=1-(RADIO+14)/d;X+=x*k;Y+=y*k;x=e.clientX-X;y=e.clientY-Y;d=RADIO+14;pon()}
-  const q=Math.min(1,RADIO/(d||1));b.style.transform=`translate(${x*q}px,${y*q}px)`;if(d>HUELGO){tec.rumbo=Math.atan2(y,x);dib.style.transform=`rotate(${tec.rumbo}rad)`}else tec.rumbo=null};
- z.addEventListener('pointerdown',e=>{e.preventDefault();if(id!=null)return;id=e.pointerId;X=e.clientX;Y=e.clientY;z.classList.add('on');ensena=false;pon();b.style.transform='';try{z.setPointerCapture(id)}catch{}});
- z.addEventListener('pointermove',mueve);suelta1=e=>{if(id==null||e&&e.pointerId!=id)return;id=null;z.classList.remove('on');m.style.cssText=b.style.transform='';tec.rumbo=null};for(const t of['pointerup','pointercancel','lostpointercapture'])z.addEventListener(t,suelta1)}
+function ponTactil(si){if(tactil===si)return;tactil=si;document.documentElement.classList.toggle('tac',si);$('pintro').dataset.t=si?'introTactil':'intro';$('pintro').textContent=tr($('pintro').dataset.t);(si?$('cop'):$('bpausa').parentNode).prepend($('bvista'),$('bson'),$('bmus'),$('bfull'));miraGiro();if(P)talla()}
+const HUELGO=12,RADIO=42;
+// el mando no se mueve de su sitio: el rumbo va de su centro al dedo, aunque el dedo caiga fuera del dibujo
+{const z=$('zgiro'),m=z.querySelector('.mando'),b=m.querySelector('i'),dib=b.querySelector('svg');let id=null;
+ const mueve=e=>{if(e.pointerId!=id)return;const r=m.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y),q=Math.min(1,RADIO/(d||1));
+  b.style.transform=`translate(${x*q}px,${y*q}px)`;if(d>HUELGO){tec.rumbo=Math.atan2(y,x);dib.style.transform=`rotate(${tec.rumbo}rad)`}else tec.rumbo=null};
+ z.addEventListener('pointerdown',e=>{e.preventDefault();if(id!=null)return;id=e.pointerId;z.classList.add('on');ensena=false;mueve(e);try{z.setPointerCapture(id)}catch{}});
+ z.addEventListener('pointermove',mueve);suelta1=e=>{if(id==null||e&&e.pointerId!=id)return;id=null;z.classList.remove('on');b.style.transform='';tec.rumbo=null};for(const t of['pointerup','pointercancel','lostpointercapture'])z.addEventListener(t,suelta1)}
 // freno: vale tocar en cualquier punto de la mitad derecha
 {const z=$('zfre'),dedos=new Set(),pinta=()=>{const si=dedos.size>0;tec.fre=si?1:0;z.classList.toggle('on',si)};
  z.addEventListener('pointerdown',e=>{e.preventDefault();dedos.add(e.pointerId);pinta();try{z.setPointerCapture(e.pointerId);navigator.vibrate?.(12)}catch{}});
