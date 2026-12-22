@@ -3,10 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>Boxbox!</title>
-<meta name="description" content="Boxbox!, juego de carreras visto desde arriba para el navegador. Nueve circuitos, hasta 20 coches, boxes, daños y salas para correr con amigos.">
+<meta name="description" content="Boxbox! is a free top-down racing game for your browser. Nine circuits, 20 cars, pit stops, damage and online rooms to race your friends.">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boxbox!">
+<meta property="og:title" content="Boxbox! Free top-down racing in your browser">
+<meta property="og:description" content="Nine circuits, 20 cars, pit stops, damage and online rooms to race your friends. No download, on computer or phone.">
+<meta property="og:image" content="https://boxboxgame.github.io/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boxbox!: racing cars on the starting straight seen from above, next to a full grandstand">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -195,6 +204,7 @@ const TEXTOS={
  posicion:'Posición|Position|Position|Platz',vuelta:'Vuelta|Lap|Tour|Runde',tiempo:'Tiempo|Time|Temps|Zeit',mejor:'Mejor|Best|Record|Beste',gasolina:'Gasolina|Fuel|Essence|Sprit',neumaticos:'Neumáticos|Tyres|Pneus|Reifen',
  entero:'Ver entero|Full view|Vue entière|Ganze Strecke',cerca:'Ver de cerca|Close view|Vue proche|Nahansicht',silenciar:'Silenciar|Mute|Muet|Ton aus',conSonido:'Con sonido|Sound on|Son activé|Ton an',ampliar:'Ampliar|Full screen|Plein écran|Vollbild',reducir:'Reducir|Exit full screen|Réduire|Verkleinern',pausa:'Pausa|Pause|Pause|Pause',
  repetir:'Repetir carrera|Race again|Recommencer|Noch einmal',cambiar:'Cambiar coche o circuito|Change car or circuit|Changer de voiture ou de circuit|Auto oder Strecke wechseln',seguir:'Seguir|Resume|Reprendre|Weiter',enPausa:'En pausa|Paused|En pause|Pause',
+ anonimo:' Contamos visitas y carreras de forma anónima con GoatCounter: sin cookies y sin guardar tu IP ni tu nombre.| We count visits and races anonymously with GoatCounter: no cookies, and your IP and name are never stored.| Nous comptons les visites et les courses de façon anonyme avec GoatCounter : sans cookies, sans enregistrer votre IP ni votre nom.| Wir zählen Besuche und Rennen anonym mit GoatCounter: ohne Cookies, ohne deine IP oder deinen Namen zu speichern.',
  giraMovil:'Gira el móvil para jugar|Turn your phone to play|Tournez le téléphone pour jouer|Zum Spielen das Handy drehen',asiVale:'Jugar en vertical|Play upright|Jouer à la verticale|Hochkant spielen',
  ayudaTactil:'Pulgar izquierdo: gira a los lados. Pulgar derecho: arriba acelera y abajo frena. Cuanto más deslizas, más fuerte. El carril de boxes sale a la {0}, justo antes de meta, y la parada es automática.|Left thumb: steer sideways. Right thumb: up to accelerate, down to brake. The further you slide, the stronger it is. The pit lane is on the {0}, just before the finish line, and the stop is automatic.|Pouce gauche : tournez sur les côtés. Pouce droit : vers le haut pour accélérer, vers le bas pour freiner. Plus vous glissez, plus c’est fort. La voie des stands est à {0}, juste avant l’arrivée, et l’arrêt est automatique.|Linker Daumen: seitlich lenken. Rechter Daumen: nach oben Gas, nach unten Bremse. Je weiter du schiebst, desto stärker. Die Boxengasse liegt {0}, kurz vor dem Ziel, der Stopp läuft automatisch.',
  ayudaPausa:'Flechas o W, A, S, D para conducir. El carril de boxes sale a la {0}, justo antes de meta: el coche para, cambia ruedas, carga gasolina, repara los daños y sale solo. Si quieres salir antes con menos gasolina, acelera. C cambia la vista, M quita el sonido, N la música y P sigue la carrera.|Arrow keys or W, A, S, D to drive. The pit lane is on the {0}, just before the finish line: the car stops, changes tyres, refuels, repairs damage and leaves by itself. To leave early with less fuel, accelerate. C changes the view, M mutes the sound, N the music and P resumes the race.|Flèches ou W, A, S, D pour conduire. La voie des stands est à {0}, juste avant l’arrivée : la voiture s’arrête, change de pneus, ravitaille, répare et repart seule. Pour repartir plus tôt avec moins d’essence, accélérez. C change la vue, M coupe le son, N la musique et P reprend la course.|Pfeiltasten oder W, A, S, D zum Fahren. Die Boxengasse liegt {0}, kurz vor dem Ziel: Das Auto hält, wechselt Reifen, tankt, wird repariert und fährt von selbst weiter. Mit Gas fährst du früher mit weniger Sprit los. C wechselt die Ansicht, M schaltet den Ton aus, N die Musik, P setzt das Rennen fort.',
@@ -469,6 +479,18 @@ const parrilla=i=>[-5-i*3.7,i%2?26:-26];
 
 /* ---------- Estado ---------- */
 const CLAVE='rasante-v1';let mem={};try{mem=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
+// --- estadísticas anónimas. Solo en la web: PANEL es la dirección de GoatCounter y, vacía, no se envía nada.
+// Nunca van nombres, códigos de sala ni nombres de circuitos cargados. Si el servicio falla, el juego ni se entera
+const PANEL='';// de dónde llega: ?de=instagram en el enlace (va antes de #CODIGO) o, si no, la web anterior
+const ORIGEN=(()=>{const d=(new URLSearchParams(location.search).get('de')||'').toLowerCase();if(/^[a-z0-9-]{1,24}$/.test(d))return d;try{const o=new URL(document.referrer).origin;return o==location.origin?'':o}catch{return''}})();const porEnviar=[];let enviando=0;
+function apunta(ruta,titulo,siempre=true){if(!PANEL||navigator.globalPrivacyControl)return;porEnviar.push([ruta,titulo,siempre]);if(!enviando)envia()}
+function envia(){const x=porEnviar.shift();enviando=x?setTimeout(envia,450):0;if(!x)return;const[p,t,ns]=x,q=new URLSearchParams({p,t,rnd:Math.random().toString(36).slice(2,7)});if(p!='/')q.set('e','true');if(ORIGEN)q.set('r',ORIGEN);if(ns)q.set('ns','true');if(navigator.webdriver)q.set('b','153');
+ try{fetch(PANEL+'/count?'+q,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,cache:'no-store'}).catch(()=>{})}catch{}}
+// una carrera en línea la apunta solo quien manda en la sala; el coche, cada persona
+function apuntaSalida(){const k=categoria();if(!car||soyJefe()){apunta('carreras-empezadas','Carreras empezadas');apunta(car?'carreras-en-linea':'carreras-en-solitario',car?'Carreras en línea':'Carreras en solitario');apunta('circuito/'+(P.propio?'cargado':P.id),'Circuito: '+(P.propio?'cargado por el jugador':TEXTOS['n_'+P.id].split('|')[0]))}
+ apunta('jugadores','Jugadores que han corrido',false);apunta('coche/'+k.n+'/'+mio().n.toLowerCase(),`Coche: ${mio().n} (${k.n=='mono'?'monoplaza':'stock car'})`)}
+// terminada: cuenta la primera persona que llega; se espera un poco por si otra llegó casi a la vez
+function apuntaLlegada(){const y=yo,l=autos,uno=!car;setTimeout(()=>{if(uno||!l.some(a=>a!=y&&a.peer&&a.fin!=null&&(a.fin<y.fin||a.fin==y.fin&&a.n<y.n)))apunta('carreras-terminadas','Carreras terminadas')},uno?0:2500)}
 const op={coche:0,pista:0,idioma:'',cat:0,danos:1,guia:0,vueltas:1,nivel:1,boxes:1,parr:2,sonido:true,musica:true,encima:true,rec3:{},propios:[],...mem};
 if(!IDIOMAS.some(i=>i[0]==op.idioma))op.idioma=(navigator.languages||[navigator.language||'en']).map(l=>l.slice(0,2).toLowerCase()).find(l=>IDIOMAS.some(i=>i[0]==l))||'en';
 if(!op.nueve){op.nueve=1;if(op.pista>2)op.pista+=6;for(const[a,b]of[['montmelo','valles'],['montreal','isla'],['albert','parque']])for(const c of[0,1])if(op.rec3[a+'-'+c]){op.rec3[b+'-'+c]=op.rec3[a+'-'+c];delete op.rec3[a+'-'+c]}}op.guia=0;delete op.estilo;delete op.sens;
@@ -776,7 +798,7 @@ const mejorTxt=()=>tr(P.propio?'propio':P.id)+(op.rec3[P.id+'-'+op.cat]!=null?tr
 function traducir(){document.documentElement.lang=op.idioma;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll('[data-tt]').forEach(e=>e.title=tr(e.dataset.tt));firma='';pintaSala();
  $('c').setAttribute('aria-label',tr('dibujo'));$('ddan').title=tr('danos');$('ddan').querySelector('svg').setAttribute('aria-label',tr('danos'));$('idiomas').setAttribute('aria-label',tr('idioma'));
  $('bfull').textContent=document.fullscreenElement?tr('reducir'):tr('ampliar');
- const[a,b]=tr('fuente').split(/f1-circuits|undefined/),e=$('fuente'),l=document.createElement('a');l.href='https://github.com/bacinger/f1-circuits';l.textContent='f1-circuits';e.replaceChildren(a,l,b)}
+ const[a,b]=tr('fuente').split(/f1-circuits|undefined/),e=$('fuente'),l=document.createElement('a');l.href='https://github.com/bacinger/f1-circuits';l.textContent='f1-circuits';e.replaceChildren(a,l,b,PANEL?tr('anonimo'):'')}
 function menuPinta(){
  contar();
  const c=mio(),pr=(id,k)=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k));
@@ -828,7 +850,7 @@ $('nivel').innerHTML=NIVEL.map(v=>`<button data-t="${v[0]}"></button>`).join('')
 
 function salir(){ // empieza la carrera
  sonar();au?.x.resume();for(const k in tec)tec[k]=0;document.activeElement?.blur();window.focus();
- $('app').classList.add('corre');$('caja').hidden=true;$('aviso').hidden=true;modo='sale';cuenta=3.2;vivas=0;reloj=0;colocar(true);cam={x:yo.x,y:yo.y};[...$('luces').children].forEach(l=>l.className='');$('luces').hidden=false;miraGiro();talla();hud();
+ $('app').classList.add('corre');$('caja').hidden=true;$('aviso').hidden=true;modo='sale';cuenta=3.2;vivas=0;reloj=0;colocar(true);cam={x:yo.x,y:yo.y};[...$('luces').children].forEach(l=>l.className='');$('luces').hidden=false;miraGiro();talla();hud();apuntaSalida();
 }
 function volver(){if(car){car=null;sala?.presence({en:null,p:null})}modo='menu';miraGiro();$('app').classList.remove('corre');$('caja').hidden=true;$('luces').hidden=true;$('aviso').hidden=true;elegirPista();menuPinta();pintaSala();$('ya').focus()}
 let antes='';
@@ -840,7 +862,7 @@ function pausa(si){
 const limpio=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let visto=false;
 function tabla(){const sc=$('clis').scrollTop;requestAnimationFrame(()=>{if(visto&&!$('caja').hidden&&sc)$('clis').scrollTop=sc});const o=orden(),li=yo.fin;$('clis').innerHTML=o.map((a,i)=>`<li${a==yo?' class="yo"':''}><span>${i+1}</span><span>${limpio(a.piloto)} · ${a.c.n}</span><span>${a.fin!=null?(a==o[0]?mmss(a.fin):'+'+coma((a.fin-o[0].fin).toFixed(2))):tr('enPista')}</span></li>`).join('');const y=$('clis').querySelector('.yo');if(y&&!visto){visto=true;$('clis').scrollTop=y.offsetTop-$('clis').offsetTop-90}}
-function acabar(){if(car)car.visto=true;$('aviso').hidden=true;const p=orden().indexOf(yo)+1;$('ctit').textContent=p==1?tr('ganas'):tr('quedas',p);$('ctxt').textContent=tr('resumen',nomPista(P),VUELTAS[op.vueltas],mmss(yo.mejor));tabla();$('bseguir').hidden=true;$('botra').className='fuerte';$('botra').hidden=!!car&&!soyJefe();botones();
+function acabar(){apuntaLlegada();if(car)car.visto=true;$('aviso').hidden=true;const p=orden().indexOf(yo)+1;$('ctit').textContent=p==1?tr('ganas'):tr('quedas',p);$('ctxt').textContent=tr('resumen',nomPista(P),VUELTAS[op.vueltas],mmss(yo.mejor));tabla();$('bseguir').hidden=true;$('botra').className='fuerte';$('botra').hidden=!!car&&!soyJefe();botones();
  pitido(660,.3);setTimeout(()=>{if(modo=='corre'&&yo.fin){$('caja').hidden=false;visto=false;tabla();(car?$('bmenu'):$('botra')).focus()}},1700)}
 $('bfull').hidden=!document.fullscreenEnabled;$('bfull').onclick=e=>{e.currentTarget.blur();(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{$('bfull').hidden=true})};document.addEventListener('fullscreenchange',()=>$('bfull').textContent=document.fullscreenElement?tr('reducir'):tr('ampliar'));
 $('ya').onclick=$('botra').onclick=()=>{apaisar();sala?lanzar():salir()};$('bmenu').onclick=volver;$('bseguir').onclick=()=>pausa(false);$('bpausa').onclick=()=>pausa(true);
@@ -906,7 +928,7 @@ async function entrar(c,nueva){c=c.trim().toLowerCase();if(!/^[a-z0-9]{4}$/.test
   previo={pista:op.pista,cat:op.cat,coche:op.coche,vueltas:op.vueltas,nivel:op.nivel,parr:op.parr,boxes:op.boxes,danos:op.danos};
   x.presence({n:nom(op.nombre),k:op.coche,...(nueva?{h:1,cfg:cfg()}:{})});
   const mal=()=>{if(sala==x)dejar('seCorto')};x.onPeers(e=>{if(sala==x)oir(e)},mal);let q=0;x.onConnection(v=>{clearTimeout(q);if(!v)q=setTimeout(()=>{if(sala==x&&car)decir(tr('sinRed'))},3000)},()=>{});
-  if(nueva)anunciar();pintaSala()}
+  if(nueva){anunciar();apunta('salas-creadas','Salas en línea creadas')}pintaSala()}
  catch(e){nota=room.web?'sinLineaWeb':'sinLinea';pintaSala()}}
 function dejar(n=''){const x=sala;if(!x)return;room.presence({sala:null}).catch(()=>{});if(modo!='menu'){car=null}sala=null;x.leave().catch(()=>{});nota=n;
  for(let i=PISTAS.length-1;i>=0;i--)if(PISTAS[i].prest)PISTAS.splice(i,1);Object.assign(op,previo,{pista:Math.min(previo.pista,PISTAS.length-1)});previo=null;fichas();volver()}
@@ -971,7 +993,7 @@ function pintaSala(){
  const f=JSON.stringify([op.idioma,cod,!!sala,!!room,nota,j,otras,g.map(p=>[p.peer,p.presence.n,p.presence.k,!!p.presence.en]),op.cat]);if(f==firma)return;firma=f;
  if(sala){const t=nodo('h2');const[a,z]=tr('sala','\0').split('\0');t.append(a,nodo('b',cod),z);const u=nodo('ul');
   for(const p of g){const l=nodo('li');l.append(nodo('span',nom(p.presence.n)+(p.peer==mi?` (${tr('tu')})`:'')),nodo('span',[categoria().coches[tope(p.presence.k,9)].n,p.peer==j&&tr('manda'),p.presence.en&&tr('corriendo')].filter(Boolean).join(' · ')));u.append(l)}
-  L.replaceChildren(t,u,nodo('p',manda?tr('pasaCodigo'):tr('eligeCoche',nj)),fila(...(room.web?[nodo('button',tr('copiar'),{onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#'+cod);b.textContent=tr('copiado')}catch{b.textContent=location.href.split('#')[0]+'#'+cod}}})]:[]),nodo('button',tr('salirSala'),{onclick:()=>dejar()})));return}
+  L.replaceChildren(t,u,nodo('p',manda?tr('pasaCodigo'):tr('eligeCoche',nj)),fila(...(room.web?[nodo('button',tr('copiar'),{onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.origin+location.pathname+'#'+cod);b.textContent=tr('copiado')}catch{b.textContent=location.origin+location.pathname+'#'+cod}}})]:[]),nodo('button',tr('salirSala'),{onclick:()=>dejar()})));return}
  const foco=document.activeElement?.id,cv=$('lcod')?.value||'',in1=nodo('input',null,{id:'lnom',maxLength:14,value:op.nombre,autocomplete:'off',oninput:e=>{op.nombre=e.target.value.slice(0,14);guarda()}}),in2=nodo('input',null,{id:'lcod',maxLength:4,value:cv,autocomplete:'off',onkeydown:e=>{if(e.key=='Enter')entrar(in2.value)}});
  const l1=nodo('label',tr('nombre')),l2=nodo('label',tr('codigo'));l1.append(in1);l2.append(in2);const no=!room||nota=='conectando',azar=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPQRTUVWXY346789'[Math.floor(Math.random()*28)]).join('');
  const h=[fila(l1,nodo('button',tr('crear'),{id:'lcrea',disabled:no,onclick:()=>entrar(azar(),true)})),fila(l2,nodo('button',tr('entrar'),{id:'lentra',disabled:no,onclick:()=>entrar(in2.value)}))];
@@ -1002,6 +1024,7 @@ pintaIdioma();traducir();
 const mira=new ResizeObserver(talla);mira.observe($('pista'));
 op.cat=clamp(op.cat|0,0,1);op.coche=clamp(op.coche|0,0,9);op.parr=clamp(op.parr|0,0,2);op.pista=clamp(op.pista|0,0,PISTAS.length-1);op.vueltas=clamp(op.vueltas|0,0,2);op.nivel=clamp(op.nivel|0,0,2);
 elegirPista();menuPinta();pintar(true);requestAnimationFrame(bucle);
+apunta('/','Visitas al juego',false);
 window.boxbox={motor,golpe,get mus(){return mus},get au(){return au},quiere,get car(){return car},get sala(){return sala},get mi(){return mi},director,remoto,get cam(){return cam},get autos(){return autos},get yo(){return yo},get P(){return P},get modo(){return modo},get reloj(){return reloj},set modo(m){modo=m},op,paso,tec,CATS,PISTAS,TEXTOS,elegirPista,salir,leer,cargar};
 }
 </script>
