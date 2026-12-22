@@ -923,7 +923,7 @@ function piloto(a,dt){
  for(const b of autos)if(b!=a&&!b.box&&Math.abs(b.x-a.x)<230&&Math.abs(b.y-a.y)<230&&junto(a,b)){let d=sA(b)-yo_;const L=t.N*6;if(d>L/2)d-=L;if(d<-L/2)d+=L;const lb=ladoDe(b);d*=clamp(1-(mio_+lb)/2*q.k,.35,1.8);if(d>0&&d<120){const cx=Math.cos(a.a),cy=Math.sin(a.a),dx=b.x-a.x,dy=b.y-a.y,f=dx*cx+dy*cy,l=Math.abs(dy*cx-dx*cy),w=Math.max(0,b.vx*cx+b.vy*cy);if(f>0&&f<100&&l<19+.1*f*(ce>.011)){const h=f-46;freno=Math.min(freno,h>0?Math.sqrt(w*w+2*180*ag*h):w*(1+1.4*h/46))}} // lo que tiene justo delante del morro
  if(d>-70&&d<200)V.push({b,d,l:lb,v:Math.hypot(b.vx,b.vy)})}
  // salida: hasta los 2 s se va recto por su fila; luego se va dejando caer hacia la trazada, y solo entonces se adelanta. sal va de 0 a 1
- if(reloj<.1||a.fila==null)a.fila=mio_;const sal=modo=='corre'&&a.prog<P.N/2?clamp((reloj-2-(a.n%5)*.25)/5,0,1):1;
+ if(reloj<.1||a.fila==null)a.fila=mio_;const sal=a.prog<P.N/2?clamp((reloj-2-(a.n%5)*.25)/5,0,1):1;
  // 1. de lado a lado: cada uno en su carril; quien va algo más atrás es quien cede
  for(const n of V)if(n.d>-20&&n.d<TRAS_){const u=n.l-mio_||(a.n<n.b.n?-1:1),s=u>0?1:-1;if(s>0)hi=Math.min(hi,n.l-CALLE);else lo=Math.max(lo,n.l+CALLE);if(n.d>2&&Math.abs(u)<CALLE-3){cede=1;freno=Math.min(freno,n.v*(.6+.4*n.d/TRAS_))}
   // en las curvas cerradas no se entra en paralelo si ya va medio coche por delante
@@ -949,7 +949,7 @@ function piloto(a,dt){
  if(a.entra){const kk=k+Math.round((18+v*.1)/6),w=punto(t,kk,kk<-KE?MW-20:Math.min(62+DB,carril(kk)));obj=Math.min(obj,Math.sqrt(105**2+2*a.c.freno*.42*t.agarre*Math.max(0,(-KE+6-k)*6)));
   return{s:clamp(wrap(Math.atan2(w.y-a.y,w.x-a.x)-a.a)*3.6,-1,1),g:v<obj?1:0,b:clamp((v-obj-4)/36,0,1)}}
  a.atasco=v<15&&modo!='sale'?a.atasco+dt:0;
- return{s:clamp(e*3.4,-1,1),g:v<obj&&(reloj>a.reac||modo!='corre')?1:0,b:clamp((v-obj-4)/36,0,1)};
+ return{s:clamp(e*3.4,-1,1),g:v<obj&&reloj>a.reac?1:0,b:clamp((v-obj-4)/36,0,1)};
 }
 function mover(a,dt){if(a.box)enBoxes(a,dt);else rodar(a,dt);cruce(a)}
 // Daños: el morro roto quita giro y agarre; la carrocería rota quita velocidad y aceleración. Solo se arreglan en boxes.
