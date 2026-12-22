@@ -1,6 +1,6 @@
 # Boxbox!
 
-A top-down racing game for the browser. 26 tracks, two classes, grids of up to 20 cars, pit stops, damage, and rooms to race your friends.
+A top-down racing game for the browser. 26 tracks, two classes, grids of up to 20 cars, a career mode, pit stops, damage, and rooms to race your friends.
 
 ## Play
 
