@@ -617,7 +617,7 @@ function decorador(q){const{t,g,AR,rnd,lejos,libre,puestos,poner,poli,gradas,val
 // AUTON: vueltas que dura un depósito según la distancia de carrera (obliga a 1, 1 y 2 paradas)
 const AUTON=[2.2,3.4,4.4],T_RUEDAS=2.5,T_LLENO=4.5,V_BOX=112;
 const PARR=[5,10,20];
-const VUELTAS=[3,5,10],NIVEL=[['facil',.8,.55,1],['normal',.92,.62,.3],['duro',.99,.75,0]]; // ritmo · frenada tardía · cuánto esperan al jugador
+const VUELTAS=[3,5,10],NIVEL=[['facil',.8,.55,1],['normal',.93,.62,.3],['duro',.99,.75,0]]; // ritmo · frenada tardía · cuánto esperan al jugador
 
 /* ---------- Trazado ---------- */
 // De metros a puntos del juego: escala, gira para que quepa apaisado y separa los tramos que se tocarían
@@ -790,7 +790,7 @@ function tapa(t,g){
 const MANDO={resp:1e4,w:1,ag:26,roza:.62,lat:.3};
 // en un cruce a dos alturas, los coches de arriba y los de abajo no se ven entre sí
 const junto=(a,b)=>{if(!P.cruz)return true;const d=Math.abs(a.i-b.i);return Math.min(d,P.N-d)<70},abajo=a=>P.cruz&&Math.abs(a.i-P.cruz[0])<34;
-const parrilla=i=>[-5-i*3.7,i%2?26:-26];
+const parrilla=i=>[-5-i*4.6,i%2?26:-26];
 
 /* ---------- Estado ---------- */
 /* --- cambio de dirección. SITIO: la buena (vacía en el Artifact). Quien entra por una antigua pasa a la nueva con su sala, sus récords y su temporada,
@@ -849,7 +849,7 @@ function colocar(conYo){
  const K=categoria(),pil=baraja(K.pilotos),ge=Math.floor(g0/2),eq=baraja(K.coches.filter((_,i)=>car||i!=op.coche));if(!car)eq.splice(ge,0,mio());
  const nums=baraja(Array.from({length:97},(_,i)=>i+2).filter(n=>car||n!=mio().num));
  autos=Array.from({length:M},(_,i)=>{const yo=i==g0,j=J[i-j0],c=preparar(G?{...G[i].c}:j?{...decorado(K.coches[j[1]],J.slice(0,i-j0).filter(q=>q[1]==j[1]).length),num:nums[i]}:yo?{...mio()}:{...eq[Math.floor(i/2)],num:nums[i]});
-  const[k0,o]=parrilla(i),k=Math.round(k0),s=P.at(k),a={c,n:i,piloto:G?G[i].piloto:j?j[2]:yo?tr('tu'):pil[i%20],peer:j?j[0]:null,mio:true,gas:1,neu:1,morro:0,chasis:0,tg:-9,box:null,pf:0,pg:0,plan:(i%2)*.6+azar()*.4,x:s.x-s.ty*o,y:s.y+s.tx*o,a:Math.atan2(s.ty,s.tx),vx:0,vy:0,giro:0,i:(k+P.N)%P.N,prog:k,max:0,ini:0,mejor:null,fin:null,des:o-s.o,maña:1.05-i/M*.13,atasco:0};if(G)Object.assign(a,{maña:G[i].maña,pz:G[i].pz,id:G[i].id});perfil(a);return a});
+  const[k0,o]=parrilla(i),k=Math.round(k0),s=P.at(k),a={c,n:i,piloto:G?G[i].piloto:j?j[2]:yo?tr('tu'):pil[i%20],peer:j?j[0]:null,mio:true,gas:1,neu:1,morro:0,chasis:0,tg:-9,box:null,pf:0,pg:0,plan:(i%2)*.6+azar()*.4,x:s.x-s.ty*o,y:s.y+s.tx*o,a:Math.atan2(s.ty,s.tx),vx:0,vy:0,giro:0,i:(k+P.N)%P.N,prog:k,max:0,ini:0,mejor:null,fin:null,des:o-s.o,maña:1.05-clamp(i+azar()*12-6,0,M-1)/M*.1,atasco:0};if(G)Object.assign(a,{maña:G[i].maña,pz:G[i].pz,id:G[i].id});perfil(a);return a});
  lamina.width=200;lamina.height=M*55;{const h=lamina.getContext('2d');autos.forEach((a,i)=>{h.drawImage(a.c.mini,0,i*55);h.drawImage(a.c.som,100,i*55)})}
  yo=autos[g0];yo.humano=conYo;
 }
@@ -876,14 +876,33 @@ function enBoxes(a,dt){ // en el carril el coche va solo: limitador, parada en s
  const b=(Math.round(a.k)+t.N)%t.N;let di=b-a.i;if(di>t.N/2)di-=t.N;if(di<-t.N/2)di+=t.N;a.i=b;a.prog+=di;
  if(a.k>KE-4){a.box=null;if(a==yo&&modo=='corre'&&a.fin==null)decir(tr('tuyo'))}
 }
+// carril propio de los rivales: largo y ancho que se dejan entre dos coches, y lado de la pista en el que va cada uno
+const SEPV=.05,TRAS_=44,CALLE=26,sA=a=>{const s=P.s[a.i];return a.i*6+(a.x-s.x)*s.tx+(a.y-s.y)*s.ty},ladoDe=a=>{const s=P.s[a.i];return(a.y-s.y)*s.tx-(a.x-s.x)*s.ty};
 function piloto(a,dt){
- const t=P,v=Math.hypot(a.vx,a.vy),q=t.s[a.i];let hueco=0,freno=1e9;
- for(const b of autos)if(b!=a&&!b.box&&Math.abs(b.x-a.x)<70&&Math.abs(b.y-a.y)<70&&junto(a,b)){const dx=b.x-a.x,dy=b.y-a.y,f=dx*q.tx+dy*q.ty,l=-dx*q.ty+dy*q.tx;if(f>0&&f<64&&Math.abs(l)<20&&v>Math.hypot(b.vx,b.vy)+(reloj<5?25:-12))hueco=l>0?-24:24;if(f>0&&f<58&&Math.abs(l)<15&&!b.box&&v>50)freno=Math.min(freno,Math.max(40,Math.hypot(b.vx,b.vy)+(f-40)*2))}
- a.des+=(hueco-a.des)*Math.min(1,dt*(hueco?3:reloj<9?.22:.8));
- const d=t.at(a.i+Math.round((20+v*.2)/6)),o=clamp(d.o+a.des,14-MW,MW-14),e=wrap(Math.atan2(d.y+d.tx*o-a.y,d.x-d.ty*o-a.x)-a.a);
+ const t=P,v=Math.hypot(a.vx,a.vy),q=t.s[a.i],mio_=ladoDe(a),yo_=sA(a);let freno=1e9,lo=14-MW,hi=MW-14,cede=0,delante=null,dd=1e9;
+ // vecinos: d, metros de pista que me saca; l, a qué lado va
+ const V=[],prisa=a.atasco>1.5;let ce=0;for(let k=0;k<22+v*.12;k+=3)ce=Math.max(ce,Math.abs(t.at(a.i+k).k));const horq=ce>.011,sep=TRAS_+(horq?8:4)+v*SEPV;
+ for(const b of autos)if(b!=a&&!b.box&&Math.abs(b.x-a.x)<230&&Math.abs(b.y-a.y)<230&&junto(a,b)){let d=sA(b)-yo_;const L=t.N*6;if(d>L/2)d-=L;if(d<-L/2)d+=L;const lb=ladoDe(b);d*=clamp(1-(mio_+lb)/2*q.k,.35,1.8);if(d>0&&d<120){const cx=Math.cos(a.a),cy=Math.sin(a.a),dx=b.x-a.x,dy=b.y-a.y,f=dx*cx+dy*cy,l=Math.abs(dy*cx-dx*cy),w=Math.max(0,b.vx*cx+b.vy*cy);if(f>0&&f<100&&l<19+.1*f*(ce>.011)){const h=f-46;freno=Math.min(freno,h>0?Math.sqrt(w*w+2*180*h):w*(1+1.4*h/46))}} // lo que tiene justo delante del morro
+ if(d>-70&&d<200)V.push({b,d,l:lb,v:Math.hypot(b.vx,b.vy)})}
+ // 1. de lado a lado: cada uno en su carril; quien va algo más atrás es quien cede
+ for(const n of V)if(n.d>-20&&n.d<TRAS_){const u=n.l-mio_||(a.n<n.b.n?-1:1),s=u>0?1:-1;if(s>0)hi=Math.min(hi,n.l-CALLE);else lo=Math.max(lo,n.l+CALLE);if(n.d>2&&Math.abs(u)<CALLE-3){cede=1;freno=Math.min(freno,n.v*(.6+.4*n.d/TRAS_))}
+  // en las curvas cerradas no se entra en paralelo si ya va medio coche por delante
+  else if(horq&&n.d>14&&Math.abs(u)<CALLE+16)freno=Math.min(freno,n.v*(.8+.2*n.d/TRAS_))}
+ else if(n.d>=TRAS_&&Math.abs(n.l-mio_)<CALLE+(horq?6:-4)&&n.d<dd){dd=n.d;delante=n}
+ // 2. el de delante: se guarda distancia según lo que cuesta frenar, y se le pasa si hay un carril libre
+ if(delante){const n=delante,cerca=v-n.v;
+  if(!(a.paso>reloj)&&(v>60&&!horq&&(cerca>6||a.ganas>.8)||n.v<8&&a.q>60)&&n.d<62+cerca*1.6){let me=null,mc=1e9;for(const z of[-1,1]){const c=n.l+z*(CALLE+3);if(c<14-MW||c>MW-14)continue;if(V.some(m=>m!=n&&Math.abs(m.l-c)<CALLE-2&&m.d>-TRAS_-6&&m.d<n.d+TRAS_+30))continue;const x=Math.abs(c-mio_)+.25*Math.abs(c-t.at(a.i+20).o);if(x<mc)mc=x,me=z}if(me){a.paso=reloj+1.4;a.pasoZ=me;a.pasoB=n.b}}
+  a.ganas=dd<sep+25&&a.q>n.v+8?(a.ganas||0)+dt:0;
+  const h=dd-sep;freno=Math.min(freno,h>0?Math.sqrt(n.v*n.v+2*180*h):n.v*(1+.8*h/TRAS_))}else a.ganas=0;
+ if(prisa)freno=1e9;
+ // 3. a dónde se apunta: la trazada buena, o el carril elegido para pasar; siempre dentro del hueco
+ const d=t.at(a.i+Math.round((20+v*.2)/6));let quiero=d.o+a.des;a.des-=a.des*Math.min(1,dt*(reloj<9?.3:.9));
+ if(a.paso>reloj&&a.pasoB&&!a.pasoB.box){const n=V.find(n=>n.b==a.pasoB);if(n&&n.d>-TRAS_-4)quiero=n.l+a.pasoZ*(CALLE+3);else a.paso=0}
+ if(lo>hi){quiero=(lo+hi)/2;if(!cede&&V.some(n=>Math.abs(n.d)<TRAS_&&n.d>0))freno=Math.min(freno,v*.93)}else quiero=clamp(quiero,lo,hi);
+ a.va??=quiero-d.o;a.va+=clamp(quiero-d.o-a.va,-90*dt,90*dt);const m=5+(20+v*.2)*.33,o=clamp(clamp(d.o+a.va,mio_-m,mio_+m),14-MW,MW-14),e=wrap(Math.atan2(d.y+d.tx*o-a.y,d.x-d.ty*o-a.x)-a.a);
  let f=modo=='menu'?.95:NIVEL[op.nivel][1]*a.maña;
  if((yo.humano||yo.prueba||car)&&a!=yo&&modo=='corre'){const h=car?autos.filter(b=>b.peer&&b.fin==null):[yo],dif=h.length?a.prog-h.reduce((q,b)=>q+b.prog,0)/h.length:0;f*=1-clamp(dif/P.N*.35,-.05,.09)*NIVEL[op.nivel][3]*(enGira?.5:1)}
- let obj=Math.min(a.v[a.i],a.v[(a.i+Math.round(v*.09/6))%t.N])*f*Math.sqrt(goma(a))*(1-.28*a.morro);obj=Math.min(obj,freno);
+ let obj=Math.min(a.v[a.i],a.v[(a.i+Math.round(v*.09/6))%t.N])*f*Math.sqrt(goma(a))*(1-.28*a.morro);obj*=1-.12*clamp(Math.abs(o-d.o)/70,0,1)*clamp(Math.abs(q.k)/.004,0,1);a.q=obj;obj=Math.min(obj,freno); // fuera de la trazada, más despacio en curva
  const k=kDe(t,a.i);
  if(modo=='corre'&&k>=-120&&k<-110)a.entra=a.prog>t.N/2&&a.fin==null&&(a!=yo||a.prueba)&&quiere(a);
  if(k>6-KM)a.entra=false;
