@@ -1299,7 +1299,7 @@ $('bgira').onclick=abreGira;
    Carrera con desconocidos a través de un servidor propio (carpeta server/ del repositorio): nadie ve la dirección IP de nadie.
    El servidor junta a la gente, pone los apodos, el circuito y la categoría, y da la salida; después solo reparte los envíos.
    canal() tiene la misma forma que las salas, así que la carrera funciona igual. Sin SERVIDOR, el botón no aparece */
-const SERVIDOR='';
+const SERVIDOR='https://boxboxgame-github-io.boxboxgame.workers.dev';
 let rFalla=false,espero=null; // mientras se busca: {w,x,m}
 function canal(w,yoId,personas){
  let foto=[],mio={},cambios=null,reloj_=0,viva=true;const g=new Map(personas.map(p=>[p[0],{peer:p[0],kind:'viewer',presence:{n:p[2],k:p[1]}}])),oyen=new Set(),ha=()=>{foto=[...g.values()];for(const f of oyen)f({left:[]})},mezcla=(a,b)=>{const n={...a,...b};for(const k in n)if(n[k]===null)delete n[k];return n};
