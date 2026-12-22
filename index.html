@@ -383,10 +383,15 @@ function encajar(t){
  for(let i=0;i<N;i++){const w=i*L/N;while(ac+lg(j)<w)ac+=lg(j++);const f=(w-ac)/(lg(j)||1),a=q[j%n0],b=q[(j+1)%n0];d.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f])}
  const SEP=LIM*2+16;let X=null;   // si el circuito pasa por encima de sí mismo, ahí no hay que separar los dos tramos
  {const o=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);for(let i=0;i<N;i++)for(let k=i+8;k<N-(i<8?8:0);k++){const a=d[i],b=d[(i+1)%N],p=d[k],q=d[(k+1)%N];if(o(a,b,p)*o(a,b,q)<0&&o(p,q,a)*o(p,q,b)<0)X=[i,k]}}t.cruz=!!X;
+ // se mira solo lo que puede estar cerca: si un punto queda lejos, los siguientes también, y se saltan
+ const DX=Float64Array.from(d,p=>p[0]),DY=Float64Array.from(d,p=>p[1]);
  for(let it=0;it<140;it++){
-  for(let i=0;i<N;i++)for(let k=i+16;k<N;k++){if(N-k+i<16)break;if(X&&Math.abs(i-X[0])<22&&Math.abs(k-X[1])<22)continue;const x=d[k][0]-d[i][0],y=d[k][1]-d[i][1],r=Math.hypot(x,y)||1;if(r<SEP&&r>20){const u=(SEP-r)*.12/r;d[k][0]+=x*u;d[k][1]+=y*u;d[i][0]-=x*u;d[i][1]-=y*u}}
-  for(let i=0;i<N;i++){const a=d[(i+N-2)%N],b=d[i],e=d[(i+2)%N],g=Math.abs(wrap(Math.atan2(e[1]-b[1],e[0]-b[0])-Math.atan2(b[1]-a[1],b[0]-a[0])));if(it<3||g>48/(MW+14)){const f=it<3?.25:.2;b[0]+=((a[0]+e[0])/2-b[0])*f;b[1]+=((a[1]+e[1])/2-b[1])*f}}
+  let paso=0;for(let i=0;i<N;i++){const k=(i+1)%N;paso=Math.max(paso,Math.abs(DX[k]-DX[i]),Math.abs(DY[k]-DY[i]))}paso=paso*1.15+2;
+  for(let i=0;i<N;i++)for(let k=i+16;k<N&&N-k+i>=16;k++){const x=DX[k]-DX[i],y=DY[k]-DY[i],e=Math.max(Math.abs(x),Math.abs(y));if(e>=SEP){k+=Math.max(0,Math.floor((e-SEP)/paso)-1);continue}
+   if(X&&Math.abs(i-X[0])<22&&Math.abs(k-X[1])<22)continue;const r=Math.sqrt(x*x+y*y)||1;if(r<SEP&&r>20){const u=(SEP-r)*.12/r;DX[k]+=x*u;DY[k]+=y*u;DX[i]-=x*u;DY[i]-=y*u}}
+  for(let i=0;i<N;i++){const a=(i+N-2)%N,e=(i+2)%N,bx=DX[i],by=DY[i],g=Math.abs(wrap(Math.atan2(DY[e]-by,DX[e]-bx)-Math.atan2(by-DY[a],bx-DX[a])));if(it<3||g>48/(MW+14)){const f=it<3?.25:.2;DX[i]+=((DX[a]+DX[e])/2-bx)*f;DY[i]+=((DY[a]+DY[e])/2-by)*f}}
  }
+ d.forEach((p,i)=>{p[0]=DX[i];p[1]=DY[i]});
  const M=LIM+66,x0=Math.min(...d.map(p=>p[0]))-M,y0=Math.min(...d.map(p=>p[1]))-M;t.p=d.map(p=>[p[0]-x0,p[1]-y0]);
  t.W=Math.max(...t.p.map(p=>p[0]))+M;t.H=Math.max(...t.p.map(p=>p[1]))+M;t.ini=t.p[0];Object.assign(t,TEMAS[t.tema]);t.agarre=1;
 }
