@@ -1,34 +1,31 @@
 # Boxbox!
 
-Juego de carreras visto desde arriba, para el navegador. Nueve circuitos, dos categorías, hasta 20 coches, paradas en boxes, daños y salas para correr con amigos.
+A top-down racing game for the browser. Nine tracks, two classes, grids of up to 20 cars, pit stops, damage, and rooms to race your friends.
 
-## Jugar
+## Play
 
-Se juega en https://boxboxgame.github.io/. Para probarlo en tu ordenador, abre `index.html` desde un servidor web.
+Play it at https://boxboxgame.github.io/. To run it on your own machine, serve this folder with any web server and open `index.html`.
 
-- Flechas o W, A, S, D: acelerar, frenar y girar.
-- En el móvil, en horizontal: el pulgar izquierdo apunta hacia donde quieres ir y el derecho frena. El coche acelera solo.
-- C cambia la vista, M quita el sonido, N quita la música, P abre la pausa.
+- Arrow keys or WASD: throttle, brake and steering.
+- On a phone, held sideways: point with your left thumb to steer and brake with your right. The throttle is automatic.
+- C changes the view, M mutes the sound, N turns the music on or off, P pauses.
 
-## Correr con amigos
+The game follows your device language (English, Spanish, French or German) and falls back to English.
 
-Pulsa «Jugar en línea», crea una sala y pasa el enlace. Los navegadores se conectan directamente entre sí (WebRTC). Unos relés públicos y gratuitos les ayudan a encontrarse, pero la carrera no pasa por ellos.
+## Race your friends
 
-- Los jugadores de una sala pueden ver la dirección IP de los demás.
-- Algunas redes de empresa o de móvil no permiten la conexión directa. En ese caso hay que probar desde otra red.
+Choose "Play online", create a room and share the link. Browsers connect directly to each other over WebRTC. Free public relays help them find one another, but the race itself never goes through them.
 
-## Publicar en GitHub Pages
+- Players in a room can see each other's IP address.
+- Some company and mobile networks block direct connections. If that happens, try a different network.
 
-1. Settings > General > Danger Zone > Change visibility: hacerlo público. El plan gratuito de GitHub lo exige.
-2. Settings > Pages > Build and deployment: «Deploy from a branch», rama `main`, carpeta `/ (root)`, Save.
+## Make changes
 
-## Cambiar cosas
+- Everything is in `index.html`: sponsors in `ANUNCIOS`, tracks in `PISTAS`, cars in `CATS` and text in `TEXTOS`.
+- The music (`sonidos/menu.mp3` and `sonidos/carrera.mp3`) and sound effects were made from scratch for this game. The score is in `sonidos/musica.js`.
+- The pit radio voice is `sonidos/box.mp3`. To use another one, replace it with your own two or three second MP3 with the same name.
+- Networking is in `fuente/red.js`. After changing it, run `npm install && npm run red`.
 
-- Los anunciantes de las vallas están en `ANUNCIOS`, los circuitos en `PISTAS` y los coches en `CATS`, todo en `index.html`.
-- La música (`sonidos/menu.mp3` y `sonidos/carrera.mp3`) y los efectos están hechos desde cero para este juego. La partitura está en `sonidos/musica.js`.
-- La voz de radio de boxes es `sonidos/box.mp3`. Para poner otra, sustituye ese archivo por una grabación tuya con el mismo nombre (MP3 de 2 o 3 segundos).
-- La conexión está en `fuente/red.js`. Tras cambiarla: `npm install && npm run red`.
+## Third-party licences
 
-## Licencias de terceros
-
-Mira [LICENCIAS.md](LICENCIAS.md). Los circuitos, equipos, pilotos y anunciantes llevan nombres inventados. Juego no oficial, sin relación con ningún campeonato, circuito o marca.
+See [LICENCES.md](LICENCES.md). All track, team, driver and sponsor names are fictional. This is an unofficial game with no connection to any championship, venue or brand.

@@ -1,10 +1,10 @@
-# Licencias de terceros
+# Third-party licences
 
-- **Recorridos de los circuitos:** basados en [f1-circuits](https://github.com/bacinger/f1-circuits), © Tomislav Bacinger, licencia MIT. El texto completo está al principio de `index.html`.
-- **Tipografías Barlow y Barlow Condensed:** © The Barlow Project Authors, SIL Open Font License 1.1. Texto en `fuentes/LICENCIA-OFL.txt`.
-- **Música y efectos:** compuestos y sintetizados desde cero para este juego, sin grabaciones ni melodías ajenas.
-- **Voz de boxes:** hecha para este juego con el sintetizador [Flite](http://cmuflite.org), © Carnegie Mellon University, y efecto de radio propio. No procede de ninguna retransmisión.
-- **Trystero 0.27.0** (dentro de `red.js`), licencia MIT:
+- **Track layouts:** based on [f1-circuits](https://github.com/bacinger/f1-circuits), © Tomislav Bacinger, MIT licence. The full text is at the top of `index.html`.
+- **Barlow and Barlow Condensed typefaces:** © The Barlow Project Authors, SIL Open Font License 1.1. Text in `fuentes/LICENCIA-OFL.txt`.
+- **Music and sound effects:** composed and synthesised from scratch for this game, with no recordings or melodies from elsewhere.
+- **Pit radio voice:** made for this game with the [Flite](http://cmuflite.org) synthesiser, © Carnegie Mellon University, plus our own radio effect. It does not come from any broadcast.
+- **Trystero 0.27.0** (inside `red.js`), MIT licence:
 
     Copyright (c) 2021 Dan Motzenbecker
     
@@ -29,7 +29,7 @@
     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
     OTHER DEALINGS IN THE SOFTWARE.
 
-- **@noble/secp256k1** (dentro de `red.js`), licencia MIT:
+- **@noble/secp256k1** (inside `red.js`), MIT licence:
 
     The MIT License (MIT)
     
