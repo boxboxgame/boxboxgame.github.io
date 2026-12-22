@@ -1,8 +1,10 @@
 {
-  "name": "boxbox-server",
-  "main": "src/index.js",
+  // Quick match server. Cloudflare deploys it from this repository on every push to main; the game itself is served by GitHub Pages.
+  "name": "boxboxgame-github-io",
+  "main": "server/src/index.js",
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
+  "preview_urls": false,
   "vars": {
     // Web pages allowed to connect, separated by commas
     "ORIGINS": "https://boxboxgame.github.io"

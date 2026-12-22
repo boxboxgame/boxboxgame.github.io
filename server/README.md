@@ -6,8 +6,6 @@ Finds players for the quick match mode of [Boxbox!](https://boxboxgame.github.io
 - Players only ever talk to this server, so nobody sees anyone else's IP address.
 - Nicknames, track and class are picked here. No text written by players is passed on, and nothing about them is stored.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/boxboxgame/boxboxgame.github.io/tree/main/server)
+It runs on Cloudflare's free plan, which deploys it from this repository using `wrangler.jsonc` in the root folder. If the daily allowance runs out, quick match stops until 00:00 UTC and the rest of the game keeps working.
 
-It runs on Cloudflare's free plan. If the daily allowance runs out, quick match stops until 00:00 UTC and the rest of the game keeps working.
-
-To try it on your own computer: `npm install`, then `npx wrangler dev --var ORIGINS:http://localhost:8099`.
+To try it on your own computer: `npx wrangler dev --var ORIGINS:http://localhost:8099`.
