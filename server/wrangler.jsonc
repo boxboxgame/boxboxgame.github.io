@@ -1,0 +1,17 @@
+{
+  "name": "boxbox-server",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "vars": {
+    // Web pages allowed to connect, separated by commas
+    "ORIGINS": "https://boxboxgame.github.io"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "LOBBY", "class_name": "Lobby" },
+      { "name": "RACE", "class_name": "Race" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby", "Race"] }]
+}
