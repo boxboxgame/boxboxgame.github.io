@@ -1,13 +1,19 @@
 {
-  // Quick match server. Cloudflare deploys it from this repository on every push to main; the game itself is served by GitHub Pages.
+  // The game (static files) and the server for Online: Random. Cloudflare deploys both from this repository on every push to main.
   "name": "boxboxgame-github-io",
   "main": "server/src/index.js",
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "boxboxthegame.com", "custom_domain": true },
+    { "pattern": "www.boxboxthegame.com", "custom_domain": true }
+  ],
+  // Everything in the repository except what .assetsignore lists
+  "assets": { "directory": "./" },
   "preview_urls": false,
   "vars": {
     // Web pages allowed to connect, separated by commas
-    "ORIGINS": "https://boxboxgame.github.io"
+    "ORIGINS": "https://boxboxthegame.com,https://www.boxboxthegame.com,https://boxboxgame.github.io"
   },
   "durable_objects": {
     "bindings": [

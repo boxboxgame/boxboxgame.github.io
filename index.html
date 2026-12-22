@@ -737,11 +737,22 @@ const junto=(a,b)=>{if(!P.cruz)return true;const d=Math.abs(a.i-b.i);return Math
 const parrilla=i=>[-5-i*3.7,i%2?26:-26];
 
 /* ---------- Estado ---------- */
+/* --- cambio de dirección. SITIO: la buena (vacía en el Artifact). Quien entra por una antigua pasa a la nueva con su sala, sus récords y su temporada,
+   que viajan detrás de «~» en el enlace: esa parte no sale del navegador. Si la nueva no contesta, se juega en la antigua como siempre */
+const SITIO='https://boxboxthegame.com',VIEJA='boxboxgame.github.io',CLAVES=['rasante-v1','rasante-gira'];
+const buena=SITIO?new URL(SITIO).hostname:'',deVieja=!!SITIO&&(location.hostname==VIEJA||location.hostname=='www.'+buena||location.hostname.endsWith('.workers.dev'));
+const lee=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+function maleta(){const o=lee(CLAVES[0]),g=lee(CLAVES[1]);if(!o&&!g)return'';const pon=d=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');let t=pon({o,g});if(t.length>60000&&o){delete o.propios;t=pon({o,g})}return'~'+t}
+function deshaz(t){const{o,g}=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),y=lee(CLAVES[0]),n=y||{},ent=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;
+ if(o&&typeof o=='object'){if(!y){n.nueve=1;for(const[k,b]of[['coche',9],['cat',1],['danos',1],['boxes',1],['vueltas',2],['nivel',2],['parr',2],['pista',25],['sabe',1]])if(ent(o[k],b))n[k]=o[k];for(const k of['sonido','musica','encima'])if(typeof o[k]=='boolean')n[k]=o[k];if(['es','en','fr','de'].includes(o.lengua))n.lengua=o.lengua;if(typeof o.nombre=='string')n.nombre=o.nombre.slice(0,14);if(['sola','carrera','azar','amigos'].includes(o.vista))n.vista=o.vista;if(Array.isArray(o.fav)&&o.fav.length==2&&o.fav.every(v=>ent(v,9)))n.fav=o.fav;if(Array.isArray(o.propios))n.propios=o.propios.slice(0,30)}
+  const R=n.rec3={...n.rec3};for(const[k,v]of Object.entries(o.rec3||{}))if(typeof v=='number'&&v>5&&v<3000&&k.length<80&&!(R[k]<=v))R[k]=v}
+ if(g&&!n.traido&&!lee(CLAVES[1]))localStorage.setItem(CLAVES[1],JSON.stringify(g));n.traido=1;localStorage.setItem(CLAVES[0],JSON.stringify(n))}
+{const m=location.hash.match(/^(#[A-Za-z0-9]{0,4})~([\w-]+)$/);if(m){if(SITIO&&location.hostname==buena)try{deshaz(m[2])}catch{}history.replaceState(null,'',location.pathname+location.search+(m[1].length>1?m[1]:''))}}
 const CLAVE='rasante-v1';let mem={};try{mem=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
 // --- estadísticas anónimas. Solo en la web: PANEL es la dirección de GoatCounter y, vacía, no se envía nada.
 // Nunca van nombres, códigos de sala ni nombres de circuitos cargados. Si el servicio falla, el juego ni se entera
 const PANEL='https://boxboxgame.goatcounter.com';// de dónde llega: ?de=instagram en el enlace (va antes de #CODIGO) o, si no, la web anterior
-const ORIGEN=(()=>{const d=(new URLSearchParams(location.search).get('de')||'').toLowerCase();if(/^[a-z0-9-]{1,24}$/.test(d))return d;try{const o=new URL(document.referrer).origin;return o==location.origin?'':o}catch{return''}})();const porEnviar=[];let enviando=0;
+const ORIGEN=(()=>{const d=(new URLSearchParams(location.search).get('de')||'').toLowerCase();if(/^[a-z0-9-]{1,24}$/.test(d))return d;try{const o=new URL(document.referrer).origin;return o==location.origin||new URL(o).hostname==VIEJA?'':o}catch{return''}})();const porEnviar=[];let enviando=deVieja?1:0;
 function apunta(ruta,titulo,siempre=true){if(!PANEL||navigator.globalPrivacyControl)return;porEnviar.push([ruta,titulo,siempre]);if(!enviando)envia()}
 function envia(){const x=porEnviar.shift();enviando=x?setTimeout(envia,450):0;if(!x)return;const[p,t,ns]=x,q=new URLSearchParams({p,t,rnd:Math.random().toString(36).slice(2,7)});if(p!='/')q.set('e','true');if(ORIGEN)q.set('r',ORIGEN);if(ns)q.set('ns','true');if(navigator.webdriver)q.set('b','153');
  try{fetch(PANEL+'/count?'+q,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,cache:'no-store'}).catch(()=>{})}catch{}}
@@ -1181,6 +1192,8 @@ ponTactil(movil);addEventListener('pointerdown',e=>{if(e.pointerType=='touch')po
 document.addEventListener('touchmove',e=>{if(modo!='menu'&&!e.target.closest?.('#caja'))e.preventDefault()},{passive:false});for(const t of['gesturestart','dblclick'])document.addEventListener(t,e=>{if(tactil)e.preventDefault()});
 function apaisar(){if(!tactil||document.fullscreenElement||!document.fullscreenEnabled||window.claude)return;Promise.resolve(document.documentElement.requestFullscreen({navigationUI:'hide'})).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}
 
+if(deVieja)fetch(SITIO+'/app.webmanifest',{cache:'no-store',signal:AbortSignal.timeout?.(6000)}).then(r=>r.ok?r.json():0).then(j=>{if(j?.short_name!='Boxbox!'||modo!='menu'||sala||espero)throw 0;location.replace(SITIO+'/'+location.search+(/^#[A-Za-z0-9]{4}$/.test(location.hash)?location.hash:'#')+maleta())}).catch(()=>{enviando=0;envia()});
+
 /* ---------- En línea ----------
  Todo viaja en la «presencia» de cada jugador dentro de una sala: siempre el último estado completo, así que perder un envío no importa.
  Cada uno calcula su coche. El primero de la lista que sigue en carrera calcula además los rivales y los coches de quien se haya ido,
@@ -1418,7 +1431,7 @@ function pantallaAnual(){
    Carrera con desconocidos a través de un servidor propio (carpeta server/ del repositorio): nadie ve la dirección IP de nadie.
    El servidor junta a la gente, pone los apodos, el circuito y la categoría, y da la salida; después solo reparte los envíos.
    canal() tiene la misma forma que las salas, así que la carrera funciona igual. Sin SERVIDOR, el botón no aparece */
-const SERVIDOR='https://boxboxgame-github-io.boxboxgame.workers.dev';
+const SERVIDOR=SITIO&&location.hostname==buena?SITIO:'https://boxboxgame-github-io.boxboxgame.workers.dev';
 let rFalla=false,espero=null;
 const fav=c=>tope(Array.isArray(op.fav)?op.fav[c]:op.coche,9);
 // los diez coches de una categoría para elegir uno; se recuerda
