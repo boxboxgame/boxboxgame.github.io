@@ -1,2 +1,4 @@
 /app.webmanifest
   Access-Control-Allow-Origin: *
+/*
+  Strict-Transport-Security: max-age=2592000

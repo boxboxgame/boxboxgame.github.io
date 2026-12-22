@@ -4,7 +4,7 @@ A top-down racing game for the browser. 26 tracks, two classes, grids of up to 2
 
 ## Play
 
-Play it at https://boxboxgame.github.io/. To run it on your own machine, serve this folder with any web server and open `index.html`.
+Play it at https://boxboxthegame.com/. To run it on your own machine, serve this folder with any web server and open `index.html`.
 
 - Arrow keys or WASD: throttle, brake and steering.
 - On a phone, held sideways: point with your left thumb to steer and brake with your right. The throttle is automatic.

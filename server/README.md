@@ -1,6 +1,6 @@
 # Boxbox! server for Online: Random
 
-Finds players for the Online: Random mode of [Boxbox!](https://boxboxgame.github.io/) and relays each race between them.
+Finds players for the Online: Random mode of [Boxbox!](https://boxboxthegame.com/) and relays each race between them.
 
 - A race starts 30 seconds after the first player arrives, or as soon as 8 are in.
 - Players only ever talk to this server, so nobody sees anyone else's IP address.
