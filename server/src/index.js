@@ -84,7 +84,7 @@ export class Race extends DurableObject {
     const query = new URL(request.url).searchParams;
     if (this.race?.started || this.players().length >= SEATS) return new Response('Closed', { status: 409 });
     if (!this.race) {
-      this.race = { name: query.get('race'), track: pick(TRACKS), cls: Math.random() < 0.5 ? 0 : 1, start: Date.now() + WAIT, started: false };
+      this.race = { name: query.get('race'), track: pick(TRACKS), cls: Math.floor(Math.random() * 3), start: Date.now() + WAIT, started: false };
       await this.ctx.storage.put('race', this.race);
       await this.ctx.storage.setAlarm(this.race.start);
     }
