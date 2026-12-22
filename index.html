@@ -2,22 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Boxbox! | Free top-down racing game</title>
-<meta name="description" content="Boxbox! is a free top-down racing game for your browser. 33 tracks, 20 cars, pit stops, damage and online rooms to race your friends.">
+<title>Boxbox! The Game | Free top-down racing</title>
+<meta name="description" content="Boxbox! The Game is a free top-down racing game for your browser. 33 tracks, 20 cars, pit stops, damage and online rooms to race your friends.">
 <link rel="canonical" href="https://boxboxthegame.com/">
 <meta property="og:url" content="https://boxboxthegame.com/">
-<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="favicon-48.png?v=3" type="image/png" sizes="48x48">
+<link rel="icon" href="icono.svg?v=3" type="image/svg+xml" sizes="any">
+<meta name="apple-mobile-web-app-title" content="Boxbox!">
 <link rel="manifest" href="app.webmanifest">
-<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="apple-touch-icon" href="icono-180.png?v=3">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Boxbox!">
-<meta property="og:title" content="Boxbox! Free top-down racing in your browser">
+<meta property="og:site_name" content="Boxbox! The Game">
+<meta property="og:title" content="Boxbox! The Game | Free top-down racing in your browser">
 <meta property="og:description" content="33 tracks, 20 cars, pit stops, damage and online rooms to race your friends. No download, on computer or phone.">
-<meta property="og:image" content="https://boxboxthegame.com/compartir.jpg?v=2">
+<meta property="og:image" content="https://boxboxthegame.com/compartir.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Boxbox!: racing cars on the starting straight seen from above, next to a full grandstand">
+<meta property="og:image:alt" content="Boxbox! The Game: racing cars lined up on the grid, seen from above">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,6 +29,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
+html{background:#17191c}
 :root{color-scheme:dark;--sol:#17191c;--tinta:#f4f1ea;--rojo:#ff6a1a;--papel:#34383e}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -35,14 +39,14 @@ h1,h2,b,button,.hud{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-ser
 #app{height:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1.35fr) minmax(400px,1fr)}
 #app.corre{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
 #app.corre #menu,#app:not(.corre) .hud{display:none}
-#pista{position:relative;overflow:hidden;background:#333}
+#pista{position:relative;overflow:hidden;background:#17191c}
 canvas{display:block}
 #pista>canvas{position:absolute;inset:0;width:100%;height:100%}
-#pista canvas,#capa{transition:opacity .4s}#pista.cambia canvas,#pista.cambia #capa{opacity:0}
+#pista>canvas[hidden]{display:none}@keyframes entra{from{opacity:.25}}#circuitos.entra>*{animation:entra .8s ease-out}#fijo,#c{transition:opacity .7s}.vacia #fijo,.vacia #c{opacity:0;transition:none}
 #capa{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #menu{overflow-y:auto;padding:clamp(14px,1.6vw,26px) clamp(16px,2.2vw,30px);display:flex;flex-direction:column;gap:10px}
 #cab{position:relative}#arriba{position:absolute;right:0;top:4px;display:flex;gap:4px}#idiomas{gap:4px}#bnota{padding:4px 9px;display:grid;place-items:center}#bnota[aria-pressed=false],#bmus[aria-pressed=false]{color:#8d9298;text-decoration:line-through}#bnota[aria-pressed=false] svg{opacity:.45}#idiomas button{font-size:16px;padding:4px 9px;min-width:40px}
-h1{margin:0 0 10px}h1 svg{display:block;height:clamp(44px,4.4vw,62px);margin-left:-4px;max-width:100%}
+h1{margin:0 0 10px}h1 svg{display:block;height:clamp(58px,5.8vw,82px);margin-left:-4px;max-width:100%}
 #menu p{margin:0;max-width:52ch}
 h2{margin:0 0 5px;font-size:22px;line-height:1.1;font-weight:700}
 button{font-size:18px;font-weight:600;color:inherit;border:0;border-radius:8px;cursor:pointer;min-height:44px;padding:6px 14px;background:var(--papel);touch-action:manipulation}
@@ -101,6 +105,7 @@ button:disabled{opacity:.55;cursor:default}[inert]{opacity:.5}
 #zfre .mando{background:#14161999;border-color:#f4f1ea8c;opacity:.9}#zfre.on .mando{background:#c8402ce6;border-color:#fff;transform:scale(.95)}
 .pista_{position:absolute;bottom:calc(168px + env(safe-area-inset-bottom));max-width:44vw;padding:6px 12px;border-radius:8px;background:#17191ce6;font:600 18px/1.2 "Barlow Condensed","Arial Narrow",Arial,sans-serif;pointer-events:none}#zgiro .pista_{left:calc(22px + env(safe-area-inset-left))}#zfre .pista_{right:calc(22px + env(safe-area-inset-right));text-align:right}#tactil:not(.ensena) .pista_{display:none}@media(max-height:350px){.pista_{bottom:calc(150px + env(safe-area-inset-bottom));font-size:16px}}
 #gira{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(262px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;width:max-content;max-width:92%;padding:7px 14px;border-radius:8px;background:#17191ce6;font:600 17px/1.2 "Barlow Condensed","Arial Narrow",Arial,sans-serif;pointer-events:none}#gira svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--rojo);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+#redes{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}.corre #redes{display:none}#redes a,#redesF a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px 0 10px;border-radius:8px;color:var(--tinta);text-decoration:none;font:600 17px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}#redes a{background:#17191cd9}#redes a:hover,#redesF a:hover{color:#ff9a5c}#redes svg,#redesF svg{width:20px;height:20px;fill:none;stroke:var(--rojo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#redesF{margin:10px 0 -8px -10px}
 #teclas{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:#17191ce6;border-radius:12px;padding:14px 20px;pointer-events:none}.tecl{display:flex;align-items:center;justify-content:center;gap:12px 26px;font:600 18px/1.15 "Barlow Condensed","Arial Narrow",Arial,sans-serif}.tecl>div{display:grid;grid-template-columns:repeat(3,38px);gap:5px}.tecl kbd{display:grid;place-items:center;height:38px;border-radius:7px;background:var(--papel);border-bottom:3px solid #0006;color:var(--tinta);font:700 19px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}.tecl kbd:first-child{grid-column:2}.tecl kbd:nth-child(2){grid-column:1}.tecl ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.tecl li{display:flex;align-items:center;gap:9px}.tecl li svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--rojo);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.tecl .ded{width:auto;height:74px;flex:none}
 #caja .tecl{margin:2px 0 14px;flex-wrap:wrap}#caja .tecl>div{grid-template-columns:repeat(3,32px)}#caja .tecl kbd{height:32px;font-size:17px}
 #podio .pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;margin:0 0 10px;text-align:center;font:600 15px/1.15 "Barlow Condensed","Arial Narrow",Arial,sans-serif}.pod canvas{width:64px;height:32px;display:block;margin:0 auto 3px}.pod span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod b{display:block;margin-top:4px;border-radius:6px 6px 0 0;background:var(--papel);font-size:24px;line-height:1}.pod .p1 b{padding:15px 0 13px;background:var(--rojo);color:#17191c}.pod .p2 b{padding:9px 0}.pod .p3 b{padding:5px 0}.pod .yo span{color:#ff9a5c}.lo{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px}#caja .lo li{display:block;padding:5px 11px;border-radius:7px;background:var(--papel);font:600 17px/1.2 "Barlow Condensed","Arial Narrow",Arial,sans-serif}#caja .lo .si{background:#f4f1ea;color:#17191c}
@@ -127,7 +132,7 @@ button:disabled{opacity:.55;cursor:default}[inert]{opacity:.5}
  #app:not(.corre) #pista{height:min(56vw,46vh)}
  #menu{overflow:visible}
 }
-@media(max-width:480px){#modos button{grid-template-columns:24px minmax(0,1fr);column-gap:8px;padding:8px 9px}#modos svg{width:24px;height:24px}#modos b{font-size:18px}#modos span{font-size:13px}#idiomas button{min-width:0;padding:4px 8px}#arriba{top:0}h1{margin-bottom:8px}h1 svg{height:38px}#coches button{font-size:14px}#circuitos{grid-template-columns:repeat(3,minmax(0,1fr))}.hud{font-size:15px;padding:4px 10px}.hud b{font-size:20px}}
+@media(max-width:480px){#modos button{grid-template-columns:24px minmax(0,1fr);column-gap:8px;padding:8px 9px}#modos svg{width:24px;height:24px}#modos b{font-size:18px}#modos span{font-size:13px}#idiomas button{min-width:0;padding:4px 8px}#arriba{top:0}h1{margin-bottom:8px}h1 svg{height:50px}#coches button{font-size:14px}#circuitos{grid-template-columns:repeat(3,minmax(0,1fr))}.hud{font-size:15px;padding:4px 10px}.hud b{font-size:20px}}
 /* móvil: marcador en una línea, sin rótulos que se entienden solos */
 .tac body{overscroll-behavior:none}.tac #app.corre{height:100dvh;touch-action:none}
 .tac .hud{flex-wrap:nowrap;gap:0 14px;padding:3px calc(8px + env(safe-area-inset-right)) 3px calc(12px + env(safe-area-inset-left));font-size:15px;white-space:nowrap}.tac .hud b{font-size:22px;margin-left:3px}.tac .hud b:first-child{margin-left:0}.tac .hud div>span{font-size:14px;color:#c3c6ca}.tac .hud .largo{display:none}
@@ -140,7 +145,7 @@ button:disabled{opacity:.55;cursor:default}[inert]{opacity:.5}
  #idiomas:not(.ab) button[aria-pressed=false]{display:none}
  #app:not(.corre){height:100dvh;grid-template:minmax(0,1fr)/minmax(0,.62fr) minmax(0,1fr)}#app:not(.corre) #pista{height:auto}
  #menu{overflow-y:auto;padding:10px calc(14px + env(safe-area-inset-right)) 10px 14px;gap:12px;overscroll-behavior:contain}
- h1{margin-bottom:6px}h1 svg{height:38px}#ya{min-height:46px;font-size:24px}#barra{box-shadow:0 0 0 8px var(--sol),0 24px 0 8px var(--sol)}
+ h1{margin-bottom:6px}h1 svg{height:50px;margin-bottom:-11px}h1 path:last-child{display:none}#ya{min-height:46px;font-size:24px}#barra{box-shadow:0 0 0 8px var(--sol),0 24px 0 8px var(--sol)}
  #caja{padding:8px}#caja>div{padding:12px 16px;width:min(620px,100%)}#caja h2{font-size:27px;margin-bottom:3px}#caja p{margin-bottom:8px;font-size:15px;line-height:1.35}#caja ol{margin-bottom:8px;font-size:16px}#caja li{padding:3px 8px}.pod canvas{display:none}#podio .pod{margin-bottom:6px;max-width:380px}.pod .p1 b{padding:7px 0 6px}.pod .p2 b{padding:4px 0}.pod .p3 b{padding:1px 0}.lo{margin-bottom:8px}#clis{max-height:38vh}#caja button{min-height:42px;padding:5px 12px;font-size:17px}
 }
 </style>
@@ -179,16 +184,17 @@ Copyright (c) 2020 @catamphetamine <purecatamphetamine@gmail.com>
  </div>
  <div id="pista">
   <canvas id="fijo"></canvas><div id="capa" hidden></div>
-  <canvas id="c" aria-label="Track seen from above"></canvas>
+  <canvas id="c" aria-label="Track seen from above"></canvas><canvas id="funde" aria-hidden="true" hidden></canvas>
   <div id="luces" hidden><i></i><i></i><i></i></div>
   <div id="aviso" hidden></div>
   <div id="tactil"><div class="zona" id="zgiro"><p class="pista_" data-t="apunta">Point where you want to go</p><div class="mando"><svg viewBox="0 0 132 132" aria-hidden="true" fill="#f4f1ea99"><path d="M66 8l7 9H59zM66 124l7-9H59zM8 66l9-7v14zM124 66l-9-7v14z"/></svg><i><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M43 23l-9 5H16l-4 5H7V13h5l4 5h18z" fill="#f4f1ea"/><path d="M12 9h7v6h-7zM12 31h7v6h-7zM30 11h6v5h-6zM30 30h6v5h-6z" fill="#8d9298"/><circle cx="22" cy="23" r="3.5" fill="#ff6a1a"/></svg></i></div></div><div class="zona" id="zfre"><p class="pista_" data-t="aceleraSolo">Throttle is automatic. Touch to brake</p><div class="mando"><svg viewBox="0 0 46 40" aria-hidden="true"><rect x="8" y="3" width="30" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 10h18M14 15.5h18M14 21h18M23 28v9" stroke="currentColor" stroke-width="3" fill="none"/></svg><span data-t="freno">Brake</span></div></div></div>
   <div id="gira" hidden><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="8" y="30" width="62" height="36" rx="6"/><path d="M60 48h.1M34 10h14a16 16 0 0 1 16 12M57 17l7 6 6-7"/></svg><span data-t="giraMovil"></span></div>
   <div id="teclas" hidden></div>
-  <div id="caja" hidden><div role="dialog" aria-labelledby="ctit"><h2 id="ctit"></h2><p id="ctxt"></p><div id="podio" hidden></div><div id="gan" hidden></div><ol id="clis"></ol><div class="fila"><button class="fuerte" id="bseguir"></button><button id="botra" data-t="repetir">Race again</button><button id="bmenu" data-t="cambiar">Change car or track</button></div><div id="cop"></div></div></div>
+  <nav id="redes" aria-label="Boxbox!"></nav>
+  <div id="caja" hidden><div role="dialog" aria-labelledby="ctit"><h2 id="ctit"></h2><p id="ctxt"></p><div id="podio" hidden></div><div id="gan" hidden></div><ol id="clis"></ol><div class="fila"><button class="fuerte" id="bseguir"></button><button id="botra" data-t="repetir">Race again</button><button id="bmenu" data-t="cambiar">Change car or track</button></div><div id="cop"></div><nav id="redesF" aria-label="Boxbox!" hidden></nav></div></div>
  </div>
  <main id="menu">
-  <div id="cab"><div id="arriba"><button id="bnota" data-tt="musicaT"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 15.5V4l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="4.8" cy="15.5" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="14.8" cy="13.5" rx="3" ry="2.3" fill="currentColor"/></svg></button><div class="fila" id="idiomas" role="group"></div></div><h1><svg viewBox="0 0 747 168" role="img" aria-label="Boxbox!"><path fill="#ff6a1a" fill-rule="evenodd" d="M64.96 32L98.96 32Q102.96 32 102.32 36L96.94 70Q96.3 74 92.3 74L58.3 74Q54.3 74 54.94 70L60.32 36Q60.96 32 64.96 32ZM55.14 94L89.14 94Q93.14 94 92.5 98L87.12 132Q86.48 136 82.48 136L48.48 136Q44.48 136 45.12 132L50.5 98Q51.14 94 55.14 94Z"/><path fill="#f4f1ea" fill-rule="evenodd" d="M38.44 10L113.44 10Q132.44 10 129.43 29L123.41 67Q121.51 79 110.88 83Q124.09 88 121.87 102L116.17 138Q113 158 93 158L15 158Q10 158 10.79 153L32.65 15Q33.44 10 38.44 10ZM67.48 35L95.48 35Q99.48 35 98.85 39L94.41 67Q93.78 71 89.78 71L61.78 71Q57.78 71 58.41 67L62.85 39Q63.48 35 67.48 35ZM57.66 97L85.66 97Q89.66 97 89.03 101L84.59 129Q83.96 133 79.96 133L51.96 133Q47.96 133 48.59 129L53.03 101Q53.66 97 57.66 97ZM155.57 66L215.57 66Q235.57 66 232.4 86L224.17 138Q221 158 201 158L141 158Q121 158 124.17 138L132.4 86Q135.57 66 155.57 66ZM168.14 94L194.14 94Q198.14 94 197.5 98L193.07 126Q192.43 130 188.43 130L162.43 130Q158.43 130 159.07 126L163.5 98Q164.14 94 168.14 94ZM243.57 66L281.57 66L291.77 90L309.57 66L347.57 66L310.44 111L335 158L296 158L284.96 133L266 158L227 158L266.44 111ZM372.44 10L396.44 10Q401.44 10 400.65 15L392.57 66L438.57 66Q458.57 66 455.4 86L447.17 138Q444 158 424 158L349 158Q344 158 344.79 153L366.65 15Q367.44 10 372.44 10ZM392.14 94L417.14 94Q421.14 94 420.5 98L416.07 126Q415.43 130 411.43 130L386.43 130Q382.43 130 383.07 126L387.5 98Q388.14 94 392.14 94ZM486.57 66L546.57 66Q566.57 66 563.4 86L555.17 138Q552 158 532 158L472 158Q452 158 455.17 138L463.4 86Q466.57 66 486.57 66ZM499.14 94L525.14 94Q529.14 94 528.5 98L524.07 126Q523.43 130 519.43 130L493.43 130Q489.43 130 490.07 126L494.5 98Q495.14 94 499.14 94ZM574.57 66L612.57 66L622.77 90L640.57 66L678.57 66L641.44 111L666 158L627 158L615.96 133L597 158L558 158L597.44 111Z"/><path fill="#ff6a1a" fill-rule="evenodd" d="M697.65 15Q698.44 10 703.44 10L731.44 10Q736.44 10 735.65 15L716.24 106Q715.6 110 711.6 110L691.6 110Q687.6 110 688.24 106ZM689.7 122L713.7 122Q717.7 122 717.07 126L712.63 154Q712 158 708 158L684 158Q680 158 680.63 154L685.07 126Q685.7 122 689.7 122Z"/></svg></h1></div>
+  <div id="cab"><div id="arriba"><button id="bnota" data-tt="musicaT"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 15.5V4l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="4.8" cy="15.5" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="14.8" cy="13.5" rx="3" ry="2.3" fill="currentColor"/></svg></button><div class="fila" id="idiomas" role="group"></div></div><h1><svg viewBox="0 0 755 222" role="img" aria-label="Boxbox! The Game"><path fill="#ff6a1a" fill-rule="evenodd" d="M72.96 32L106.96 32Q110.96 32 110.32 36L104.94 70Q104.3 74 100.3 74L66.3 74Q62.3 74 62.94 70L68.32 36Q68.96 32 72.96 32ZM63.14 94L97.14 94Q101.14 94 100.5 98L95.12 132Q94.48 136 90.48 136L56.48 136Q52.48 136 53.12 132L58.5 98Q59.14 94 63.14 94Z"/><path fill="#f4f1ea" fill-rule="evenodd" d="M46.44 10L121.44 10Q140.44 10 137.43 29L131.41 67Q129.51 79 118.88 83Q132.09 88 129.87 102L124.17 138Q121 158 101 158L23 158Q18 158 18.79 153L40.65 15Q41.44 10 46.44 10ZM75.48 35L103.48 35Q107.48 35 106.85 39L102.41 67Q101.78 71 97.78 71L69.78 71Q65.78 71 66.41 67L70.85 39Q71.48 35 75.48 35ZM65.66 97L93.66 97Q97.66 97 97.03 101L92.59 129Q91.96 133 87.96 133L59.96 133Q55.96 133 56.59 129L61.03 101Q61.66 97 65.66 97ZM163.57 66L223.57 66Q243.57 66 240.4 86L232.17 138Q229 158 209 158L149 158Q129 158 132.17 138L140.4 86Q143.57 66 163.57 66ZM176.14 94L202.14 94Q206.14 94 205.5 98L201.07 126Q200.43 130 196.43 130L170.43 130Q166.43 130 167.07 126L171.5 98Q172.14 94 176.14 94ZM251.57 66L289.57 66L299.77 90L317.57 66L355.57 66L318.44 111L343 158L304 158L292.96 133L274 158L235 158L274.44 111ZM380.44 10L404.44 10Q409.44 10 408.65 15L400.57 66L446.57 66Q466.57 66 463.4 86L455.17 138Q452 158 432 158L357 158Q352 158 352.79 153L374.65 15Q375.44 10 380.44 10ZM400.14 94L425.14 94Q429.14 94 428.5 98L424.07 126Q423.43 130 419.43 130L394.43 130Q390.43 130 391.07 126L395.5 98Q396.14 94 400.14 94ZM494.57 66L554.57 66Q574.57 66 571.4 86L563.17 138Q560 158 540 158L480 158Q460 158 463.17 138L471.4 86Q474.57 66 494.57 66ZM507.14 94L533.14 94Q537.14 94 536.5 98L532.07 126Q531.43 130 527.43 130L501.43 130Q497.43 130 498.07 126L502.5 98Q503.14 94 507.14 94ZM582.57 66L620.57 66L630.77 90L648.57 66L686.57 66L649.44 111L674 158L635 158L623.96 133L605 158L566 158L605.44 111Z"/><path fill="#ff6a1a" fill-rule="evenodd" d="M705.65 15Q706.44 10 711.44 10L739.44 10Q744.44 10 743.65 15L724.24 106Q723.6 110 719.6 110L699.6 110Q695.6 110 696.24 106ZM697.7 122L721.7 122Q725.7 122 725.07 126L720.63 154Q720 158 716 158L692 158Q688 158 688.63 154L693.07 126Q693.7 122 697.7 122Z"/><path fill="#f4f1ea" fill-rule="evenodd" d="M35.8 179Q36.02 179 36.16 179.16Q36.28 179.31 36.25 179.53L35.57 183.83Q35.53 184.05 35.36 184.2Q35.17 184.36 34.95 184.36L29.42 184.36Q29.19 184.36 29.16 184.58L25.22 209.47Q25.18 209.69 25.01 209.84Q24.82 210 24.6 210L19.42 210Q19.2 210 19.08 209.84Q18.94 209.69 18.98 209.47L22.92 184.58Q22.95 184.36 22.73 184.36L17.41 184.36Q17.19 184.36 17.07 184.2Q16.93 184.05 16.97 183.83L17.65 179.53Q17.68 179.31 17.87 179.16Q18.04 179 18.26 179M63.38 179.53Q63.41 179.31 63.6 179.16Q63.77 179 63.99 179L69.17 179Q69.39 179 69.53 179.16Q69.65 179.31 69.62 179.53L64.88 209.47Q64.84 209.69 64.67 209.84Q64.48 210 64.26 210L59.08 210Q58.86 210 58.74 209.84Q58.6 209.69 58.64 209.47L60.55 197.38Q60.59 197.16 60.37 197.16L55.94 197.16Q55.72 197.16 55.68 197.38L53.77 209.47Q53.73 209.69 53.55 209.84Q53.37 210 53.15 210L47.97 210Q47.74 210 47.62 209.84Q47.48 209.69 47.52 209.47L52.26 179.53Q52.29 179.31 52.48 179.16Q52.65 179 52.88 179L58.06 179Q58.28 179 58.41 179.16Q58.54 179.31 58.51 179.53L56.6 191.58Q56.57 191.8 56.79 191.8L61.22 191.8Q61.44 191.8 61.47 191.58M102.09 183.83Q102.05 184.05 101.88 184.2Q101.69 184.36 101.47 184.36L92.22 184.36Q92 184.36 91.97 184.58L90.86 191.58Q90.83 191.8 91.05 191.8L96.36 191.8Q96.58 191.8 96.71 191.95Q96.84 192.11 96.8 192.33L96.12 196.63Q96.09 196.85 95.91 197Q95.73 197.16 95.51 197.16L90.2 197.16Q89.98 197.16 89.94 197.38L88.83 204.42Q88.79 204.64 89.01 204.64L98.26 204.64Q98.48 204.64 98.62 204.8Q98.74 204.95 98.71 205.17L98.03 209.47Q97.99 209.69 97.82 209.84Q97.63 210 97.41 210L82.22 210Q82 210 81.88 209.84Q81.74 209.69 81.78 209.47L86.52 179.53Q86.55 179.31 86.74 179.16Q86.91 179 87.13 179L102.32 179Q102.54 179 102.68 179.16Q102.8 179.31 102.77 179.53M144.27 210.35Q140.28 210.35 138.23 208.07Q136.17 205.79 136.77 201.98L139.14 187.02Q139.75 183.21 142.53 180.93Q145.3 178.65 149.29 178.65Q153.27 178.65 155.35 180.95Q157.41 183.25 156.81 187.06L156.54 188.74Q156.51 188.96 156.33 189.12Q156.15 189.27 155.93 189.27L150.75 189.27Q150.53 189.27 150.39 189.12Q150.27 188.96 150.3 188.74L150.58 186.97Q150.79 185.64 150.21 184.82Q149.63 184 148.44 184Q147.28 184 146.45 184.82Q145.61 185.64 145.4 186.97L143.02 202.03Q142.81 203.36 143.39 204.18Q143.96 205 145.12 205Q146.31 205 147.15 204.18Q147.99 203.36 148.2 202.03L148.76 198.49Q148.79 198.26 148.57 198.26L146.62 198.26Q146.4 198.26 146.27 198.11Q146.14 197.95 146.18 197.73L146.8 193.79Q146.84 193.57 147.01 193.41Q147.2 193.26 147.42 193.26L155.3 193.26Q155.52 193.26 155.65 193.41Q155.78 193.57 155.74 193.79L154.44 201.98Q153.84 205.79 151.05 208.07Q148.25 210.35 144.27 210.35M182.65 210Q182.12 210 182.15 209.51L182.11 205.26Q182.15 205.04 181.89 205.04L176.26 205.04Q176 205.04 175.96 205.26L174.58 209.51Q174.45 210 173.92 210L168.74 210Q168.17 210 168.4 209.42L179.65 179.49Q179.81 179 180.29 179L186.27 179Q186.76 179 186.78 179.49L188.5 209.42L188.52 209.6Q188.45 210 187.96 210L182.65 210M177.68 199.99Q177.64 200.21 177.82 200.21L181.81 200.21Q182.03 200.21 182.02 199.99L181.85 187.9Q181.83 187.77 181.74 187.77Q181.65 187.77 181.59 187.9M223 179.35Q223.23 179 223.72 179L228.86 179Q229.08 179 229.21 179.16Q229.34 179.31 229.31 179.53L224.57 209.47Q224.53 209.69 224.35 209.84Q224.17 210 223.95 210L218.76 210Q218.54 210 218.42 209.84Q218.28 209.69 218.32 209.47L221.47 189.58Q221.5 189.41 221.41 189.41Q221.33 189.41 221.21 189.54L216.79 195.65Q216.51 196.01 216.38 196.01Q216.25 196.01 216.08 195.65L213.59 189.54Q213.53 189.41 213.44 189.41Q213.35 189.41 213.32 189.58L210.17 209.47Q210.13 209.69 209.96 209.84Q209.77 210 209.55 210L204.37 210Q204.15 210 204.02 209.84Q203.89 209.69 203.93 209.47L208.67 179.53Q208.7 179.31 208.88 179.16Q209.06 179 209.28 179L214.37 179Q214.82 179 214.99 179.35L217.81 186.4Q217.91 186.57 218.08 186.4M261.64 183.83Q261.6 184.05 261.43 184.2Q261.24 184.36 261.02 184.36L251.77 184.36Q251.55 184.36 251.52 184.58L250.41 191.58Q250.38 191.8 250.6 191.8L255.91 191.8Q256.13 191.8 256.26 191.95Q256.39 192.11 256.35 192.33L255.67 196.63Q255.64 196.85 255.46 197Q255.28 197.16 255.06 197.16L249.75 197.16Q249.53 197.16 249.49 197.38L248.38 204.42Q248.34 204.64 248.56 204.64L257.81 204.64Q258.03 204.64 258.17 204.8Q258.29 204.95 258.26 205.17L257.58 209.47Q257.54 209.69 257.37 209.84Q257.18 210 256.96 210L241.77 210Q241.55 210 241.43 209.84Q241.29 209.69 241.33 209.47L246.07 179.53Q246.1 179.31 246.29 179.16Q246.46 179 246.68 179L261.87 179Q262.09 179 262.23 179.16Q262.35 179.31 262.32 179.53"/></svg></h1></div>
   <div id="modos" role="group"></div>
   <section id="sAzar" hidden><p id="azarE" role="status"></p><p id="azarT"></p><div id="favs"></div></section>
   <section id="carr" hidden></section>
@@ -252,6 +258,7 @@ const TEXTOS={
  sabana:'Rápido y ondulado entre hierba alta y acacias.|Fast and rolling, through tall grass and acacias.|Rapide et vallonné, entre hautes herbes et acacias.|Schnell und wellig zwischen hohem Gras und Akazien.',n_sabana:'Sabana del Veld|Highveld Savanna|Savane du Veld|Highveld-Savanne',
  pampa:'Curvones abiertos y un tramo final muy lento.|Wide sweepers and a very slow final section.|De grandes courbes et une dernière partie très lente.|Weite Bögen und ein sehr langsamer Schlussteil.',n_pampa:'Pampa del Plata|Silver Pampas|Pampa argentée|Silberne Pampa',
  lagos:'Eses veloces cuesta arriba entre árboles de otoño.|Fast uphill esses among autumn trees.|Des S rapides en montée parmi les arbres d’automne.|Schnelle S-Kurven bergauf zwischen Herbstbäumen.',n_lagos:'Lagos de Otoño|Autumn Lakes|Lacs d’Automne|Herbstseen',
+ siguenos:'Síguenos en {0}|Follow us on {0}|Suivez-nous sur {0}|Folge uns auf {0}',
  zonas:'Zonas|Regions|Régions|Regionen',eu:'Europa|Europe|Europe|Europa',am:'América|Americas|Amériques|Amerika',as:'Asia y Pacífico|Asia-Pacific|Asie-Pacifique|Asien-Pazifik',otros:'Otros|Others|Autres|Weitere',mio:'Tuyos|Yours|Les vôtres|Deine',
  propio:'Circuito cargado por ti.|Your own track.|Circuit chargé par vous.|Von dir geladene Strecke.',tuMejor:' Tu mejor vuelta: {0}.| Your best lap: {0}.| Votre meilleur tour : {0}.| Deine beste Runde: {0}.',
  malArchivo:'No encuentro un circuito cerrado en ese archivo. Prueba con GeoJSON, GPX, KML o un CSV con x,y en metros.|Couldn’t find a closed circuit in that file. Try GeoJSON, GPX, KML or a CSV with x,y in metres.|Aucun circuit fermé dans ce fichier. Essayez GeoJSON, GPX, KML ou un CSV avec x,y en mètres.|Keine geschlossene Strecke in dieser Datei. Versuche GeoJSON, GPX, KML oder eine CSV mit x,y in Metern.',
@@ -541,7 +548,7 @@ function decorador(q){const{t,g,AR,rnd,lejos,libre,puestos,poner,poli,gradas,val
  const huecos=(n,R,ok=()=>1)=>{const o=[];for(let i=0;i<n*40&&o.length<n;i++){const x=rnd(X1,X0),y=rnd(Y1,Y0);if(ok(x,y)&&seco(x,y)&&lejos(x,y)>R+LIM+14&&!grandes.some(p=>Math.hypot(p[0]-x,p[1]-y)<R+p[2])&&!puestos.some(p=>Math.hypot(p[0]-x,p[1]-y)<R+p[2])){o.push([x,y]);grandes.push([x,y,R])}}return o};
  const d={W,H,luego,seco,
   monte:u=>(x,y)=>ruido(x,y)>u,claro:u=>(x,y)=>ruido(x,y)<u,junto:m=>(x,y)=>lejos(x,y)<m,
-  gradas(){gradas(seco);vallas(seco)},
+  *gradas(){gradas(seco);yield;vallas(seco)},
   manchas(n,c,a,b){g.globalAlpha=.55;for(let i=0;i<n*AR;i++)blob(rnd(X1,X0),rnd(Y1,Y0),rnd(b,a),c);g.globalAlpha=1},
   pon(n,a,b,k,ok=()=>1){poner(n,a,b,(x,y,r)=>{const e=r/40;g.drawImage(sello(k,Math.floor(rnd(5))),x-54*e,y-54*e,120*e,120*e)},(x,y)=>ok(x,y)&&seco(x,y))},
   parcelas(pc,a,tipos,[w,h]=[220,150],lin,ok=()=>1){const bolsa=tipos.flatMap(([k,n])=>Array(n).fill(k)),R=Math.hypot(X1-X0,Y1-Y0)/2,cx=W/2,cy=H/2;g.save();g.translate(cx,cy);g.rotate(a);const co=Math.cos(a),si=Math.sin(a);
@@ -573,8 +580,8 @@ function decorador(q){const{t,g,AR,rnd,lejos,libre,puestos,poner,poli,gradas,val
   // barrios de casas apretadas en una ladera. k: tejado a dos aguas
   barrio(n,cs,k){for(let R=230;R>=140;R-=45)for(const[X,Y]of huecos(Math.ceil(n/3),R)){grandes.pop();blob(X,Y,R*1.05,'#a8977388');const a=rnd(.4,-.4),co=Math.cos(a),si=Math.sin(a);for(let u=-R;u<R;u+=31)for(let v=-R;v<R;v+=27){if(u*u+v*v>R*R*rnd(1,.6)||rnd()<.1)continue;const x=X+u*co-v*si+rnd(3,-3),y=Y+u*si+v*co+rnd(3,-3),w=rnd(26,19),h=rnd(21,16);if(!libre(x,y,13))continue;puestos.push([x,y,13]);g.save();g.translate(x,y);g.rotate(a);const c=azar(cs);g.fillStyle='#0004';g.fillRect(-w/2+5,-h/2+6,w,h);g.fillStyle=c;g.fillRect(-w/2,-h/2,w,h);if(k){g.fillStyle='#0000002b';g.fillRect(-w/2,0,w,h/2);g.fillStyle='#ffffff38';g.fillRect(-w/2,-1,w,2)}else{g.fillStyle='#ffffff26';g.fillRect(-w/2,-h/2,w,2.5);g.fillStyle='#4a6f8c';if(rnd()<.4)g.fillRect(w*.1,-h*.25,6,6)}g.restore()}}},
   // manzanas con calles, edificios, plazas y piscinas
-  ciudad(o){const previos=[...grandes],[Q,V]=o.q,cx=W/2,cy=H/2,R=Math.hypot(X1-X0,Y1-Y0)/2,co=Math.cos(o.a),si=Math.sin(o.a),ok=o.si||(()=>1),cal=24,wd=(x,y)=>[cx+x*co-y*si,cy+x*si+y*co];
-   for(let i=-Math.ceil(R/Q);i*Q<R;i++)for(let j=-Math.ceil(R/V);j*V<R;j++){const x0=i*Q,y0=j*V,[mx,my]=wd(x0+Q/2,y0+V/2);if(mx<X0-Q||mx>X1+Q||my<Y0-Q||my>Y1+Q||!ok(mx,my)||!seco(mx,my)||lejos(mx,my)<o.cerca||[[0,0],[Q,0],[0,V],[Q,V]].some(([a,b])=>{const[u,v]=wd(x0+a,y0+b);return!seco(u,v)||lejos(u,v)<LIM+16})||previos.some(p=>Math.hypot(p[0]-mx,p[1]-my)<p[2]+Q*.6))continue;
+  *ciudad(o){const previos=[...grandes],[Q,V]=o.q,cx=W/2,cy=H/2,R=Math.hypot(X1-X0,Y1-Y0)/2,co=Math.cos(o.a),si=Math.sin(o.a),ok=o.si||(()=>1),cal=24,wd=(x,y)=>[cx+x*co-y*si,cy+x*si+y*co];
+   for(let i=-Math.ceil(R/Q);i*Q<R;i++)for(let j=-Math.ceil(R/V);j*V<R;j++){if(j%2)yield;const x0=i*Q,y0=j*V,[mx,my]=wd(x0+Q/2,y0+V/2);if(mx<X0-Q||mx>X1+Q||my<Y0-Q||my>Y1+Q||!ok(mx,my)||!seco(mx,my)||lejos(mx,my)<o.cerca||[[0,0],[Q,0],[0,V],[Q,V]].some(([a,b])=>{const[u,v]=wd(x0+a,y0+b);return!seco(u,v)||lejos(u,v)<LIM+16})||previos.some(p=>Math.hypot(p[0]-mx,p[1]-my)<p[2]+Q*.6))continue;
     g.save();g.translate(cx,cy);g.rotate(o.a);g.fillStyle='#63666a';g.fillRect(x0-cal/2,y0-cal/2,Q+cal,V+cal);g.fillStyle='#e4e0d066';for(let u=x0+cal;u<x0+Q-cal;u+=22)g.fillRect(u,y0-1,10,2);for(let u=y0+cal;u<y0+V-cal;u+=22)g.fillRect(x0-1,u,2,10);const bx=x0+cal/2,by=y0+cal/2,bw=Q-cal,bh=V-cal;g.fillStyle='#b9b4a6';g.fillRect(bx,by,bw,bh);
     if(rnd()<o.parque){g.fillStyle='#7f9a50';g.beginPath();g.roundRect(bx+5,by+5,bw-10,bh-10,8);g.fill();g.strokeStyle='#d6c99e';g.lineWidth=6;g.beginPath();g.moveTo(bx+8,by+8);g.lineTo(bx+bw-8,by+bh-8);g.moveTo(bx+bw-8,by+8);g.lineTo(bx+8,by+bh-8);g.stroke();g.fillStyle='#6fb0bd';g.beginPath();g.arc(bx+bw/2,by+bh/2,13,0,TAU);g.fill();for(let n=0;n<14;n++){const e=rnd(.32,.2),u=bx+rnd(bw-14,14),z=by+rnd(bh-14,14);g.drawImage(sello(t.noche?'selva':'arbol',n%5),u-54*e,z-54*e,120*e,120*e)}}
     else{const nx=bw>150?azar([1,2,3]):azar([1,2]),ny=azar([1,2]),gw=bw/nx,gh=bh/ny;for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){const x=bx+(a+.5)*gw,y=by+(b+.5)*gh,w=gw-12-rnd(10),h=gh-12-rnd(10);if(o.piscina&&rnd()<o.piscina*.5){g.fillStyle='#8fae58';g.fillRect(x-w/2,y-h/2,w,h);g.fillStyle='#f0ead8';g.beginPath();g.roundRect(x-w*.32,y-h*.28,w*.64,h*.56,9);g.fill();g.fillStyle='#46c0d6';g.beginPath();g.roundRect(x-w*.26,y-h*.2,w*.52,h*.4,8);g.fill();g.fillStyle='#ffffff55';g.fillRect(x-w*.2,y-h*.13,w*.2,3);if(t.noche)luego.push(()=>{const[X,Y]=wd(x,y);q.brillo(X,Y,w*.5,'#46d8f0',.5)});continue}
@@ -615,7 +622,7 @@ const VUELTAS=[3,5,10],NIVEL=[['facil',.8,.55,1],['normal',.92,.62,.3],['duro',.
 /* ---------- Trazado ---------- */
 // De metros a puntos del juego: escala, gira para que quepa apaisado y separa los tramos que se tocarían
 function giroPista(q){let ma=0,mv=0;for(let g=0;g<360;g+=5){const a=g*Math.PI/180,c=Math.cos(a),s=Math.sin(a),X=q.map(p=>p[0]*c-p[1]*s),Y=q.map(p=>p[0]*s+p[1]*c),v=Math.min(1.7/(Math.max(...X)-Math.min(...X)),1/(Math.max(...Y)-Math.min(...Y)));if(v>mv*1.002)mv=v,ma=a}return ma}
-function encajar(t){
+function* encajar(t){
  let q=t.m.map(p=>[...p]);const n0=q.length;let L=0;q.forEach((p,i)=>{const b=q[(i+1)%n0];L+=Math.hypot(b[0]-p[0],b[1]-p[1])});
  const E=clamp(L*2.3,6500,15000)/L;
  const ma=giroPista(q);
@@ -626,7 +633,7 @@ function encajar(t){
  {const o=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);for(let i=0;i<N;i++)for(let k=i+8;k<N-(i<8?8:0);k++){const a=d[i],b=d[(i+1)%N],p=d[k],q=d[(k+1)%N];if(o(a,b,p)*o(a,b,q)<0&&o(p,q,a)*o(p,q,b)<0)X=[i,k]}}t.cruz=!!X;
  // se mira solo lo que puede estar cerca: si un punto queda lejos, los siguientes también, y se saltan
  const DX=Float64Array.from(d,p=>p[0]),DY=Float64Array.from(d,p=>p[1]);
- for(let it=0;it<140;it++){
+ for(let it=0;it<140;it++){yield;
   let paso=0;for(let i=0;i<N;i++){const k=(i+1)%N;paso=Math.max(paso,Math.abs(DX[k]-DX[i]),Math.abs(DY[k]-DY[i]))}paso=paso*1.15+2;
   for(let i=0;i<N;i++)for(let k=i+16;k<N&&N-k+i>=16;k++){const x=DX[k]-DX[i],y=DY[k]-DY[i],e=Math.max(Math.abs(x),Math.abs(y));if(e>=SEP){k+=Math.max(0,Math.floor((e-SEP)/paso)-1);continue}
    if(X&&Math.abs(i-X[0])<22&&Math.abs(k-X[1])<22)continue;const r=Math.sqrt(x*x+y*y)||1;if(r<SEP&&r>20){const u=(SEP-r)*.12/r;DX[k]+=x*u;DY[k]+=y*u;DX[i]-=x*u;DY[i]-=y*u}}
@@ -636,8 +643,10 @@ function encajar(t){
  const M=LIM+66,x0=Math.min(...d.map(p=>p[0]))-M,y0=Math.min(...d.map(p=>p[1]))-M;t.p=d.map(p=>[p[0]-x0,p[1]-y0]);
  t.W=Math.max(...t.p.map(p=>p[0]))+M;t.H=Math.max(...t.p.map(p=>p[1]))+M;t.ini=t.p[0];Object.assign(t,TEMAS[t.tema]);t.agarre=1;
 }
-function trazar(t){
- encajar(t);
+// de una vez
+const deUna=g=>{let q;do q=g.next();while(!q.done);return q.value},trazar=t=>deUna(trazarG(t));
+function* trazarG(t){
+ yield* encajar(t);yield;
  const d=[],p=t.p,n=p.length;
  for(let i=0;i<n;i++){const a=p[(i+n-1)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];
   for(let k=0;k<40;k++){const s=k/40,f=j=>.5*(2*b[j]+(c[j]-a[j])*s+(2*a[j]-5*b[j]+4*c[j]-e[j])*s*s+(3*b[j]-a[j]-3*c[j]+e[j])*s*s*s);d.push([f(0),f(1)])}}
@@ -654,8 +663,8 @@ function trazar(t){
  s.forEach((q,i)=>{const a=at(i-4),b=at(i+4);q.k=wrap(Math.atan2(b.ty,b.tx)-Math.atan2(a.ty,a.tx))/48});
  // línea buena: se tensa como una goma dentro del asfalto
  const o=new Float64Array(N);
- for(const[sp,ve]of[[24,150],[12,150],[6,200],[3,60]])for(let it=0;it<ve;it++)for(let i=0;i<N;i++){const a=(i+N-sp)%N,b=(i+sp)%N,A=s[a],B=s[b],q=s[i];
-  const x=(A.x-A.ty*o[a]+B.x-B.ty*o[b])/2,y=(A.y+A.tx*o[a]+B.y+B.tx*o[b])/2;o[i]=clamp((x-q.x)*-q.ty+(y-q.y)*q.tx,24-MW,MW-24)}
+ for(const[sp,ve]of[[24,150],[12,150],[6,200],[3,60]])for(let it=0;it<ve;it++){if(it%4==0)yield;for(let i=0;i<N;i++){const a=(i+N-sp)%N,b=(i+sp)%N,A=s[a],B=s[b],q=s[i];
+  const x=(A.x-A.ty*o[a]+B.x-B.ty*o[b])/2,y=(A.y+A.tx*o[a]+B.y+B.tx*o[b])/2;o[i]=clamp((x-q.x)*-q.ty+(y-q.y)*q.tx,24-MW,MW-24)}}
  s.forEach((q,i)=>{q.o=o[i];q.lx=q.x-q.ty*o[i];q.ly=q.y+q.tx*o[i]});
  s.forEach((q,i)=>{const a=at(i-9),b=at(i+9);const h=Math.atan2(q.ly-a.ly,q.lx-a.lx),g=Math.atan2(b.ly-q.ly,b.lx-q.lx);q.r=54/Math.max(1e-4,Math.abs(wrap(g-h)))});
  t.s=s;t.N=N;t.L=L;t.at=at;
@@ -707,15 +716,17 @@ const categoria=()=>CATS[op.cat],mio=()=>categoria().coches[op.coche];
 /* ---------- Dibujo del paisaje ---------- */
 // baja el color y la luz del paisaje para que manden la pista y los coches
 const tono=(g,x,y,w,h,t)=>{g.save();g.globalCompositeOperation='saturation';g.globalAlpha=t.sat??.26;g.fillStyle='#808080';g.fillRect(x,y,w,h);g.globalCompositeOperation='multiply';g.globalAlpha=1;g.fillStyle=t.noche||t.luz||'#c6c9c6';g.fillRect(x,y,w,h);g.restore()};
-function paisaje(t){
- if(t.fondo)return t.fondo;
+const paisaje=t=>t.fondo||deUna(paisajeG(t));
+function* paisajeG(t){
+ if(t.fondo)return t.fondo;let tarea=null;
  const FE=t.fe=Math.min(1.4,4096/(W+2*PX),Math.sqrt((movil?6e6:10e6)/((W+2*PX)*(H+2*PY)))),AR=(W+2*PX)*(H+2*PY)/2.37e6,cv=lienzo((W+2*PX)*FE,(H+2*PY)*FE),g=cv.getContext('2d');let se=t.id.length*7919+t.N;
  const rnd=(a=1,b=0)=>{se=(se*16807)%2147483647;return b+(a-b)*(se/2147483647)};
  const lejos=(x,y)=>{let m=1e9;for(let i=0;i<t.N;i+=3){const q=t.s[i],d=(q.x-x)**2+(q.y-y)**2;if(d<m)m=d}m=Math.sqrt(m);for(let k=-KE;k<=KE;k+=4){const q=punto(t,k,carril(k)+22*rampa(k));m=Math.min(m,Math.hypot(q.x-x,q.y-y)+18)}return m};
  const casillas=new Map(),holgado=(x,y,u)=>{const i=Math.round(x/36),j=Math.round(y/36),k=i*4096+j;let d=casillas.get(k);if(d==null)casillas.set(k,d=lejos(i*36,j*36));const e=Math.hypot(x-i*36,y-j*36);return d-e>u||d+e>u&&lejos(x,y)>u};
  const puestos=[],rej=new Map();let metidos=0;
  const grandes=[],libre=(x,y,r)=>{if(grandes.length&&grandes.some(p=>Math.hypot(p[0]-x,p[1]-y)<p[2]+r*.6))return false;if(!holgado(x,y,LIM+r+6))return false;for(;metidos<puestos.length;metidos++){const p=puestos[metidos],k=Math.floor(p[0]/125)*999+Math.floor(p[1]/125);rej.has(k)?rej.get(k).push(p):rej.set(k,[p])}const i=Math.floor(x/125),j=Math.floor(y/125);for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++)for(const p of rej.get(a*999+b)||[])if(Math.hypot(p[0]-x,p[1]-y)<=(r+p[2])*.92)return false;return true};
- const poner=(n,r1,r2,f,ok=()=>1)=>{for(let i=0;i<n*AR;i++){const x=rnd(W+PX,-PX),y=rnd(H+PY,-PY),r=rnd(r2,r1)*1.15;if(ok(x,y,r)&&libre(x,y,r)){puestos.push([x,y,r]);f(x,y,r)}}};
+ const poner=(n,r1,r2,f,ok=()=>1)=>{tarea=ponerG(n,r1,r2,f,ok)};
+ function* ponerG(n,r1,r2,f,ok){for(let i=0;i<n*AR;i++){if(i%12==11)yield;const x=rnd(W+PX,-PX),y=rnd(H+PY,-PY),r=rnd(r2,r1)*1.15;if(ok(x,y,r)&&libre(x,y,r)){puestos.push([x,y,r]);f(x,y,r)}}};
  const poli=(pts,c)=>{g.fillStyle=c;g.beginPath();pts.forEach(p=>g.lineTo(p[0],p[1]));g.closePath();g.fill()};
  g.scale(FE,FE);g.translate(PX,PY);g.lineJoin='round';g.lineCap='round';
  g.fillStyle=t.suelo;g.fillRect(-PX,-PY,W+2*PX,H+2*PY);
@@ -736,25 +747,27 @@ function paisaje(t){
  {const c=lienzo(160,160),h=c.getContext('2d');for(let i=0;i<420;i++){h.fillStyle=rnd()<.5?'#0000000d':'#ffffff12';const r=rnd(3.2,.8);h.fillRect(rnd(160),rnd(160),r,r)}t.grano=c}
  const brillo=(x,y,r,c,a=1)=>{const k='luz'+c;let u=SELLOS[k];if(!u){u=SELLOS[k]=lienzo(64,64);const h=u.getContext('2d'),q=h.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,c);q.addColorStop(.35,c+'66');q.addColorStop(1,c+'00');h.fillStyle=q;h.fillRect(0,0,64,64)}g.globalCompositeOperation='lighter';g.globalAlpha=a*.6;g.drawImage(u,x-r,y-r,2*r,2*r);g.globalAlpha=1;g.globalCompositeOperation='source-over'};
  const dec=decorador({t,g,AR,rnd,lejos,libre,puestos,poner,poli,gradas,vallas,grandes,brillo});
- g.fillStyle=g.createPattern(t.grano,'repeat');g.fillRect(-PX,-PY,W+2*PX,H+2*PY);delete t.grano;dec.pinta=t.pinta;t.pinta(dec);
- tono(g,-PX,-PY,W+2*PX,H+2*PY,t);
+ g.fillStyle=g.createPattern(t.grano,'repeat');g.fillRect(-PX,-PY,W+2*PX,H+2*PY);delete t.grano;yield;
+ // la escena se apunta primero y se dibuja después, orden a orden
+ {const cola=[],ya=new Set(['W','H','monte','claro','junto','seco']);t.pinta(new Proxy(dec,{get:(o,k)=>ya.has(k)?o[k]:(...a)=>{cola.push([k,a])}}));for(const[k,a]of cola){const q=dec[k](...a);if(q?.next)yield* q;if(tarea){const q=tarea;tarea=null;yield* q}yield}}
+ tono(g,-PX,-PY,W+2*PX,H+2*PY,t);yield;
  // de noche, los focos alumbran la franja junto a la pista
  if(t.noche){const u=lienzo((W+2*PX)/8,(H+2*PY)/8),h=u.getContext('2d');h.scale(1/8,1/8);h.translate(PX,PY);h.lineJoin='round';h.strokeStyle='#ffe9bf';for(let w=660;w>=230;w-=14){h.globalAlpha=.036+(660-w)/13000;h.lineWidth=w;h.stroke(t.path)}g.save();g.globalCompositeOperation='soft-light';g.drawImage(u,-PX,-PY,W+2*PX,H+2*PY);g.restore();
   for(let k=0;k<t.N;k+=26){const q=t.at(k),z=k%52?1:-1,x=q.x-q.ty*z*(LIM+12),y=q.y+q.tx*z*(LIM+12);if(lejos(x,y)>LIM+6)dec.luego.push(()=>{brillo(x,y,90,'#ffe2b0',.55);g.fillStyle='#fff4dc';g.beginPath();g.arc(x,y,2.6,0,TAU);g.fill()})}}
- for(const f of dec.luego)f();
+ {let n=0;for(const f of dec.luego){f();if(++n%6==0)yield}}yield;
  {const u=lienzo(1,1).getContext('2d');u.fillStyle=t.fuera||t.suelo;u.fillRect(0,0,1,1);tono(u,0,0,1,1,t);t.bg=`rgb(${[...u.getImageData(0,0,1,1).data].slice(0,3)})`}
  // pista
  const tr=(w,c,d=[])=>{g.lineWidth=w;g.strokeStyle=c;g.setLineDash(d);g.stroke(t.path);g.setLineDash([])};
  const cb=new Path2D();for(let k=-KE;k<=KE;k++){const q=punto(t,k,carril(k));cb.lineTo(q.x,q.y)}
  const tb=(w,c,d=[])=>{g.lineCap='butt';g.lineWidth=w;g.strokeStyle=c;g.setLineDash(d);g.stroke(cb);g.setLineDash([])};
- g.save();g.translate(3,4);tr(LIM*2+8,'#0003');tb(56,'#0003');g.restore();
+ yield;g.save();g.translate(3,4);tr(LIM*2+8,'#0003');tb(56,'#0003');g.restore();
  tr(LIM*2+7,'#f4f1ea');tr(LIM*2+7,'#5f6368',[16,16]);tb(53,'#f4f1ea');tb(53,'#5f6368',[16,16]);tr(LIM*2,t.borde);tb(46,t.borde);
  g.lineCap='butt';
  for(let i=0;i<t.N;i++)if(Math.abs(t.s[i].k)>.0045){let j=i;while(j<t.N-1&&Math.abs(t.s[j].k)>.0045)j++;if(j-i>4){const l=g.lineWidth=MW*2+11;const ru=d=>{g.beginPath();for(let q=i;q<=j;q++)g.lineTo(t.s[q].x,t.s[q].y);g.setLineDash(d);g.stroke();g.setLineDash([])};g.strokeStyle='#f7f4ee';ru([]);g.strokeStyle='#a14a35';ru([9,9])}i=j}
  tb(40,'#efece4');tb(37,t.asf);tr(MW*2+1,'#efece4');tr(MW*2-3,t.asf);tapa(t,g);g.globalAlpha=.1;g.lineWidth=24;g.strokeStyle='#000';g.beginPath();t.s.forEach(q=>g.lineTo(q.lx,q.ly));g.closePath();g.stroke();g.globalAlpha=1;
  for(const[x,y,a,w,h,n]of t.vallas||[]){g.save();g.translate(x,y);g.rotate(Math.cos(a)<0?a+Math.PI:a);g.fillStyle='#0006';g.fillRect(-w/2+3,-h/2+7,w+7,h+5);g.fillStyle='#f4f2ec';g.fillRect(-w/2-3,-h/2-3,w+6,h+6);cartel(g,ANUNCIOS[n],w,h,true);g.restore()}
  // meta y parrilla
- const q=t.s[0];g.save();g.translate(q.x,q.y);g.rotate(Math.atan2(q.ty,q.tx));for(let i=0;i<2;i++)for(let j=0;j<14;j++){g.fillStyle=(i+j)%2?'#fff':'#181410';g.fillRect(i*6-6,1-MW+j*(MW-1)/7,6,(MW-1)/7+.2)}g.restore();
+ yield;const q=t.s[0];g.save();g.translate(q.x,q.y);g.rotate(Math.atan2(q.ty,q.tx));for(let i=0;i<2;i++)for(let j=0;j<14;j++){g.fillStyle=(i+j)%2?'#fff':'#181410';g.fillRect(i*6-6,1-MW+j*(MW-1)/7,6,(MW-1)/7+.2)}g.restore();
  for(let i=0;i<20;i++){const[k,o]=parrilla(i),s=t.at(Math.round(k));g.save();g.translate(s.x-s.ty*o,s.y+s.tx*o);g.rotate(Math.atan2(s.ty,s.tx));g.strokeStyle='#fffb';g.lineWidth=1.8;g.beginPath();g.moveTo(14,-10);g.lineTo(21,-10);g.lineTo(21,10);g.lineTo(14,10);g.stroke();g.restore()}
  // el puente se pinta sobre el fondo y se guarda aparte para taparlo por encima de los coches que pasan por debajo
  t.techos=[];const recorte=(pts,x0,y0,x1,y1,arr)=>{x0=Math.floor(x0);y0=Math.floor(y0);const c=lienzo((x1-x0)*FE,(y1-y0)*FE),h=c.getContext('2d');h.scale(FE,FE);h.translate(-x0,-y0);h.beginPath();pts.forEach(p=>h.lineTo(p[0],p[1]));h.closePath();h.clip();h.drawImage(cv,-PX,-PY,W+2*PX,H+2*PY);t.techos.push({img:c,x:x0,y:y0,w:c.width/FE,h:c.height/FE,arr})};
@@ -840,8 +853,11 @@ function colocar(conYo){
  lamina.width=200;lamina.height=M*55;{const h=lamina.getContext('2d');autos.forEach((a,i)=>{h.drawImage(a.c.mini,0,i*55);h.drawImage(a.c.som,100,i*55)})}
  yo=autos[g0];yo.humano=conYo;
 }
-function elegirPista(){const Q=PISTAS[op.pista];if(!Q.s)trazar(Q);if(P&&P!=Q)P.fondo=null;P=Q;W=P.W;H=P.H;cam={x:W/2,y:H/2};$('capa').replaceChildren(paisaje(P));modo='menu';reloj=0;colocar(false);
- for(let i=0;i<360;i++)paso(1/60);talla()}
+let deprisa=true,sinDibujo=false;
+// sinDibujo: solo al abrir la página, el paisaje llega después · deprisa: los coches ya repartidos por la pista
+function elegirPista(){turno++;const Q=PISTAS[op.pista];if(!Q.s)trazar(Q);if(P&&P!=Q)P.fondo=null;P=Q;W=P.W;H=P.H;cam={x:W/2,y:H/2};if(!sinDibujo)muestra();modo='menu';reloj=0;colocar(false);
+ if(deprisa)for(let i=0;i<360;i++)paso(1/60);talla()}
+function muestra(){$('capa').replaceChildren(paisaje(P));$('pista').classList.remove('vacia')}
 
 /* ---------- Física ---------- */
 const quedan=a=>VUELTAS[op.vueltas]-a.prog/P.N,goma=a=>1-.42*(1-a.neu)**2;
@@ -1015,7 +1031,13 @@ function mideMarco(){marco={x:0,y:0,w:cw,h:ch};if(!tactil||modo=='menu'||!cw)ret
 function talla(){const r=$('pista').getBoundingClientRect();dpr=Math.min(1.5,devicePixelRatio||1);cw=r.width;ch=r.height;cv.width=cw*dpr;cv.height=ch*dpr;if(P){mideMarco();fijar()}}
 const deCerca=()=>op.encima&&modo!='menu',todo=()=>{const m=modo=='menu'?170:10;return Math.min(marco.w/(W+m),marco.h/(H+m))},dx=()=>marco.x+marco.w/2-cw/2,dy=()=>marco.y+marco.h/2-ch/2;
 // el circuito entero se dibuja una sola vez al tamaño de la ventana; de cerca se mueve la capa grande
-function fijar(){const f=$('fijo'),c=deCerca();$('capa').hidden=!c;f.hidden=c;$('pista').style.background=P.bg;if(!c){f.width=cw*dpr;f.height=ch*dpr;const h=f.getContext('2d'),e=todo()*dpr;h.setTransform(e,0,0,e,f.width/2+dx()*dpr-W/2*e,f.height/2+dy()*dpr-H/2*e);h.imageSmoothingQuality='high';if(modo=='menu'){const A=W+2*PX,B=H+2*PY;for(const[i,j]of[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]]){const x=-PX+i*A,y=-PY+j*B;h.save();h.translate(i?2*x+A:0,j?2*y+B:0);h.scale(i?-1:1,j?-1:1);h.drawImage(P.fondo,x,y,A,B);h.restore()}const D=520,X=A-PX,Y=B-PY,fun=(x0,y0,x1,y1,...z)=>{const d=h.createLinearGradient(x0,y0,x1,y1);d.addColorStop(0,'#17191c1a');d.addColorStop(1,'#17191cf5');h.fillStyle=d;h.fillRect(...z)};fun(0,-PY,0,-PY-D,-9e3,-9e3,2e4+W,9e3-PY);fun(0,Y,0,Y+D,-9e3,Y,2e4+W,9e3);fun(-PX,0,-PX-D,0,-9e3,-9e3,9e3-PX,2e4+H);fun(X,0,X+D,0,X,-9e3,9e3,2e4+H)}h.drawImage(P.fondo,-PX,-PY,W+2*PX,H+2*PY)}pintar(true)}
+function* vistaG(t,f){f.width=cw*dpr;f.height=ch*dpr;const h=f.getContext('2d'),e=todo()*dpr;h.setTransform(e,0,0,e,f.width/2+dx()*dpr-W/2*e,f.height/2+dy()*dpr-H/2*e);h.imageSmoothingQuality='high';if(modo=='menu'){const A=W+2*PX,B=H+2*PY;for(const[i,j]of[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]]){const x=-PX+i*A,y=-PY+j*B;h.save();h.translate(i?2*x+A:0,j?2*y+B:0);h.scale(i?-1:1,j?-1:1);h.drawImage(t.fondo,x,y,A,B);h.restore();yield}const D=520,X=A-PX,Y=B-PY,fun=(x0,y0,x1,y1,...z)=>{const d=h.createLinearGradient(x0,y0,x1,y1);d.addColorStop(0,'#17191c1a');d.addColorStop(1,'#17191cf5');h.fillStyle=d;h.fillRect(...z)};fun(0,-PY,0,-PY-D,-9e3,-9e3,2e4+W,9e3-PY);fun(0,Y,0,Y+D,-9e3,Y,2e4+W,9e3);fun(-PX,0,-PX-D,0,-9e3,-9e3,9e3-PX,2e4+H);fun(X,0,X+D,0,X,-9e3,9e3,2e4+H)}h.drawImage(t.fondo,-PX,-PY,W+2*PX,H+2*PY)}
+function fijar(){const f=$('fijo'),c=deCerca();$('capa').hidden=!c;f.hidden=c;if(!P.fondo)return;$('pista').style.background=modo=='menu'?'':P.bg;if(c){pintar(true);return}const v=P.listo;P.listo=null;if(v&&modo=='menu'&&v.width==Math.floor(cw*dpr)&&v.height==Math.floor(ch*dpr)){f.width=v.width;f.height=v.height;f.getContext('2d').drawImage(v,0,0)}else deUna(vistaG(P,f));pintar(true)}
+// deja listo un circuito sin parar el juego: unos milisegundos por fotograma. Lo cancela cualquier otra elección
+let turno=0;function prepara(t,ms,fin){const mio_=++turno,o=(function*(){if(!t.s)yield* trazarG(t);yield;yield* paisajeG(t);yield;const v=lienzo(1,1);yield* vistaG(t,v);t.listo=v})();
+ const sigue=()=>{if(mio_!=turno){if(P!=t)t.fondo=t.listo=null;return}const a=W,b=H,t0=performance.now();let q;try{do{if(t.s){W=t.W;H=t.H}q=o.next()}while(!q.done&&performance.now()-t0<ms)}finally{W=a;H=b}q.done?fin():requestAnimationFrame(sigue)};requestAnimationFrame(sigue)}
+// lo que se ve ahora queda encima, quieto, y se desvanece sobre lo nuevo
+function funde(){const f=$('funde');if(calmo||modo!='menu'||!P?.fondo)return;f.width=cv.width;f.height=cv.height;const h=f.getContext('2d');h.drawImage($('fijo'),0,0);h.drawImage(cv,0,0);f.getAnimations().forEach(a=>a.cancel());f.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.animate([{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{f.hidden=true;f.width=1}}))}
 // --- gradas: el público se dibuja una vez en láminas de 4 posturas para 4 grados de ánimo; en cada grado se levantan unas pocas personas más
 const GW=312,GH=84,GE=1.5,publico=[],telas={},pancartas={};
 function lamGente(v){if(publico[v])return publico[v];const c=lienzo(GW*GE*4,GH*GE*4),h=c.getContext('2d'),ropa=['#ebebe6','#c23b30','#2f68b0','#e0b73a','#2f8f80','#24272b','#d9702c','#8db7d1','#7d55a6','#d78ba3'],piel=['#f0c9a4','#d9a577','#b07a4e','#7c5233','#543621'],pelo=['#2a1f19','#4b3423','#8a6239','#c9a25a','#1b1a1c','#8c8c8c'],moda=[[1,0],[2,0],[3,4],[6,5]][v];let q=v*977+31;const z=()=>(q=q*16807%2147483647)/2147483647;const P_=[];
@@ -1119,6 +1141,9 @@ function plano(){if(!op.encima||modo=='menu')return;const w=tactil?Math.min(150,
 /* ---------- Interfaz ---------- */
 const decir=t=>{$('aviso').textContent=t;$('aviso').hidden=false;aviso=2.2};
 const pideBox=()=>yo.fin==null&&(op.danos&&averia(yo)>.6&&quedan(yo)>.3||op.boxes&&(yo.gas*AUTON[op.vueltas]<Math.min(1.25,quedan(yo))||yo.neu<.25&&quedan(yo)>1));
+// nombre, dirección, texto corto y dibujo (20 x 20)
+const REDES=[['Instagram','https://www.instagram.com/boxboxthegame/','@boxboxthegame','<rect x="2.5" y="2.5" width="15" height="15" rx="4.5"/><circle cx="10" cy="10" r="3.6"/><path d="M14.4 5.6h.01"/>']];
+function ponRedes(){for(const[id,corto]of[['redes',1],['redesF',0]])$(id).innerHTML=REDES.map(([n,u,t,d])=>`<a href="${u}" target="_blank" rel="noopener" title="${tr('siguenos',n)}"${corto?` aria-label="${tr('siguenos',n)}"`:''}><svg viewBox="0 0 20 20" aria-hidden="true">${d}</svg>${corto?t:tr('siguenos',n)}</a>`).join('')}
 let avisado=false;const rotIc=(i,k)=>{$(i).lastElementChild.textContent=$(i).title=tr(k)};
 const tinte=v=>v<.03?'#eceae6':`hsl(${36-30*v} 82% ${64-14*v}%)`;
 function hudBox(){if(op.danos){$('dmo').style.fill=tinte(yo.morro);$('dch').style.fill=tinte(yo.chasis);const v=Math.round(averia(yo)*50);$('hdan').textContent=v+' %';$('ddan').classList.toggle('mal',averia(yo)>.6)}
@@ -1148,12 +1173,12 @@ function fichasCoches(){const f=op.cat+(document.fonts?.status||'');if(f==pintad
  [...$('coches').children].forEach((b,i)=>{b.firstChild.getContext('2d').drawImage(preparar({...categoria().coches[i]}).img,0,-6);b.onclick=()=>{op.coche=i;guarda();otra();menuPinta();sala?.presence({k:i})}})}
 const otra=()=>{colocar(false);for(let k=0;k<200;k++)paso(1/60)};
 $('cat').innerHTML=CATS.map(c=>`<button data-t="${c.n}"></button>`).join('');[...$('cat').children].forEach((b,i)=>b.onclick=()=>{op.cat=i;guarda();otra();menuPinta()});
-document.fonts&&Promise.all(['800 italic 20px "Barlow Condensed"','600 20px "Barlow Condensed"','700 20px "Barlow Condensed"'].map(f=>document.fonts.load(f))).then(()=>{if(modo=='menu'){PISTAS.forEach(t=>t.fondo=null);elegirPista();menuPinta()}},()=>{});
+const letras=document.fonts?Promise.all(['800 italic 20px "Barlow Condensed"','600 20px "Barlow Condensed"','700 20px "Barlow Condensed"'].map(f=>document.fonts.load(f))).then(()=>{letras.ya=true;if(letras.tarde&&modo=='menu'){PISTAS.forEach(t=>t.fondo=t.listo=null);funde();elegirPista()}if(modo=='menu')menuPinta()},()=>{}):Promise.resolve();
 // circuitos por zonas, para no recorrer una lista larga
 const ZONAS=['eu','am','as','otros','mio'],zonaDe=t=>t.zona||'mio';let zona='';
 function fichas(){zona=zonaDe(PISTAS[op.pista]||PISTAS[0]);pintaZona()}
 function pintaZona(){const n=z=>PISTAS.filter(t=>zonaDe(t)==z).length;$('zonas').innerHTML=ZONAS.map(z=>`<button aria-pressed="${z==zona}">${tr(z)}${n(z)?` <small>${n(z)}</small>`:''}</button>`).join('');$('zonas').setAttribute('aria-label',tr('zonas'));[...$('zonas').children].forEach((b,i)=>b.onclick=()=>{zona=ZONAS[i];pintaZona();$('zonas').children[i].focus()});
- const c=$('circuitos');c.replaceChildren(...PISTAS.flatMap((t,i)=>{if(zonaDe(t)!=zona)return[];const m=miniatura(t),b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<svg viewBox="0 0 ${m.w} ${m.h}" stroke-width="5" aria-hidden="true"><path d="${m.d}"/></svg><span>${bandera(t)}</span>`;b.lastChild.append(nomPista(t));b.setAttribute('aria-pressed',i==op.pista);b.onclick=()=>{op.pista=i;guarda();elegirPista();menuPinta()};return[b]}));
+ const c=$('circuitos');c.replaceChildren(...PISTAS.flatMap((t,i)=>{if(zonaDe(t)!=zona)return[];const m=miniatura(t),b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<svg viewBox="0 0 ${m.w} ${m.h}" stroke-width="5" aria-hidden="true"><path d="${m.d}"/></svg><span>${bandera(t)}</span>`;b.lastChild.append(nomPista(t));b.setAttribute('aria-pressed',i==op.pista);b.onclick=()=>{op.pista=i;guarda();funde();elegirPista();menuPinta()};return[b]}));
  if(zona=='mio'){const b=document.createElement('button');b.id='carga';b.innerHTML='<b>+</b><span></span>';b.lastChild.textContent=tr('cargar');b.onclick=()=>$('archivo').click();c.append(b)}}
 /* Cargar circuitos: GeoJSON, GPX, KML o CSV en metros (x,y) */
 function leer(txt,nombre){
@@ -1191,13 +1216,14 @@ const dibMandos=()=>{const li=(k,t)=>`<li><svg viewBox="0 0 20 20" aria-hidden="
 const ponTeclas=si=>{const e=$('teclas');if(si)e.innerHTML=dibMandos();e.hidden=!si};
 let recAntes=null;
 function salir(){ // empieza la carrera
+ turno++;if(!P.fondo)muestra();$('funde').hidden=true;
  sonar();au?.x.resume();sueltaTodo();document.activeElement?.blur();window.focus();
  $('app').classList.add('corre');$('caja').hidden=true;$('aviso').hidden=true;modo='sale';cuenta=3.2;vivas=0;reloj=0;colocar(true);cam={x:yo.x,y:yo.y};[...$('luces').children].forEach(l=>l.className='');$('luces').hidden=false;ensena=true;recAntes=op.rec3[P.id+'-'+op.cat]??null;ponTeclas(!tactil&&!op.sabe);miraGiro();talla();hud();apuntaSalida();
 }
 function volver(){$('teclas').hidden=true;if(sala?.rapida){dejar();return}if(car){car=null;sala?.presence({en:null,p:null})}modo='menu';if(enGira)ajustaGira();miraGiro();$('app').classList.remove('corre');$('caja').hidden=true;$('gan').hidden=true;$('luces').hidden=true;$('aviso').hidden=true;elegirPista();menuPinta();pintaSala();rotula();if(enGira){pintaGira();$('menu').scrollTop=0;$('app').scrollIntoView();$('carr').querySelector('.gtabs button[aria-pressed=true]')?.focus()}else $('ya').focus()}
 // el botón del cuadro que saca de la carrera
 const rotula=()=>{if(sala?.rapida)return;const fin=enGira&&modo!='menu'&&yo.fin!=null;$('bmenu').textContent=tr(enGira?fin?'sigueG':'alEquipo':'cambiar');$('bmenu').className=fin?'fuerte':''};
-let antes='';const ponAyuda=t=>{$('cop').hidden=false;$('podio').innerHTML=dibMandos();$('podio').hidden=false;$('ctxt').textContent=t+tr('tBox',tr(P.z>0?'izquierda':'derecha'))};
+let antes='';const ponAyuda=t=>{$('cop').hidden=false;$('redesF').hidden=true;$('podio').innerHTML=dibMandos();$('podio').hidden=false;$('ctxt').textContent=t+tr('tBox',tr(P.z>0?'izquierda':'derecha'))};
 function pausa(si){
  if(car){if(si&&modo!='menu'&&yo.fin==null&&$('caja').hidden){$('ctit').textContent=tr('pausa');ponAyuda(tr('sigue')+' ');$('clis').innerHTML='';$('bseguir').hidden=false;$('bseguir').textContent=tr('seguir');$('botra').hidden=true;$('caja').hidden=false;$('bseguir').focus();sueltaTodo()}
   else if(yo.fin==null){$('caja').hidden=true;document.activeElement?.blur()}return}
@@ -1209,7 +1235,7 @@ function tabla(){const sc=$('clis').scrollTop;requestAnimationFrame(()=>{if(vist
 // los tres primeros, los puestos ganados desde la parrilla y si hay mejor vuelta
 function podio(){const o=orden(),q=o.slice(0,3).filter(a=>a.fin!=null),z=$('podio');z.hidden=false;const s=yo.n-o.indexOf(yo),L=[[s>0?tr(s==1?'gPue1':'gPue',s):s<0?tr(s==-1?'pPue1':'pPue',-s):tr('iPue'),s>0]];if(!enGira&&yo.mejor!=null&&(recAntes==null||yo.mejor<recAntes-1e-6))L.push([tr('mVue',mmss(yo.mejor)),true]);
  z.innerHTML=`<div class="pod">${[1,0,2].map(i=>q[i]?`<div class="p${i+1}${q[i]==yo?' yo':''}"><canvas width="128" height="64"></canvas><span>${limpio(q[i].piloto)}</span><b>${i+1}</b></div>`:'<div></div>').join('')}</div><ul class="lo">${L.map(([t,si])=>`<li${si?' class="si"':''}>${t}</li>`).join('')}</ul>`;let k=0;for(const i of[1,0,2])if(q[i])z.querySelectorAll('canvas')[k++].getContext('2d').drawImage(q[i].c.img,4,-1,120,66)}
-function acabar(){apuntaLlegada();if(car)car.visto=true;$('aviso').hidden=true;const p=orden().indexOf(yo)+1;$('ctit').textContent=p==1?tr('ganas'):tr('quedas',p);$('ctxt').textContent=tr('resumen',nomPista(P),VUELTAS[op.vueltas],mmss(yo.mejor));tabla();podio();$('cop').hidden=true;$('bseguir').hidden=true;$('botra').className='fuerte';$('botra').hidden=!!car&&!soyJefe()&&!sala?.rapida||enGira;botones();rotula();
+function acabar(){apuntaLlegada();if(car)car.visto=true;$('aviso').hidden=true;const p=orden().indexOf(yo)+1;$('ctit').textContent=p==1?tr('ganas'):tr('quedas',p);$('ctxt').textContent=tr('resumen',nomPista(P),VUELTAS[op.vueltas],mmss(yo.mejor));tabla();podio();$('cop').hidden=true;$('redesF').hidden=false;$('bseguir').hidden=true;$('botra').className='fuerte';$('botra').hidden=!!car&&!soyJefe()&&!sala?.rapida||enGira;botones();rotula();
  pitido(660,.3);setTimeout(()=>{if(modo=='corre'&&yo.fin){if(enGira)cierraCarrera();$('caja').hidden=false;visto=false;tabla();podio();(car||enGira?$('bmenu'):$('botra')).focus()}},1700)}
 $('bfull').hidden=!document.fullscreenEnabled;$('bfull').onclick=e=>{e.currentTarget.blur();(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{$('bfull').hidden=true})};document.addEventListener('fullscreenchange',()=>rotIc('bfull',document.fullscreenElement?'reducir':'ampliar'));
 $('ya').onclick=$('botra').onclick=()=>{if(enGira){correGira(metaViva);return}if(sala?.rapida){dejar();buscaRapida();return}if(!sala&&op.vista=='azar'&&modo=='menu'){buscaRapida();return}apaisar();sala?lanzar():salir()};$('bmenu').onclick=volver;$('bseguir').onclick=()=>pausa(false);$('bpausa').onclick=()=>pausa(true);
@@ -1552,17 +1578,22 @@ function bucle(t){requestAnimationFrame(bucle);const dt=Math.min(.05,(t-ult)/100
  motor();pintar();plano();banderazo();if(yo.box!=cajaAntes){if(yo.box=='para'&&modo=='corre'){pistola();setTimeout(()=>yo.box=='para'&&pistola(),1900)}if(cajaAntes=='para'&&yo.box=='sale')pitido(990,.35);cajaAntes=yo.box}}
 $('idiomas').innerHTML=IDIOMAS.map(i=>`<button lang="${i[0]}" title="${i[1]}" aria-label="${i[1]}">${i[0].toUpperCase()}</button>`).join('');
 const pintaIdioma=()=>[...$('idiomas').children].forEach((b,i)=>b.setAttribute('aria-pressed',IDIOMAS[i][0]==op.idioma));
-[...$('idiomas').children].forEach((b,i)=>b.onclick=()=>{$('idiomas').classList.toggle('ab');if(IDIOMAS[i][0]==op.idioma)return;op.idioma=op.lengua=IDIOMAS[i][0];guarda();pintaIdioma();traducir();fichas();PISTAS.forEach(t=>t.fondo=null);elegirPista();menuPinta()});
-pintaIdioma();traducir();
+[...$('idiomas').children].forEach((b,i)=>b.onclick=()=>{$('idiomas').classList.toggle('ab');if(IDIOMAS[i][0]==op.idioma)return;op.idioma=op.lengua=IDIOMAS[i][0];guarda();pintaIdioma();traducir();ponRedes();fichas();PISTAS.forEach(t=>t.fondo=null);elegirPista();menuPinta()});
+pintaIdioma();traducir();ponRedes();
 const mira=new ResizeObserver(talla);mira.observe($('pista'));
 op.cat=clamp(op.cat|0,0,1);op.coche=clamp(op.coche|0,0,9);op.parr=clamp(op.parr|0,0,2);{let bolsa=[];op.pista=0;const otro=()=>{if(!bolsa.length)bolsa=PISTAS.map((_,i)=>i).filter(i=>i!=op.pista&&!['otros','mio'].includes(zonaDe(PISTAS[i]))).sort(()=>Math.random()-.5);return bolsa.pop()};op.pista=otro();fichas();
- if(!calmo){const EV=['pointerdown','keydown','wheel','touchstart'],para=()=>{clearInterval(reloj_);EV.forEach(e=>removeEventListener(e,para,true));$('menu').removeEventListener('pointermove',para);$('pista').classList.remove('cambia')};
-  const reloj_=setInterval(()=>{if(document.hidden)return;if(modo!='menu'||sala||espero||enGira){para();return}$('pista').classList.add('cambia');setTimeout(()=>{if(!$('pista').classList.contains('cambia'))return;const t=performance.now();op.pista=otro();fichas();elegirPista();menuPinta();$('pista').classList.remove('cambia');if(performance.now()-t>700)para()},420)},9000);
-  EV.forEach(e=>addEventListener(e,para,true));$('menu').addEventListener('pointermove',para)}}op.vueltas=clamp(op.vueltas|0,0,2);op.nivel=clamp(op.nivel|0,0,2);
-elegirPista();menuPinta();if(!MODOS.some(m=>m[0]==op.vista)||!hayModo(op.vista))op.vista='sola';if(/^#[A-Za-z0-9]{4}$/.test(location.hash)&&op.vista=='carrera')op.vista='sola';{const v=op.vista;op.vista='';ponModo(v)}
+ if(!calmo){const EV=['pointerdown','keydown','wheel','touchstart'];let fin=false,lista=null,desde=0;
+  const libre=()=>modo=='menu'&&!sala&&!espero&&!enGira&&!$('pista').classList.contains('vacia'),para=()=>{fin=true;if(lista!=null)turno++;EV.forEach(e=>removeEventListener(e,para,true));$('menu').removeEventListener('pointermove',para)};
+  const mide=t=>{if(fin)return;requestAnimationFrame(mide);if(!libre()){desde=0;return}if(!desde)desde=t;
+   if(lista==null){if(t-desde>1500){const i=lista=otro();prepara(PISTAS[i],6,()=>{lista=-1-i})}}
+   else if(lista<0&&t-desde>8500){op.pista=-1-lista;lista=null;desde=t;funde();deprisa=false;elegirPista();deprisa=true;$('circuitos').classList.add('entra');fichas();menuPinta();setTimeout(()=>$('circuitos').classList.remove('entra'),900)}};
+  requestAnimationFrame(mide);EV.forEach(e=>addEventListener(e,para,true));$('menu').addEventListener('pointermove',para)}}
+// primero sale el menú; el paisaje se dibuja en cuanto hay letras y aparece poco a poco
+$('pista').classList.add('vacia');sinDibujo=true;deprisa=false;elegirPista();sinDibujo=false;deprisa=true;menuPinta();if(!MODOS.some(m=>m[0]==op.vista)||!hayModo(op.vista))op.vista='sola';if(/^#[A-Za-z0-9]{4}$/.test(location.hash)&&op.vista=='carrera')op.vista='sola';{const v=op.vista;op.vista='';ponModo(v)}
+if(!P.fondo){const de=P;Promise.race([letras,new Promise(s=>setTimeout(s,900))]).then(()=>{if(P!=de||P.fondo)return;letras.tarde=!letras.ya;prepara(P,16,()=>{muestra();talla()})})}
 pintar(true);requestAnimationFrame(bucle);
 apunta('/','Visitas al juego',false);
-window.boxbox={ponModo,get espero(){return espero},buscaRapida,get gira(){return gira},abreGira,nuevaGira,ajustaGira,cierraCarrera,parrillaGira,objetivos,clasiP,clasiE,reparte,otraTemporada,correGira,codigoGira,traeGira,pintaGira,otraG:g=>gira=g,motor,golpe,get mus(){return mus},get au(){return au},quiere,get car(){return car},get sala(){return sala},get mi(){return mi},director,remoto,get cam(){return cam},get autos(){return autos},get yo(){return yo},get P(){return P},get modo(){return modo},get reloj(){return reloj},set modo(m){modo=m},op,paso,tec,CATS,PISTAS,TEXTOS,elegirPista,salir,leer,cargar};
+window.boxbox={prepara,paisajeG,ponModo,get espero(){return espero},buscaRapida,get gira(){return gira},abreGira,nuevaGira,ajustaGira,cierraCarrera,parrillaGira,objetivos,clasiP,clasiE,reparte,otraTemporada,correGira,codigoGira,traeGira,pintaGira,otraG:g=>gira=g,motor,golpe,get mus(){return mus},get au(){return au},quiere,get car(){return car},get sala(){return sala},get mi(){return mi},director,remoto,get cam(){return cam},get autos(){return autos},get yo(){return yo},get P(){return P},get modo(){return modo},get reloj(){return reloj},set modo(m){modo=m},op,paso,tec,CATS,PISTAS,TEXTOS,elegirPista,salir,leer,cargar};
 }
 </script>
 </body>
