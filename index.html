@@ -43,6 +43,7 @@ h1,h2,b,button,.hud{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-ser
 canvas{display:block}
 #pista>canvas{position:absolute;inset:0;width:100%;height:100%}
 #pista>canvas[hidden]{display:none}@keyframes entra{from{opacity:.25}}#circuitos.entra>*{animation:entra .8s ease-out}#fijo,#c{transition:opacity .7s}.vacia #fijo,.vacia #c{opacity:0;transition:none}
+#velo{position:absolute;inset:0;background:#222e3e}#lluvia{position:absolute;inset:0;overflow:hidden;pointer-events:none}#lluvia i{position:absolute;inset:-420px -320px;transform:rotate(15deg);opacity:.5;animation:cae .3s linear infinite;will-change:transform}#lluvia i+i{opacity:.38;background-size:410px;animation:cae2 .36s linear infinite}@keyframes cae{from{transform:rotate(15deg) translateY(-256px)}to{transform:rotate(15deg) translateY(0)}}@keyframes cae2{from{transform:rotate(15deg) translateY(-410px)}to{transform:rotate(15deg) translateY(0)}}@media(prefers-reduced-motion:reduce){#lluvia i{animation:none!important}}
 #capa{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #menu{overflow-y:auto;padding:clamp(14px,1.6vw,26px) clamp(16px,2.2vw,30px);display:flex;flex-direction:column;gap:10px}
 #cab{position:relative}#arriba{position:absolute;right:0;top:4px;display:flex;gap:4px}#idiomas{gap:4px}#bnota{padding:4px 9px;display:grid;place-items:center}#bnota[aria-pressed=false],#bmus[aria-pressed=false]{color:#8d9298;text-decoration:line-through}#bnota[aria-pressed=false] svg{opacity:.45}#idiomas button{font-size:16px;padding:4px 9px;min-width:40px}
@@ -58,6 +59,7 @@ button:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 .rej button{padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
 .rej button[aria-pressed=true],.fila button[aria-pressed=true]{background:var(--tinta);color:var(--sol)}
 @media(max-width:560px){#sCat,#sCat section{display:block;width:100%}#sCat h2{margin:0 0 6px}#cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#cat button{padding-inline:2px}}
+.dep.agua svg{stroke:#6fc4f5;color:#6fc4f5}.dep.agua i{--c:#6fc4f5}
 .rej canvas{width:100%;max-width:76px;aspect-ratio:2/1}
 .rej svg{width:100%;height:44px;fill:none;stroke:currentColor;stroke-linejoin:round}
 #ficha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 14px;grid-auto-flow:column;grid-template-rows:auto auto;margin-top:8px;font-size:15px}
@@ -65,8 +67,8 @@ button:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 #ficha i::before{content:"";display:block;height:100%;width:var(--v);background:var(--tinta)}
 #ficha span{grid-row:1}#ficha i{grid-row:2}
 .ops{display:flex;flex-wrap:wrap;gap:6px 16px}.ops section{display:flex;align-items:center;gap:8px}.ops h2{margin:0;font-size:19px}
-#info,#fuente{font-size:15px;margin-top:6px!important}#fuente{font-size:13px}#fuente a{color:inherit}#quita{min-height:32px;padding:2px 10px;font-size:16px}
-#carga b{font-size:32px;line-height:34px;font-weight:600}.ops button{padding:6px 10px}
+#info,#fuente{font-size:15px;margin-top:6px!important}#fuente{font-size:13px}#fuente a{color:inherit}
+.ops button{padding:6px 10px}
 .fila{display:flex;gap:6px}
 #ya,.fuerte{background:var(--rojo)!important;color:#141517}
 #ya{font-size:28px;font-weight:700;min-height:52px;flex:1.6}
@@ -184,8 +186,8 @@ Copyright (c) 2020 @catamphetamine <purecatamphetamine@gmail.com>
   <div><button id="bvista" class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/><circle cx="10" cy="10" r="2"/></svg><span></span></button><button id="bson" class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.500v-11L6 8z"/><path class="so" d="M13 7.500a4 4 0 0 1 0 5M15.300 5a7.500 7.500 0 0 1 0 10"/><path class="no" d="M13.500 8l4 4M17.500 8l-4 4"/></svg><span></span></button><button id="bmus" class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 15V4.500l9-2v10.500"/><circle cx="5" cy="15" r="2"/><circle cx="14" cy="13" r="2"/></svg><span data-t="musica">Music</span></button><button id="bfull" class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/></svg><span></span></button><button id="bpausa" class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><span data-t="pausa">Pause</span></button></div>
  </div>
  <div id="pista">
-  <canvas id="fijo"></canvas><div id="capa" hidden></div>
-  <canvas id="c" aria-label="Track seen from above"></canvas><canvas id="funde" aria-hidden="true" hidden></canvas>
+  <canvas id="fijo"></canvas><div id="capa" hidden></div><div id="velo" hidden></div>
+  <canvas id="c" aria-label="Track seen from above"></canvas><canvas id="funde" aria-hidden="true" hidden></canvas><div id="lluvia" aria-hidden="true" hidden></div>
   <div id="luces" hidden><i></i><i></i><i></i></div>
   <div id="aviso" hidden></div>
   <div id="tactil"><div class="zona" id="zgiro"><p class="pista_" data-t="apunta">Point where you want to go</p><div class="mando"><svg viewBox="0 0 132 132" aria-hidden="true" fill="#f4f1ea99"><path d="M66 8l7 9H59zM66 124l7-9H59zM8 66l9-7v14zM124 66l-9-7v14z"/></svg><i><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M43 23l-9 5H16l-4 5H7V13h5l4 5h18z" fill="#f4f1ea"/><path d="M12 9h7v6h-7zM12 31h7v6h-7zM30 11h6v5h-6zM30 30h6v5h-6z" fill="#8d9298"/><circle cx="22" cy="23" r="3.5" fill="#ff6a1a"/></svg></i></div></div><div class="zona" id="zfre"><p class="pista_" data-t="aceleraSolo">Throttle is automatic. Touch to brake</p><div class="mando"><svg viewBox="0 0 46 40" aria-hidden="true"><rect x="8" y="3" width="30" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 10h18M14 15.5h18M14 21h18M23 28v9" stroke="currentColor" stroke-width="3" fill="none"/></svg><span data-t="freno">Brake</span></div></div></div>
@@ -201,8 +203,8 @@ Copyright (c) 2020 @catamphetamine <purecatamphetamine@gmail.com>
   <section id="carr" hidden></section>
   <section id="linea" hidden></section>
   <section id="sCoches"><div class="ops" id="sCat"><section><h2 data-t="categoria">Class</h2><div class="fila" id="cat"></div></section></div><p id="ctxtcat"></p><div class="rej" id="coches"></div><div id="ficha"></div></section>
-  <section id="sPista"><h2 data-t="circuito">Choose your track</h2><div class="fila" id="zonas" role="group"></div><div class="rej" id="circuitos"></div><input type="file" id="archivo" accept=".geojson,.json,.gpx,.kml,.csv,.txt" hidden><p id="info"></p></section>
-  <div class="ops" id="reglas"><section><h2 data-t="vueltas">Laps</h2><div class="fila" id="vueltas"></div></section><section><h2 data-t="rivales">Rivals</h2><div class="fila" id="nivel"></div></section><section><h2 data-t="coches">Cars</h2><div class="fila" id="parr"></div></section><section><h2 data-t="con">Include</h2><div class="fila" id="extras"></div></section></div>
+  <section id="sPista"><h2 data-t="circuito">Choose your track</h2><div class="fila" id="zonas" role="group"></div><div class="rej" id="circuitos"></div><p id="info"></p></section>
+  <div class="ops" id="reglas"><section><h2 data-t="vueltas">Laps</h2><div class="fila" id="vueltas"></div></section><section><h2 data-t="rivales">Rivals</h2><div class="fila" id="nivel"></div></section><section><h2 data-t="clima_">Weather</h2><div class="fila" id="tiempo"></div></section><section><h2 data-t="coches">Cars</h2><div class="fila" id="parr"></div></section><section><h2 data-t="con">Include</h2><div class="fila" id="extras"></div></section></div>
   <div id="barra"><button id="ya" data-t="correr">Start race</button></div>
   <p id="pintro" data-t="intro"></p>
   <p id="fuente"></p>
@@ -225,7 +227,7 @@ const TEXTOS={
  protoTxt:'Prototipos cerrados y muy estables: los más rápidos en recta, pero pesan y hay que frenar antes. Cada carrera pasa del día a la noche.|Closed-cockpit prototypes. Rock steady and the fastest on the straights, but they carry weight, so brake early. Every race runs from day into night.|Prototypes fermés et très stables : les plus rapides en ligne droite, mais ils sont lourds, freinez plus tôt. Chaque course passe du jour à la nuit.|Geschlossene Prototypen: sehr stabil und auf der Geraden am schnellsten, aber schwer, also früher bremsen. Jedes Rennen führt vom Tag in die Nacht.',
  stockTxt:'Pesados y potentes: patinan, frenan largo y se empujan sin miedo.|Heavy and powerful. They slide, take an age to stop and love trading paint.|Lourdes et puissantes : elles glissent, freinent long et se poussent.|Schwer und stark: Sie rutschen, bremsen lang und rempeln gern.',
  velocidad:'Velocidad|Speed|Vitesse|Tempo',aceleracion:'Aceleración|Acceleration|Accélération|Beschleunigung',agarre:'Agarre|Grip|Adhérence|Grip',
- circuito:'Elige circuito|Choose your track|Choisissez un circuit|Strecke wählen',cargar:'Cargar archivo|Load a file|Charger|Datei laden',quitar:'Quitar|Remove|Retirer|Entfernen',
+ circuito:'Elige circuito|Choose your track|Choisissez un circuit|Strecke wählen',
  valles:'Recta larguísima y curvas rápidas.|A never-ending straight and plenty of fast corners.|Très longue ligne droite et virages rapides.|Sehr lange Gerade und schnelle Kurven.',
  isla:'Rectas, frenadas fuertes y horquilla en una isla.|Long straights, big stops and a hairpin, all on an island.|Lignes droites, gros freinages et épingle sur une île.|Geraden, harte Bremszonen und eine Haarnadel auf einer Insel.',
  parque:'Curvas veloces alrededor del lago.|Quick, flowing corners around a lake.|Virages rapides autour du lac.|Schnelle Kurven rund um den See.',
@@ -261,9 +263,9 @@ const TEXTOS={
  pampa:'Curvones abiertos y un tramo final muy lento.|Wide sweepers and a very slow final section.|De grandes courbes et une dernière partie très lente.|Weite Bögen und ein sehr langsamer Schlussteil.',n_pampa:'Pampa del Plata|Silver Pampas|Pampa argentée|Silberne Pampa',
  lagos:'Eses veloces cuesta arriba entre árboles de otoño.|Fast uphill esses among autumn trees.|Des S rapides en montée parmi les arbres d’automne.|Schnelle S-Kurven bergauf zwischen Herbstbäumen.',n_lagos:'Lagos de Otoño|Autumn Lakes|Lacs d’Automne|Herbstseen',
  siguenos:'Síguenos en {0}|Follow us on {0}|Suivez-nous sur {0}|Folge uns auf {0}',
- zonas:'Zonas|Regions|Régions|Regionen',eu:'Europa|Europe|Europe|Europa',am:'América|Americas|Amériques|Amerika',as:'Asia y Pacífico|Asia-Pacific|Asie-Pacifique|Asien-Pazifik',otros:'Otros|Others|Autres|Weitere',mio:'Tuyos|Yours|Les vôtres|Deine',
- propio:'Circuito cargado por ti.|Your own track.|Circuit chargé par vous.|Von dir geladene Strecke.',tuMejor:' Tu mejor vuelta: {0}.| Your best lap: {0}.| Votre meilleur tour : {0}.| Deine beste Runde: {0}.',
- malArchivo:'No encuentro un circuito cerrado en ese archivo. Prueba con GeoJSON, GPX, KML o un CSV con x,y en metros.|Couldn’t find a closed circuit in that file. Try GeoJSON, GPX, KML or a CSV with x,y in metres.|Aucun circuit fermé dans ce fichier. Essayez GeoJSON, GPX, KML ou un CSV avec x,y en mètres.|Keine geschlossene Strecke in dieser Datei. Versuche GeoJSON, GPX, KML oder eine CSV mit x,y in Metern.',
+ zonas:'Zonas|Regions|Régions|Regionen',eu:'Europa|Europe|Europe|Europa',am:'América|Americas|Amériques|Amerika',as:'Asia y Pacífico|Asia-Pacific|Asie-Pacifique|Asien-Pazifik',otros:'Otros|Others|Autres|Weitere',
+ tuMejor:' Tu mejor vuelta: {0}.| Your best lap: {0}.| Votre meilleur tour : {0}.| Deine beste Runde: {0}.',
+
  vueltas:'Vueltas|Laps|Tours|Runden',rivales:'Rivales|Rivals|Rivaux|Gegner',facil:'Fáciles|Easy|Faciles|Leicht',normal:'Normales|Normal|Normaux|Mittel',duro:'Duros|Hard|Durs|Schwer',coches:'Coches|Cars|Voitures|Autos',con:'Con|Include|Avec|Mit',
  boxes:'Boxes|Pits|Stands|Boxen',danos:'Daños|Damage|Dégâts|Schäden',
  boxesT:'Paradas para repostar y cambiar ruedas|Pit stops for fuel and fresh tyres|Arrêts pour ravitailler et changer les pneus|Stopps zum Tanken und Reifenwechseln',danosT:'Los choques estropean el coche|Crashes damage your car|Les chocs abîment la voiture|Unfälle beschädigen das Auto',
@@ -284,6 +286,10 @@ const TEXTOS={
  graves:'Daños graves: entra en boxes|Heavy damage: box this lap|Gros dégâts : rentrez aux stands|Schwere Schäden: an die Box!',morro:'Morro dañado: giras menos|Nose damaged: less steering|Avant abîmé : vous tournez moins|Front beschädigt: weniger Lenkung',chasis:'Carrocería dañada: corres menos|Bodywork damaged: down on speed|Carrosserie abîmée : moins de vitesse|Karosserie beschädigt: weniger Tempo',
  dePista:'De vuelta a la pista|Back on track|De retour sur la piste|Zurück auf der Strecke',record:'Récord de vuelta: {0}|Lap record: {0}|Record du tour : {0}|Rundenrekord: {0}',ultima:'Última vuelta|Final lap|Dernier tour|Letzte Runde',
  cambiando:'Cambiando neumáticos…|Changing tyres…|Changement de pneus…|Reifenwechsel…',reparando:'Reparando daños: queda un {0} %|Repairs: {0}% to go|Réparation : reste {0} %|Reparatur: noch {0} %',cargando:'Gasolina al {0} %. Sales en cuanto acabe|Fuel at {0}%. You’ll go as soon as it’s done|Essence à {0} %. Départ dès la fin|Sprit bei {0} %. Danach geht es los',
+ tLiso:'Neumáticos de seco|Slicks|Pneus slicks|Slicks',tAgua:'Neumáticos de lluvia|Rain tyres|Pneus pluie|Regenreifen',llueveEn:'Lluvia en {0} s|Rain in {0} s|Pluie dans {0} s|Regen in {0} s',llueve:'Lluvia|Rain|Pluie|Regen',escampaEn:'Deja de llover en {0} s|Rain stops in {0} s|Fin de la pluie dans {0} s|Regen endet in {0} s',secandose:'La pista se seca|Track is drying|La piste sèche|Strecke trocknet',
+ ponAgua:'Pista mojada: entra a por neumáticos de lluvia|Wet track: box for rain tyres|Piste mouillée : rentrez monter les pneus pluie|Nasse Strecke: an die Box, Regenreifen!',ponLiso:'Pista seca: entra a por neumáticos de seco|Dry track: box for slicks|Piste sèche : rentrez monter les slicks|Trockene Strecke: an die Box, Slicks!',
+ prevision:'Previsión: {0}|Forecast: {0}|Prévisions : {0}|Vorhersage: {0}',c_seco:'seco|dry|sec|trocken',c_nublado:'nublado, sin lluvia|cloudy, no rain|nuageux, sans pluie|bewölkt, kein Regen',c_lluvia:'lluvia|rain|pluie|Regen',c_empieza:'empieza seco y lloverá|dry start, rain later|départ sec, pluie ensuite|trockener Start, später Regen',c_para:'empieza lloviendo y escampará|wet start, drying later|départ sous la pluie, puis éclaircie|Start im Regen, später trocken',
+ clima_:'Tiempo|Weather|Météo|Wetter',t_azar:'Al azar|Random|Au hasard|Zufall',t_seco:'Seco|Dry|Sec|Trocken',t_lluvia:'Lluvia|Rain|Pluie|Regen',
  pocaGas:'Poca gasolina: entra en boxes|Low on fuel: box this lap|Peu d’essence : rentrez aux stands|Wenig Sprit: an die Box!',gastados:'Neumáticos gastados: entra en boxes|Tyres are gone: box this lap|Pneus usés : rentrez aux stands|Reifen abgefahren: an die Box!',sinGas:'Sin gasolina: ve a boxes|Out of fuel: get to the pits|Panne d’essence : allez aux stands|Kein Sprit mehr: an die Box!',reves:'Vas al revés|Wrong way|Mauvais sens|Falsche Richtung',
  enLinea:'Jugar en línea|Play online|Jouer en ligne|Online spielen',cerrar:'Cerrar|Close|Fermer|Schließen',nombre:'Tu nombre|Your name|Votre nom|Dein Name',crear:'Crear sala|Create room|Créer une salle|Raum erstellen',codigo:'Código|Code|Code|Code',entrar:'Entrar|Join|Rejoindre|Beitreten',
  abiertas:'Salas abiertas|Open rooms|Salles ouvertes|Offene Räume',ninguna:'Ahora no hay ninguna. Crea una y pasa el código a tus amigos: han de tener esta misma página abierta.|No open rooms right now. Create one and share the code. Your friends need this same page open.|Aucune pour l’instant. Créez-en une et donnez le code à vos amis : ils doivent avoir cette même page ouverte.|Gerade keine. Erstelle einen und gib deinen Freunden den Code: Sie brauchen dieselbe Seite offen.',
@@ -337,7 +343,7 @@ const TEXTOS={
  rBusca:'Buscando jugadores…|Finding players…|Recherche de joueurs…|Suche Mitspieler…',
  rSale:'Empieza en {0} s|Starting in {0} s|Départ dans {0} s|Start in {0} s',
  rHay:'Jugadores: {0} de {1}|Players: {0} of {1}|Joueurs : {0} sur {1}|Spieler: {0} von {1}',
- rCarrera:'{0}, {1}, 3 vueltas.|{0}, {1}, 3 laps.|{0}, {1}, 3 tours.|{0}, {1}, 3 Runden.',
+ rCarrera:'{0}, {1}, 5 vueltas.|{0}, {1}, 5 laps.|{0}, {1}, 5 tours.|{0}, {1}, 5 Runden.',
  rBots:'El circuito y la categoría salen al azar. Si se llena, empieza antes. Los huecos los ocupan rivales automáticos, marcados como BOT. Nadie ve tu nombre ni tu dirección IP.|Track and class are picked at random. It starts early if it fills up. Empty spots go to computer drivers, marked BOT. Nobody sees your name or IP address.|Le circuit et la catégorie sont tirés au sort. Départ anticipé si la grille est pleine. Des pilotes automatiques, marqués BOT, comblent les places. Personne ne voit votre nom ni votre adresse IP.|Strecke und Klasse werden ausgelost. Ist alles voll, geht es früher los. Freie Plätze füllen Computerfahrer, markiert mit BOT. Niemand sieht deinen Namen oder deine IP-Adresse.',
  rOtra:'Buscar otra carrera|Find another race|Trouver une autre course|Neues Rennen suchen',
  rSalir:'Volver al menú|Back to menu|Retour au menu|Zurück zum Menü',
@@ -406,7 +412,7 @@ const PISTAS=[
  {id:'sabana',pais:'za',zona:'otros',tema:'sabana',m:[[0,0],[167,-185],[190,-202],[470,-384],[502,-411],[508,-423],[504,-439],[493,-450],[486,-454],[387,-474],[372,-482],[359,-493],[323,-562],[301,-581],[244,-614],[233,-617],[219,-614],[209,-607],[128,-494],[-61,-233],[-80,-215],[-106,-200],[-135,-190],[-161,-188],[-188,-192],[-214,-201],[-235,-215],[-253,-231],[-362,-385],[-375,-393],[-389,-397],[-406,-397],[-422,-391],[-434,-379],[-564,-200],[-570,-187],[-573,-173],[-573,-157],[-571,-141],[-566,-128],[-551,-103],[-546,-87],[-545,-70],[-547,-54],[-552,-37],[-560,-21],[-570,-7],[-580,3],[-600,18],[-610,24],[-742,76],[-756,77],[-835,85],[-946,119],[-959,128],[-964,143],[-964,157],[-955,171],[-914,194],[-890,200],[-869,198],[-581,68],[-559,55],[-535,34],[-515,9],[-500,-23],[-494,-48],[-481,-150],[-469,-192],[-438,-262],[-421,-273],[-402,-271],[-384,-256],[-360,-206],[-339,-175],[-316,-150],[-274,-114],[-233,-84],[-228,-71],[-227,-57],[-205,166],[-198,180],[-185,184],[-169,183],[-151,167]]},
  {id:'pampa',pais:'ar',zona:'otros',tema:'pampa',m:[[0,0],[153,-228],[196,-283],[212,-292],[233,-289],[251,-274],[265,-253],[268,-235],[268,-138],[263,-118],[247,-95],[115,44],[110,60],[108,71],[112,83],[119,94],[135,104],[148,106],[162,104],[334,15],[346,-1],[351,-13],[356,-35],[353,-60],[338,-91],[333,-110],[331,-126],[340,-208],[348,-231],[369,-254],[396,-263],[423,-263],[448,-253],[468,-235],[479,-205],[478,-188],[431,244],[420,272],[402,302],[384,323],[357,343],[320,361],[126,389],[106,385],[95,378],[88,362],[92,343],[101,330],[117,324],[186,316],[199,309],[215,292],[228,283],[246,280],[295,276],[312,268],[324,252],[331,235],[335,155],[331,138],[322,125],[310,117],[295,114],[279,114],[-4,264],[-12,276],[-14,289],[-8,299],[4,311],[21,322],[27,334],[20,351],[-15,391],[-31,405],[-54,414],[-338,452],[-353,451],[-364,437],[-367,418],[-361,402],[-349,391],[-324,376],[-311,375],[-297,385],[-286,387],[-271,383],[-257,373],[-239,354],[-193,292]]},
  {id:'lagos',pais:'us',zona:'otros',tema:'lagos',m:[[0,0],[22,-330],[28,-344],[42,-356],[62,-359],[82,-358],[315,-315],[346,-301],[372,-285],[396,-259],[414,-229],[425,-202],[432,-175],[435,-155],[442,-93],[449,-69],[460,-45],[479,-17],[501,8],[576,69],[606,104],[628,135],[644,167],[663,222],[670,266],[673,306],[699,1083],[697,1103],[691,1123],[683,1141],[671,1158],[655,1173],[633,1187],[608,1196],[585,1198],[558,1197],[534,1190],[510,1176],[490,1158],[324,956],[304,945],[288,941],[263,941],[236,951],[220,964],[208,982],[202,995],[199,1026],[215,1336],[211,1352],[203,1369],[194,1379],[180,1388],[160,1393],[140,1393],[121,1385],[106,1372],[94,1355],[85,1338],[82,1317],[37,783],[41,766],[51,753],[67,742],[83,740],[106,742],[131,750],[315,837],[334,838],[349,836],[367,824],[380,809],[390,788],[391,769],[324,484],[313,466],[300,451],[282,437],[262,431],[250,428],[32,415],[8,402],[-8,385],[-20,361],[-24,334]]}];
-const nomPista=t=>t.propio?t.n:tr('n_'+t.id);
+const nomPista=t=>tr('n_'+t.id);
 // banderas dibujadas aquí para que se vean igual en cualquier ordenador (60 x 40)
 const BANDERAS=(()=>{const ex=(v,d)=>`<svg width="60" height="40" viewBox="${v}" preserveAspectRatio="none">${d}</svg>`;const re=(c,x=0,y=0,w=60,h=40)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`,es=(x,y,r,n=7)=>{let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,q=i%2?r*.45:r;d+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}return`<path d="${d}Z" fill="#fff"/>`},
  uk='<path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="8"/>';
@@ -622,7 +628,8 @@ function decorador(q){const{t,g,AR,rnd,lejos,libre,puestos,poner,poli,gradas,val
 // AUTON: vueltas que dura un depósito según la distancia de carrera (obliga a 1, 1 y 2 paradas)
 const AUTON=[2.2,3.4,4.4],T_RUEDAS=2.5,T_LLENO=4.5,V_BOX=112;
 const PARR=[5,10,20];
-const VUELTAS=[3,5,10],NIVEL=[['facil',.8,.55,1],['normal',.93,.62,.3],['duro',.99,.75,0]]; // ritmo · frenada tardía · cuánto esperan al jugador
+const VUELTAS=[3,5,10],LARGA=1, // LARGA: cuál de ellas se usa en modo carrera y contra desconocidos
+ NIVEL=[['facil',.8,.55,1],['normal',.93,.62,.3],['duro',.99,.75,0]]; // ritmo · frenada tardía · cuánto esperan al jugador
 
 /* ---------- Trazado ---------- */
 // De metros a puntos del juego: escala, gira para que quepa apaisado y separa los tramos que se tocarían
@@ -814,9 +821,9 @@ const SITIO='https://boxboxthegame.com',VIEJA='boxboxgame.github.io',CLAVES=['ra
 const buena=SITIO?new URL(SITIO).hostname:'',deVieja=!!SITIO&&(location.hostname==VIEJA||location.hostname=='www.'+buena||location.hostname.endsWith('.workers.dev'));
 if(SITIO&&location.hostname==buena&&location.protocol=='http:')location.protocol='https:';
 const lee=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-function maleta(){const o=lee(CLAVES[0]),g=lee(CLAVES[1]);if(!o&&!g)return'';const pon=d=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');let t=pon({o,g});if(t.length>60000&&o){delete o.propios;t=pon({o,g})}return'~'+t}
+function maleta(){const o=lee(CLAVES[0]),g=lee(CLAVES[1]);if(!o&&!g)return'';const pon=d=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');let t=pon({o,g});if(o&&o.propios){delete o.propios;t=pon({o,g})}return'~'+t}
 function deshaz(t){const{o,g}=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),y=lee(CLAVES[0]),n=y||{},ent=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;
- if(o&&typeof o=='object'){if(!y){n.nueve=1;for(const[k,b]of[['coche',9],['cat',1],['danos',1],['boxes',1],['vueltas',2],['nivel',2],['parr',2],['pista',25],['sabe',1]])if(ent(o[k],b))n[k]=o[k];for(const k of['sonido','musica','encima'])if(typeof o[k]=='boolean')n[k]=o[k];if(['es','en','fr','de'].includes(o.lengua))n.lengua=o.lengua;if(typeof o.nombre=='string')n.nombre=o.nombre.slice(0,14);if(['sola','carrera','azar','amigos'].includes(o.vista))n.vista=o.vista;if(Array.isArray(o.fav)&&o.fav.length==2&&o.fav.every(v=>ent(v,9)))n.fav=o.fav;if(Array.isArray(o.propios))n.propios=o.propios.slice(0,30)}
+ if(o&&typeof o=='object'){if(!y){n.nueve=1;for(const[k,b]of[['coche',9],['cat',2],['tiempo',2],['danos',1],['boxes',1],['vueltas',2],['nivel',2],['parr',2],['pista',25],['sabe',1]])if(ent(o[k],b))n[k]=o[k];for(const k of['sonido','musica','encima'])if(typeof o[k]=='boolean')n[k]=o[k];if(['es','en','fr','de'].includes(o.lengua))n.lengua=o.lengua;if(typeof o.nombre=='string')n.nombre=o.nombre.slice(0,14);if(['sola','carrera','azar','amigos'].includes(o.vista))n.vista=o.vista;if(Array.isArray(o.fav)&&o.fav.length<4&&o.fav.every(v=>ent(v,9)))n.fav=o.fav;}
   const R=n.rec3={...n.rec3};for(const[k,v]of Object.entries(o.rec3||{}))if(typeof v=='number'&&v>5&&v<3000&&k.length<80&&!(R[k]<=v))R[k]=v}
  if(g&&!n.traido&&!lee(CLAVES[1]))localStorage.setItem(CLAVES[1],JSON.stringify(g));n.traido=1;localStorage.setItem(CLAVES[0],JSON.stringify(n))}
 {const m=location.hash.match(/^(#[A-Za-z0-9]{0,4})~([\w-]+)$/);if(m){if(SITIO&&location.hostname==buena)try{deshaz(m[2])}catch{}history.replaceState(null,'',location.pathname+location.search+(m[1].length>1?m[1]:''))}}
@@ -831,12 +838,12 @@ function envia(){const x=porEnviar.shift();enviando=x?setTimeout(envia,450):0;if
 // con qué nombre se cuenta cada coche: el primero que tuvo, para que cambiar el visible no parta las cuentas
 const CUENTA={Kestrin:'cierzo',Halvora:'aneto',Brennark:'galena',Ozumi:'orbayo',Veltane:'lebeche',Norrska:'basalto',Aldermoor:'ártica',Marovic:'numancia',Quandor:'solano',Solvenne:'magnolia',Nightjar:'skylark'};
 // una carrera en línea la apunta solo quien manda en la sala; el coche, cada persona
-let idiomaApuntado=false;function apuntaSalida(){if(!idiomaApuntado){idiomaApuntado=true;apunta('idioma/'+op.idioma,'Idioma: '+IDIOMAS.find(i=>i[0]==op.idioma)[1],false)}const k=categoria();if(!car||soyJefe()||sala?.rapida&&car.jug[0][0]==mi){apunta('carreras-empezadas','Carreras empezadas');apunta(car?'carreras-en-linea':'carreras-en-solitario',car?'Carreras en línea':'Carreras en solitario');apunta('circuito/'+(P.propio?'cargado':P.id),'Circuito: '+(P.propio?'cargado por el jugador':TEXTOS['n_'+P.id].split('|')[0]))}
+let idiomaApuntado=false;function apuntaSalida(){if(!idiomaApuntado){idiomaApuntado=true;apunta('idioma/'+op.idioma,'Idioma: '+IDIOMAS.find(i=>i[0]==op.idioma)[1],false)}const k=categoria();if(!car||soyJefe()||sala?.rapida&&car.jug[0][0]==mi){apunta('carreras-empezadas','Carreras empezadas');apunta(car?'carreras-en-linea':'carreras-en-solitario',car?'Carreras en línea':'Carreras en solitario');apunta('circuito/'+(P.id),'Circuito: '+(TEXTOS['n_'+P.id].split('|')[0]))}
  if(enGira)apunta('modo-carrera','Modo carrera');else if(!car)apunta('modo-partida-rapida','Partida rápida (contra el juego)');
  apunta('jugadores','Jugadores que han corrido',false);apunta('coche/'+k.n+'/'+(CUENTA[mio().n]||mio().n.toLowerCase()),`Coche: ${mio().n} (${{mono:'monoplaza',stock:'stock car',proto:'prototipo'}[k.n]})`)}
 // terminada: cuenta la primera persona que llega; se espera un poco por si otra llegó casi a la vez
 function apuntaLlegada(){const y=yo,l=autos,uno=!car;setTimeout(()=>{if(uno||!l.some(a=>a!=y&&a.peer&&a.fin!=null&&(a.fin<y.fin||a.fin==y.fin&&a.n<y.n)))apunta('carreras-terminadas','Carreras terminadas')},uno?0:2500)}
-const op={coche:0,pista:0,idioma:'',cat:0,danos:1,guia:0,vueltas:0,nivel:1,boxes:1,parr:2,sonido:true,musica:true,encima:true,rec3:{},propios:[],...mem};
+const op={coche:0,pista:0,idioma:'',cat:0,danos:1,guia:0,vueltas:0,nivel:1,boxes:1,parr:2,sonido:true,musica:true,encima:true,rec3:{},...mem};
 // manda el idioma principal del dispositivo; si no es ninguno de los cuatro, inglés. 'lengua' solo se guarda cuando alguien lo elige a mano
 {const l=(navigator.languages?.[0]||navigator.language||'en').slice(0,3).toLowerCase().replace(/[^a-z]/g,'');op.idioma=op.lengua in POS?op.lengua:l in POS?l:'en'}
 if(!op.nueve){op.nueve=1;if(op.pista>2)op.pista+=6;for(const[a,b]of[['montmelo','valles'],['montreal','isla'],['albert','parque']])for(const c of[0,1])if(op.rec3[a+'-'+c]){op.rec3[b+'-'+c]=op.rec3[a+'-'+c];delete op.rec3[a+'-'+c]}}op.guia=0;delete op.estilo;delete op.sens;
@@ -857,14 +864,28 @@ function perfil(a){ // velocidad que el piloto automático se permite en cada pu
  a.v=v;
 }
 const decorado=(c,n)=>!n?c:n==1?{...c,col:c.det,det:c.col}:{...c,det:['#e84f8a','#35c2c9','#8bd84a','#ff9d2e','#f4f2ec','#15171a'][(n-2)%6]};
+// ---------- El tiempo ----------
+// probabilidad de lluvia de cada circuito; los demás, NORMAL; en los desiertos, 0: no llueve nunca, tampoco si se elige. Se sortea en cada carrera: en línea, con la semilla común; en modo carrera queda fijado y se anuncia antes
+const LLUEVE={ardenas:.5,eifel:.5,delta:.45,paulista:.45,aerodromo:.42,isla:.4,selva:.4,estiria:.4,parque:.35,alameda:.35,faroles:.35,puerto:.25,algarrobos:.22,flamencos:.35,neon:0,perla:0,marrojo:0,ocaso:0,dunas:0,caspio:.15,sabana:.25},NORMAL=.3;
+const CLIMAS=['seco','nublado','lluvia','empieza','para'];let clima={k:0,t:0};
+const suave1=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
+const desierto=t=>LLUEVE[t.id]===0;
+function sorteaClima(az,id,L,v,boxes,elige=0){const p=LLUEVE[id]===0||elige==1?0:elige==2?1:LLUEVE[id]??NORMAL,u=az(),q=az(),w=az(),k=u<p?boxes?2+Math.floor(q*3):2:u<p+(p<.1?.05:.22)?1:0;return{k,t:v*L/205*(.2+.36*w)}} // t: cuándo cambia, contando a 205 de media
+// lluvia que cae, agua en la pista (tarda en mojarse y más en secarse) y nubes: solo dependen del reloj de la carrera, así que son iguales para todos
+const lluvia=(t=reloj)=>clima.k==2?1:clima.k==3?suave1((t-clima.t)/7):clima.k==4?1-suave1((t-clima.t)/7):0;
+const agua=(t=reloj)=>clima.k==2?1:clima.k==3?suave1((t-clima.t-1)/18):clima.k==4?1-suave1((t-clima.t-2)/30):0;
+const nubes=(t=reloj)=>clima.k==1?.6:clima.k==2?1:clima.k==3?.15+.85*suave1((t-clima.t+20)/20):clima.k==4?1-suave1((t-clima.t)/28):0;
+// agarre: el liso pierde mucho con agua; el de lluvia casi nada, pero en seco va algo peor
+const mojado=a=>a.lluvia?.86+.08*agua():1-.32*agua(),convieneAgua=t=>agua(t)>.32;
 function colocar(conYo){
+ clima=!conYo&&!enGira?{k:0,t:0}:sorteaClima(car?dado((car.sem^0x51ab)|0):enGira&&gira?dado(gira.s+gira.temp*6007+gira.r*7877):Math.random,P.id,P.L,VUELTAS[op.vueltas],op.boxes,enGira||sala?.rapida?0:op.tiempo);if(window.boxbox?.climaFijo!=null)clima={k:boxbox.climaFijo,t:clima.t||P.L*VUELTAS[op.vueltas]/205*.35};
  const G=enGira&&gira?parrillaGira():null;
  huella.length=0;let sem=car?car.sem:0;const azar=car?()=>{sem=sem+0x6d2b79f5|0;let t=Math.imul(sem^sem>>>15,1|sem);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}:Math.random,J=car?car.jug:[];
  const M=Math.max(PARR[op.parr],J.length),j0=clamp(Math.floor(M*.6-J.length/2),0,M-J.length),g0=G?G.findIndex(a=>a.yo):car?j0+J.findIndex(j=>j[0]==mi):Math.floor(M*.6),baraja=v=>{v=[...v];for(let i=v.length-1;i>0;i--){const j=Math.floor(azar()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};
  const K=categoria(),pil=baraja(K.pilotos),ge=Math.floor(g0/2),eq=baraja(K.coches.filter((_,i)=>car||i!=op.coche));if(!car)eq.splice(ge,0,mio());
  const nums=baraja(Array.from({length:97},(_,i)=>i+2).filter(n=>car||n!=mio().num));
  autos=Array.from({length:M},(_,i)=>{const yo=i==g0,j=J[i-j0],c=preparar(G?{...G[i].c}:j?{...decorado(K.coches[j[1]],J.slice(0,i-j0).filter(q=>q[1]==j[1]).length),num:nums[i]}:yo?{...mio()}:{...eq[Math.floor(i/2)],num:nums[i]});
-  const[k0,o]=parrilla(i),k=Math.round(k0),s=P.at(k),a={c,n:i,piloto:G?G[i].piloto:j?j[2]:yo?tr('tu'):pil[i%20],peer:j?j[0]:null,mio:true,gas:1,neu:1,morro:0,chasis:0,tg:-9,box:null,pf:0,pg:0,plan:(i%2)*.6+azar()*.4,x:s.x-s.ty*o,y:s.y+s.tx*o,a:Math.atan2(s.ty,s.tx),vx:0,vy:0,giro:0,i:(k+P.N)%P.N,prog:k,max:0,ini:0,mejor:null,fin:null,des:o-s.o,maña:1.05-clamp(i+azar()*12-6,0,M-1)/M*.1,atasco:0};if(G)Object.assign(a,{maña:G[i].maña,pz:G[i].pz,id:G[i].id});a.reac=.05+(i*7%10)*.025;perfil(a);return a});
+  const[k0,o]=parrilla(i),k=Math.round(k0),s=P.at(k),a={c,n:i,piloto:G?G[i].piloto:j?j[2]:yo?tr('tu'):pil[i%20],peer:j?j[0]:null,mio:true,gas:1,neu:1,morro:0,chasis:0,tg:-9,box:null,pf:0,pg:0,plan:(i%2)*.6+azar()*.4,x:s.x-s.ty*o,y:s.y+s.tx*o,a:Math.atan2(s.ty,s.tx),vx:0,vy:0,giro:0,i:(k+P.N)%P.N,prog:k,max:0,ini:0,mejor:null,fin:null,des:o-s.o,maña:1.05-clamp(i+azar()*12-6,0,M-1)/M*.1,atasco:0};if(G)Object.assign(a,{maña:G[i].maña,pz:G[i].pz,id:G[i].id});a.reac=.05+(i*7%10)*.025;a.lluvia=convieneAgua(0);perfil(a);return a});
  lamina.width=200;lamina.height=M*55;{const h=lamina.getContext('2d');autos.forEach((a,i)=>{h.drawImage(a.c.mini,0,i*55);h.drawImage(a.c.som,100,i*55)})}
  yo=autos[g0];yo.humano=conYo;
 }
@@ -876,11 +897,13 @@ function muestra(){$('capa').replaceChildren(paisaje(P));$('pista').classList.re
 
 /* ---------- Física ---------- */
 const quedan=a=>VUELTAS[op.vueltas]-a.prog/P.N,goma=a=>1-.42*(1-a.neu)**2;
-const quiere=a=>{if(op.danos&&averia(a)>.5&&quedan(a)>1)return true;if(!op.boxes)return false;const g=a.gas*AUTON[op.vueltas];return g<quedan(a)+.05&&g<1.12+a.plan*.7};
+// lleva el neumático que no toca: los rivales miran unos segundos más allá y cada uno arriesga un poco distinto
+const neumMal=a=>{const w=agua(),q=agua(reloj+10);return a.lluvia?w<.3-(a.plan||0)*.18&&q<.2:w>.4+(a.plan||0)*.3&&q>.5};
+const quiere=a=>{if(op.danos&&averia(a)>.5&&quedan(a)>1)return true;if(!op.boxes)return false;if(neumMal(a)&&quedan(a)>.45+a.plan*.25)return true;const g=a.gas*AUTON[op.vueltas];return g<quedan(a)+.05&&g<1.12+a.plan*.7};
 function enBoxes(a,dt){ // en el carril el coche va solo: limitador, parada en su plaza y salida
  const t=P,kp=plaza(a.pz??a.n),v0=a.vb;let meta=a.k>KM?230:V_BOX;
  if(a.box=='entra'){const ocup=autos.some(b=>b!=a&&b.box=='para'&&plaza(b.pz??b.n)==kp),d=(kp-(ocup?7:0)-a.k)*6;if(ocup&&d<1)a.vb=0;meta=ocup&&d<1?0:Math.min(V_BOX,Math.sqrt(Math.max(0,2*190*d))+4);if(!ocup&&d<1){a.box='para';a.tp=0;a.vb=0;a.suelta=!tec.ace;if(a==yo)$('aviso').hidden=true}}
- if(a.box=='para'){const ta=a.c.taller||1;a.tp+=dt*ta;meta=0;a.vb=0;a.gas=Math.min(1,a.gas+dt*ta/T_LLENO);if(a.tp>=T_RUEDAS)a.neu=1;if(!tec.ace)a.suelta=true;
+ if(a.box=='para'){const ta=a.c.taller||1;a.tp+=dt*ta;meta=0;a.vb=0;a.gas=Math.min(1,a.gas+dt*ta/T_LLENO);if(a.tp>=T_RUEDAS&&!a.puesto){a.puesto=1;a.neu=1;a.lluvia=convieneAgua(reloj+8)}else if(a.tp<T_RUEDAS)a.puesto=0;if(!tec.ace)a.suelta=true;
   if(a.tp>=T_RUEDAS){let q=dt*.2*ta;const m=Math.min(q,a.morro);a.morro-=m;a.chasis=Math.max(0,a.chasis-(q-m))}
   const lista=a.tp>=T_RUEDAS,ir=averia(a)<=0&&(a.gas>=1||a.gas*AUTON[op.vueltas]>quedan(a)+(a==yo?.35:.2))||(a==yo&&a.humano&&!a.fin&&a.suelta&&tec.ace);
   if(lista&&ir){a.box='sale';if(a==yo){aviso=0;$('aviso').hidden=true}}}
@@ -894,10 +917,10 @@ function enBoxes(a,dt){ // en el carril el coche va solo: limitador, parada en s
 // carril propio de los rivales: largo y ancho que se dejan entre dos coches, y lado de la pista en el que va cada uno
 const SEPV=.05,TRAS_=44,CALLE=26,sA=a=>{const s=P.s[a.i];return a.i*6+(a.x-s.x)*s.tx+(a.y-s.y)*s.ty},ladoDe=a=>{const s=P.s[a.i];return(a.y-s.y)*s.tx-(a.x-s.x)*s.ty};
 function piloto(a,dt){
- const t=P,v=Math.hypot(a.vx,a.vy),q=t.s[a.i],mio_=ladoDe(a),yo_=sA(a);let freno=1e9,lo=14-MW,hi=MW-14,cede=0,delante=null,dd=1e9;
+ const ag=mojado(a),t=P,v=Math.hypot(a.vx,a.vy),q=t.s[a.i],mio_=ladoDe(a),yo_=sA(a);let freno=1e9,lo=14-MW,hi=MW-14,cede=0,delante=null,dd=1e9;
  // vecinos: d, metros de pista que me saca; l, a qué lado va
  const V=[],prisa=a.atasco>1.5;let ce=0;for(let k=0;k<22+v*.12;k+=3)ce=Math.max(ce,Math.abs(t.at(a.i+k).k));const horq=ce>.011,sep=TRAS_+(horq?8:4)+v*SEPV;
- for(const b of autos)if(b!=a&&!b.box&&Math.abs(b.x-a.x)<230&&Math.abs(b.y-a.y)<230&&junto(a,b)){let d=sA(b)-yo_;const L=t.N*6;if(d>L/2)d-=L;if(d<-L/2)d+=L;const lb=ladoDe(b);d*=clamp(1-(mio_+lb)/2*q.k,.35,1.8);if(d>0&&d<120){const cx=Math.cos(a.a),cy=Math.sin(a.a),dx=b.x-a.x,dy=b.y-a.y,f=dx*cx+dy*cy,l=Math.abs(dy*cx-dx*cy),w=Math.max(0,b.vx*cx+b.vy*cy);if(f>0&&f<100&&l<19+.1*f*(ce>.011)){const h=f-46;freno=Math.min(freno,h>0?Math.sqrt(w*w+2*180*h):w*(1+1.4*h/46))}} // lo que tiene justo delante del morro
+ for(const b of autos)if(b!=a&&!b.box&&Math.abs(b.x-a.x)<230&&Math.abs(b.y-a.y)<230&&junto(a,b)){let d=sA(b)-yo_;const L=t.N*6;if(d>L/2)d-=L;if(d<-L/2)d+=L;const lb=ladoDe(b);d*=clamp(1-(mio_+lb)/2*q.k,.35,1.8);if(d>0&&d<120){const cx=Math.cos(a.a),cy=Math.sin(a.a),dx=b.x-a.x,dy=b.y-a.y,f=dx*cx+dy*cy,l=Math.abs(dy*cx-dx*cy),w=Math.max(0,b.vx*cx+b.vy*cy);if(f>0&&f<100&&l<19+.1*f*(ce>.011)){const h=f-46;freno=Math.min(freno,h>0?Math.sqrt(w*w+2*180*ag*h):w*(1+1.4*h/46))}} // lo que tiene justo delante del morro
  if(d>-70&&d<200)V.push({b,d,l:lb,v:Math.hypot(b.vx,b.vy)})}
  // salida: hasta los 2 s se va recto por su fila; luego se va dejando caer hacia la trazada, y solo entonces se adelanta. sal va de 0 a 1
  if(reloj<.1||a.fila==null)a.fila=mio_;const sal=modo=='corre'&&a.prog<P.N/2?clamp((reloj-2-(a.n%5)*.25)/5,0,1):1;
@@ -910,7 +933,7 @@ function piloto(a,dt){
  if(delante){const n=delante,cerca=v-n.v;
   if(!(a.paso>reloj)&&sal>=1&&(v>60&&!horq&&(cerca>6||a.ganas>.8)||n.v<8&&a.q>60)&&n.d<62+cerca*1.6){let me=null,mc=1e9;for(const z of[-1,1]){const c=n.l+z*(CALLE+3);if(c<14-MW||c>MW-14)continue;if(V.some(m=>m!=n&&Math.abs(m.l-c)<CALLE-2&&m.d>-TRAS_-6&&m.d<n.d+TRAS_+30))continue;const x=Math.abs(c-mio_)+.25*Math.abs(c-t.at(a.i+20).o);if(x<mc)mc=x,me=z}if(me){a.paso=reloj+1.4;a.pasoZ=me;a.pasoB=n.b}}
   a.ganas=dd<sep+25&&a.q>n.v+8?(a.ganas||0)+dt:0;
-  const h=dd-sep;freno=Math.min(freno,h>0?Math.sqrt(n.v*n.v+2*180*h):n.v*(1+.8*h/TRAS_))}else a.ganas=0;
+  const h=dd-sep;freno=Math.min(freno,h>0?Math.sqrt(n.v*n.v+2*180*ag*h):n.v*(1+.8*h/TRAS_))}else a.ganas=0;
  if(prisa)freno=1e9;
  // 3. a dónde se apunta: la trazada buena, o el carril elegido para pasar; siempre dentro del hueco
  const d=t.at(a.i+Math.round((20+v*.2)/6));let quiero=d.o+a.des;a.des-=a.des*Math.min(1,dt*(reloj<9?.3:.9));if(sal<1){const m=sal*sal*(3-2*sal);quiero=a.fila*(1-m)+quiero*m}
@@ -919,7 +942,7 @@ function piloto(a,dt){
  a.va??=quiero-d.o;if(sal<1){const p=(18+72*sal)*dt,x=a.vo??=mio_;a.vo+=clamp(quiero-x,-p,p);a.va=a.vo-d.o}else a.va+=clamp(quiero-d.o-a.va,-90*dt,90*dt);const m=5+(20+v*.2)*.33,o=clamp(clamp(d.o+a.va,mio_-m,mio_+m),14-MW,MW-14),e=wrap(Math.atan2(d.y+d.tx*o-a.y,d.x-d.ty*o-a.x)-a.a);
  let f=modo=='menu'?.95:NIVEL[op.nivel][1]*a.maña;
  if((yo.humano||yo.prueba||car)&&a!=yo&&modo=='corre'){const h=car?autos.filter(b=>b.peer&&b.fin==null):[yo],dif=h.length?a.prog-h.reduce((q,b)=>q+b.prog,0)/h.length:0;f*=1-clamp(dif/P.N*.35,-.05,.09)*NIVEL[op.nivel][3]*(enGira?.5:1)}
- let obj=Math.min(a.v[a.i],a.v[(a.i+Math.round(v*.09/6))%t.N])*f*Math.sqrt(goma(a))*(1-.28*a.morro);obj*=1-.12*clamp(Math.abs(o-d.o)/70,0,1)*clamp(Math.abs(q.k)/.004,0,1);a.q=obj;obj=Math.min(obj,freno); // fuera de la trazada, más despacio en curva
+ let obj=Math.min(a.v[a.i],a.v[(a.i+Math.round(v*.09/6))%t.N])*f*Math.sqrt(goma(a)*ag)*(1-.28*a.morro);obj*=1-.12*clamp(Math.abs(o-d.o)/70,0,1)*clamp(Math.abs(q.k)/.004,0,1);a.q=obj;obj=Math.min(obj,freno); // fuera de la trazada, más despacio en curva
  const k=kDe(t,a.i);
  if(modo=='corre'&&k>=-120&&k<-110)a.entra=a.prog>t.N/2&&a.fin==null&&(a!=yo||a.prueba)&&quiere(a);
  if(k>6-KM)a.entra=false;
@@ -943,13 +966,14 @@ const rebufo=a=>{const x=Math.cos(a.a),y=Math.sin(a.a);for(const b of autos)if(b
 function rodar(a,dt){
  if((a.tr=(a.tr||0)+1)%6==0)a.reb=rebufo(a);
  const t=P,c=a.c,m=a.humano&&!a.fin?(tactil&&conDedos(a),{s:tec.der-tec.izq,g:tec.ace,b:tec.fre}):(a.turno=!a.turno)||!a.orden?a.orden=piloto(a,dt*2):a.orden;
+ const ag=mojado(a);
  // pedales progresivos: la presión sube al mantener la tecla y un toque corto apenas frena
  a.pf+=clamp(m.b-a.pf,-6*dt,(1.1+2.2*a.pf)*dt);a.pg+=clamp(m.g-a.pg,-7*dt,3.5*dt);
  const E=a.humano&&a.fin==null?MANDO:null;
  a.giro+=(m.s-a.giro)*Math.min(1,E?dt*E.resp:dt*c.resp*(m.s?1:1.6));
  let cx=Math.cos(a.a),cy=Math.sin(a.a),f=a.vx*cx+a.vy*cy,l=-a.vx*cy+a.vy*cx;
  // si se pide más giro del que dan los neumáticos a esa velocidad, el coche se va largo
- {const pide=a.giro*c.giro*(1-.35*a.morro)*clamp(f/95,-1,1),tope=lateral(c,Math.abs(f))*goma(a)*(1-.3*a.morro)*(1-.16*a.pf-.05*a.pg)/Math.max(60,Math.abs(f));
+ {const pide=a.giro*c.giro*(1-.35*a.morro)*clamp(f/95,-1,1),tope=lateral(c,Math.abs(f))*goma(a)*ag*(1-.3*a.morro)*(1-.16*a.pf-.05*a.pg)/Math.max(60,Math.abs(f));
   let w=clamp(pide,-tope,tope);
   // tu coche: gira solo lo que marcan tus teclas; si pides más de lo que dan los neumáticos obedece igual, pero pierde velocidad
   if(E){const v=Math.abs(f);w=a.giro*E.w*(c.giro/3.5)*(1-.35*a.morro)*Math.sqrt(goma(a))*clamp(f/70,-1,1)*(1+2.5*clamp((290-v)/180,0,1));
@@ -959,16 +983,16 @@ function rodar(a,dt){
  cx=Math.cos(a.a);cy=Math.sin(a.a);f=a.vx*cx+a.vy*cy;l=-a.vx*cy+a.vy*cx;
  const fr=Math.sqrt(t.agarre);
  const seco=a.gas<=0,vm=c.vmax*(1-.38*a.chasis)*(seco?.38:a.reb?c.reb:1);
- if(a.pg>.01)f+=a.pg*c.ace*(1-.3*a.chasis)*fr*Math.max(-.6,1-(Math.max(0,f)/vm)**2)*dt*1.15;
+ if(a.pg>.01)f+=a.pg*c.ace*(1-.3*a.chasis)*fr*(.45+.55*ag)*Math.max(-.6,1-(Math.max(0,f)/vm)**2)*dt*1.15;
  // al soltar el gas el motor retiene un poco; la marcha atrás entra tras un momento parado
  f-=f*.26*(1-a.pg)*dt;
- if(f>0)f=Math.max(0,f-c.freno*(.6+.4*Math.min(1,f/c.vmax))*fr*a.pf*dt);
+ if(f>0)f=Math.max(0,f-c.freno*(.6+.4*Math.min(1,f/c.vmax))*fr*(.25+.75*ag)*a.pf*dt);
  a.tre=m.b&&f<=1?(a.tre||0)+dt:0;if(a.tre>.35||(m.b&&f<0))f=Math.max(-75,f-150*dt);
  a.fuera=Math.abs(a.d||0)>MW+1;
  {const u=E?130:70;if(a.fuera&&Math.abs(f)>u)f-=(f-Math.sign(f)*u)*(E?1.6:3.2)*(c.campo||1)*dt}
- a.patina=Math.abs(l);l*=Math.exp(-(E?E.ag*(c.agarre/9.6)**.5:c.agarre)*(1+c.alas*(Math.abs(f)/c.vmax-.5))*t.agarre*goma(a)*(1-.3*a.morro)*dt);f-=Math.sign(f)*Math.min(Math.abs(f),a.patina*(E?E.lat:.42)*dt);
+ a.patina=Math.abs(l);l*=Math.exp(-(E?E.ag*(c.agarre/9.6)**.5:c.agarre)*(1+c.alas*(Math.abs(f)/c.vmax-.5))*t.agarre*goma(a)*(E?.4+.6*ag:ag)*(1-.3*a.morro)*dt);f-=Math.sign(f)*Math.min(Math.abs(f),a.patina*(E?E.lat:.42)*dt);
  a.vx=f*cx-l*cy;a.vy=f*cy+l*cx;a.f=f;a.frena=a.pf>.12&&f>0;a.gas_=m.g;if(a==yo&&a.humano&&a.fin==null)a.atasco=m.g&&Math.abs(f)<15&&modo=='corre'?a.atasco+dt:0;
- if(modo=='corre'&&op.boxes&&a.fin==null){const au=AUTON[op.vueltas],z=Math.abs(f)*dt/t.L;a.gas=Math.max(0,a.gas-z/au);a.neu=Math.max(0,a.neu-(z/au*.8+(a.chir?dt*.012/au:0))*(c.gasta||1))}
+ if(modo=='corre'&&op.boxes&&a.fin==null){const au=AUTON[op.vueltas],z=Math.abs(f)*dt/t.L;a.gas=Math.max(0,a.gas-z/au);a.neu=Math.max(0,a.neu-(z/au*.8+(a.chir?dt*.012/au:0))*(c.gasta||1)*(a.lluvia&&agua()<.3?2:1))}
  a.x+=a.vx*dt;a.y+=a.vy*dt;
  let b=a.i,bd=1e9;for(let k=-9;k<=9;k++){const j=(a.i+k+t.N)%t.N,s=t.s[j],d=(s.x-a.x)**2+(s.y-a.y)**2;if(d<bd)bd=d,b=j}
  let di=b-a.i;if(di>t.N/2)di-=t.N;if(di<-t.N/2)di+=t.N;a.i=b;a.prog+=di;
@@ -1005,7 +1029,7 @@ function sonar(){if(au||!op.sonido)return;try{const x=new(window.AudioContext||w
  const n=x.createBufferSource(),nf=x.createBiquadFilter(),ng=x.createGain();n.buffer=bf;n.loop=true;nf.type='bandpass';nf.frequency.value=1500;nf.Q.value=3;ng.gain.value=0;n.connect(nf);nf.connect(ng);ng.connect(fx);n.start();au={x,m,fx,o,o2,f,g,nf,ng,bf,...extras(x,fx,bf)};const dentro=()=>x.decodeAudioData(Uint8Array.from(atob(VOZ),c=>c.charCodeAt(0)).buffer);(window.claude||!location.protocol.startsWith('http')?dentro():fetch('sonidos/box.mp3').then(r=>r.ok?r.arrayBuffer():0/0).then(b=>x.decodeAudioData(b)).catch(dentro)).then(b=>voz=b,()=>{})}catch{}}
 // hierba, latido del motor de stock y los dos rivales más cercanos
 function extras(x,fx,bf){const h=x.createBufferSource(),hf=x.createBiquadFilter(),hg=x.createGain(),hl=x.createOscillator(),ha=x.createGain();h.buffer=bf;h.loop=true;hf.type='lowpass';hf.frequency.value=330;hg.gain.value=0;hl.frequency.value=13;ha.gain.value=0;hl.connect(ha);ha.connect(hg.gain);h.connect(hf);hf.connect(hg);hg.connect(fx);h.start();hl.start();
- const cerca=[0,1].map(()=>{const o=x.createOscillator(),f=x.createBiquadFilter(),g=x.createGain(),p=x.createStereoPanner?.();o.type='sawtooth';f.type='lowpass';f.frequency.value=620;g.gain.value=0;o.connect(f);f.connect(g);if(p){g.connect(p);p.connect(fx)}else g.connect(fx);o.start();return{o,g,p}});return{hf,hg,ha,cerca}}
+ const cerca=[0,1].map(()=>{const o=x.createOscillator(),f=x.createBiquadFilter(),g=x.createGain(),p=x.createStereoPanner?.();o.type='sawtooth';f.type='lowpass';f.frequency.value=620;g.gain.value=0;o.connect(f);f.connect(g);if(p){g.connect(p);p.connect(fx)}else g.connect(fx);o.start();return{o,g,p}});const ll=x.createBufferSource(),lf=x.createBiquadFilter(),lg=x.createGain();ll.buffer=bf;ll.loop=true;lf.type='highpass';lf.frequency.value=1500;lg.gain.value=0;ll.connect(lf);lf.connect(lg);lg.connect(fx);ll.start(0,.4);return{hf,hg,ha,cerca,lg}}
 // marchas: [velocidad a la que entra cada una]; dentro de cada marcha las vueltas suben y al cambiar caen
 const MARCHAS={mono:[0,62,108,154,200,244,282],stock:[0,80,150,220],proto:[0,74,126,178,230,280]};
 // tono al ralentí y recorrido · segunda voz (relación y onda) · filtro (base y recorrido) · volumen · tono de los rivales
@@ -1013,7 +1037,8 @@ const VOCES={mono:[64,156,2.005,'triangle',420,900,1,58,140],stock:[30,62,.5,'sq
 function vueltas(tipo,v){const M=MARCHAS[tipo];let i=M.length-1;while(i&&v<M[i])i--;const a=M[i],b=M[i+1]??a+60;return[i,i?.52+.48*clamp((v-a)/(b-a),0,1):.16+.84*clamp(v/b,0,1)]}
 let marcha=0,cambio_=0,lanzado=0,chirria=0;
 function motor(){if(!au)return;const t=au.x.currentTime,corre_=modo=='corre',on=op.sonido&&(corre_||modo=='sale'),v=yo?Math.abs(yo.f||0):0,tipo=yo?.c.tipo||'mono',vz=VOCES[tipo],para=yo?.box=='para',gas=modo=='sale'?tec.ace:yo?.box?.4:yo?.pg||0,pon=(p,x,s=.05)=>{if(Number.isFinite(x))p.setTargetAtTime(x,t,s)};
- pon(au.m.gain,op.sonido?.5:0,.03);pon(au.fx.gain,t<baja?.4:1,.12);if(!on){pon(au.g.gain,0);pon(au.ng.gain,0);pon(au.hg.gain,0);pon(au.ha.gain,0);for(const c of au.cerca)pon(c.g.gain,0);return}
+ pon(au.m.gain,op.sonido?.5:0,.03);pon(au.fx.gain,t<baja?.4:1,.12);if(!on){pon(au.lg.gain,0);pon(au.g.gain,0);pon(au.ng.gain,0);pon(au.hg.gain,0);pon(au.ha.gain,0);for(const c of au.cerca)pon(c.g.gain,0);return}
+ pon(au.lg.gain,.035*lluvia(),.4);
  let[m,r]=vueltas(tipo,v);if(modo=='sale'||para){m=0;r=modo=='sale'&&tec.ace?.62+.05*Math.sin(t*19):.16}
  if(m!=marcha){if(m>marcha)cambio_=t+.07;marcha=m}
  // en una recta larga a fondo el motor se va suavizando
@@ -1143,9 +1168,31 @@ let zb=1,dtp=.016;const mira2={x:0,y:0};
 // Resistencia: anochece y amanece según lo que lleva corrido el jugador, y los faros abren luz delante de cada coche. Solo es dibujo: un velo y una imagen por coche
 let faros=null;const haz=()=>{if(faros)return faros;faros=lienzo(170,120);const h=faros.getContext('2d');for(const z of[-6,6]){const q=h.createRadialGradient(0,60+z,4,0,60+z,168);q.addColorStop(0,'#000f');q.addColorStop(.5,'#0009');q.addColorStop(1,'#0000');h.fillStyle=q;h.beginPath();h.moveTo(0,60+z-3);h.lineTo(170,60+z-36);h.lineTo(170,60+z+36);h.lineTo(0,60+z+3);h.fill()}return faros};
 const oscuro=()=>{if(categoria().tipo!='proto'||modo=='menu'||TEMAS[P.tema]?.noche)return 0;const x=Math.max(0,yo.prog/P.N/VUELTAS[op.vueltas]),s=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};return s((x-.22)/.2)*(1-s((x-.74)/.2))};
-function pintaNoche(e){const n=oscuro();if(n<.01)return;const X0=cv.width/2-cam.x*e,Y0=cv.height/2-cam.y*e,mx=cw/2/zoom+30,my=ch/2/zoom+30;g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(${Math.round(70-58*n)},${Math.round(34-14*n)},${Math.round(44+10*n)},${.6*n})`;g.fillRect(0,0,cv.width,cv.height);
+
+function pintaNoche(e){const n=oscuro(),w=modo=='menu'?0:agua();
+ capasClima(w,modo=='menu'?0:nubes(),modo=='menu'?0:lluvia());
+ if(n<.01)return;const X0=cv.width/2-cam.x*e,Y0=cv.height/2-cam.y*e,mx=cw/2/zoom+30,my=ch/2/zoom+30;g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(${Math.round(70-58*n)},${Math.round(34-14*n)},${Math.round(44+10*n)},${.6*n})`;g.fillRect(0,0,cv.width,cv.height);
  g.globalCompositeOperation='destination-out';g.globalAlpha=Math.min(1,n*1.3)*.8;for(const a of autos)if(Math.abs(a.x-cam.x)<mx&&Math.abs(a.y-cam.y)<my&&!abajo(a)&&!a.box){const c=Math.cos(a.a)*e,z=Math.sin(a.a)*e;g.setTransform(c,z,-z,c,X0+a.x*e,Y0+a.y*e);g.drawImage(haz(),16,-60)}
  g.globalCompositeOperation='source-over';g.globalAlpha=1;g.setTransform(e,0,0,e,X0,Y0)}
+// El tiempo va en capas aparte que mueve el navegador, sin repintar nada: asfalto mojado (dentro de la capa del circuito), velo gris y dos mosaicos de lluvia
+let mojada=null,mojadaDe='',capasAhora='';
+function capaMojada(){if(mojadaDe==P.id)return mojada;mojadaDe=P.id;const F=P.fondo,k=Math.min(.5,1400/F.width),c=mojada=lienzo(F.width*k,F.height*k),h=c.getContext('2d'),az=dado(P.N);c.style.cssText=`position:absolute;left:0;top:0;width:${F.width}px;height:${F.height}px;opacity:0`;const e=k*P.fe;h.scale(e,e);h.translate(PX,PY);h.lineJoin='round';h.strokeStyle='#8fb4d22c';h.lineWidth=2*MW-4;h.stroke(P.path);
+ const q=h.createRadialGradient(0,0,1,0,0,1.5);q.addColorStop(0,'#c4dcee44');q.addColorStop(.62,'#a9c6dc38');q.addColorStop(1,'#a9c6dc00');h.fillStyle=q;for(let i=3;i<P.N;i+=5){if(az()<.35)continue;const s=P.s[i],o=(az()<.5?-1:1)*(30+az()*38),r=13+az()*20;h.save();h.translate(s.x-s.ty*o,s.y+s.tx*o);h.rotate(Math.atan2(s.ty,s.tx));h.scale(r,r*.4);h.beginPath();h.arc(0,0,1.5,0,TAU);h.fill();h.restore()}return c}
+function capasClima(w,n,l){const f=[P.id,op.encima,w.toFixed(2),n.toFixed(2),l.toFixed(2)].join();if(f==capasAhora&&(w<.01||mojada?.parentNode))return;capasAhora=f;
+ if(w>.01&&P.fondo){const c=capaMojada();if(deCerca()&&c.parentNode!=$('capa'))$('capa').append(c);c.style.opacity=w}else if(mojada)mojada.remove();
+ $('velo').hidden=n<.01;$('velo').style.opacity=(TEMAS[P.tema]?.noche?.14:.26)*n;const L=$('lluvia');if(l>.01&&!L.firstChild)for(const u of[0,1]){const d=document.createElement('i');d.style.backgroundImage=`url(${hilos()})`;L.append(d)}L.hidden=l<.01;L.style.opacity=l}
+const hilos=()=>{const c=lienzo(256,256),h=c.getContext('2d'),az=dado(3);h.strokeStyle='#dcebf7';h.lineWidth=1.1;for(let i=0;i<46;i++){const x=az()*256,y=az()*256,q=9+az()*13;h.globalAlpha=.25+az()*.45;h.beginPath();for(const b of[0,-256]){h.moveTo(x,y+b);h.lineTo(x,y+b+q)}h.stroke()}return c.toDataURL()};
+// agua que levanta cada coche : una imagen por coche
+let estela=null;function pintaEstelas(ve){const w=agua();if(w<.15||modo=='menu')return;if(!estela){estela=lienzo(120,56);const h=estela.getContext('2d'),az=dado(7);for(let i=0;i<150;i++){const u=az()**1.4,x=112*(1-u),y=28+(az()-.5)*(16+34*u),q=2+u*6;h.fillStyle=`rgba(226,238,247,${.2*(1-u)+.015})`;h.beginPath();h.arc(x,y,q,0,TAU);h.fill()}}
+ for(const a of autos){if(a.box||!ve(a)||abajo(a))continue;const v=Math.hypot(a.vx,a.vy);if(v<70)continue;const k=Math.min(1,(v-70)/170);g.save();g.translate(a.x,a.y);g.rotate(a.a);g.globalAlpha=w*(.35+.45*k);const t=Math.floor(reloj*18+a.n)%2?-1:1;g.scale(1,calmo?1:t);g.drawImage(estela,-17-(34+38*k),-15,34+38*k,30);g.restore()}g.globalAlpha=1}
+// cartel del tiempo, bajo el plano o en su sitio si no hay plano
+function rotuloClima(){const k=clima.k,q=clima.t-reloj;if(k==2)return tr('llueve');if(k==3)return q>0?q<20?tr('llueveEn',Math.ceil(q)):'':tr('llueve');if(k==4)return q>0?q<20?tr('escampaEn',Math.ceil(q)):tr('llueve'):agua()>.12?tr('secandose'):'';return''}
+function pintaClima(){if(modo=='menu'||yo.fin!=null||clima.k<2||yo.box=='para')return;const w=tactil?Math.min(150,cw*.3,ch*.42*W/H):Math.min(210,cw*.36);let y=op.encima?w/W*H+28:10;g.setTransform(dpr,0,0,dpr,0,0);g.font='600 15px "Barlow Condensed","Arial Narrow",Arial';g.textAlign='left';g.textBaseline='middle';
+ const pon=(t,col,dib)=>{const a=g.measureText(t).width+34,x=cw-a-8;g.fillStyle='#111316d8';g.beginPath();g.roundRect(x,y,a,26,7);g.fill();g.fillStyle=g.strokeStyle=col;dib(x+14,y+13);g.fillStyle='#f4f1ea';g.fillText(t,x+26,y+14);y+=30},t=rotuloClima();
+ if(t)pon(t,'#6fc4f5',(x,y)=>{g.beginPath();g.moveTo(x,y-8);g.bezierCurveTo(x+4,y-2,x+6,y,x+6,y+3);g.arc(x,y+2.5,5.6,0,Math.PI);g.bezierCurveTo(x-6,y,x-4,y-2,x,y-8);g.fill()});
+ // qué neumático lleva tu coche: azul o blanco si es el adecuado, naranja si no
+ if(t||yo.lluvia){const mal=yo.lluvia?agua()<.2:agua()>.4;pon(tr(yo.lluvia?'tAgua':'tLiso')+(mal?' ✕':' ✓'),mal?'#ff8a45':yo.lluvia?'#6fc4f5':'#f4f1ea',(x,y)=>{g.lineWidth=3;g.beginPath();g.arc(x,y,5.6,0,TAU);g.stroke();if(yo.lluvia){g.lineWidth=1.2;g.strokeStyle='#111316';g.beginPath();for(let i=0;i<8;i++){const c=Math.cos(i*.785),z=Math.sin(i*.785);g.moveTo(x+c*4,y+z*4);g.lineTo(x+c*7.4,y+z*7.4)}g.stroke()}})}
+ g.textBaseline='alphabetic'}
 function pintar(ya){
  const cerca=deCerca();{const o=calmo||!yo.humano?1:yo.box=='para'?2.8:yo.box=='entra'?1.5:1;zb=ya?1:zb+(o-zb)*(1-Math.exp(-3.2*dtp))}
  zoom=cerca?Math.max(Math.min(cw/(W+10),ch/(H+10))*1.25,clamp(Math.min(cw,ch)/780,tactil?.56:.62,1.4))*zb:todo();let tx=W/2-dx()/zoom,ty=H/2-dy()/zoom;
@@ -1162,6 +1209,7 @@ function pintar(ya){
  const ev=clamp(.62/zoom,1,1.3); // de lejos los coches se dibujan algo mayores
  const X0=cv.width/2-cam.x*e,Y0=cv.height/2-cam.y*e,base=()=>g.setTransform(e,0,0,e,X0,Y0),mx=cw/2/zoom+30,my=ch/2/zoom+30,ve=a=>Math.abs(a.x-cam.x)<mx&&Math.abs(a.y-cam.y)<my;
  const sp=(u,a,d)=>{const c=Math.cos(a.a)*e*ev,z=Math.sin(a.a)*e*ev;g.setTransform(c,z,-z,c,X0+(a.x+d)*e,Y0+(a.y+d)*e);g.drawImage(lamina,u,a.n*55,100,55,-20,-11,40,22)};
+ pintaEstelas(ve);
  if(P.cruz){const v=autos.filter(a=>abajo(a)&&ve(a));g.globalAlpha=.3;for(const a of v)sp(100,a,3.5);g.globalAlpha=1;for(const a of v)sp(0,a,0);base();for(const t of P.techos||[])g.drawImage(t.img,t.x,t.y,t.w,t.h)}
  g.globalAlpha=.3;for(const a of autos)if(ve(a)&&!abajo(a))sp(100,a,3.5);g.globalAlpha=1;base();
  if(yo.humano&&modo!='menu'&&yo.box!='para'&&(op.boxes||op.danos)){const k=plaza(yo.pz??yo.n),falta=pideBox();g.strokeStyle='#ff8a45';g.lineWidth=3;g.beginPath();for(const[u,o]of[[-3.4,72+DB],[-3.4,91+DB],[3.4,91+DB],[3.4,72+DB]]){const q=punto(P,k+u,o);g.lineTo(q.x,q.y)}g.closePath();g.stroke();
@@ -1184,7 +1232,8 @@ function plano(){if(!op.encima||modo=='menu')return;const w=tactil?Math.min(150,
 
 /* ---------- Interfaz ---------- */
 const decir=t=>{$('aviso').textContent=t;$('aviso').hidden=false;aviso=2.2};
-const pideBox=()=>yo.fin==null&&(op.danos&&averia(yo)>.6&&quedan(yo)>.3||op.boxes&&(yo.gas*AUTON[op.vueltas]<Math.min(1.25,quedan(yo))||yo.neu<.25&&quedan(yo)>1));
+const pideBox=()=>yo.fin==null&&(op.danos&&averia(yo)>.6&&quedan(yo)>.3||op.boxes&&(yo.gas*AUTON[op.vueltas]<Math.min(1.25,quedan(yo))||yo.neu<.25&&quedan(yo)>1||cambiaNeum()));
+const cambiaNeum=()=>neumMal(yo)&&quedan(yo)>.6;
 // nombre, dirección, texto corto y dibujo (20 x 20)
 const REDES=[['Instagram','https://www.instagram.com/boxboxthegame/','@boxboxthegame','<rect x="2.5" y="2.5" width="15" height="15" rx="4.5"/><circle cx="10" cy="10" r="3.6"/><path d="M14.4 5.6h.01"/>']];
 function ponRedes(){for(const[id,corto]of[['redes',1],['redesF',0]])$(id).innerHTML=REDES.map(([n,u,t,d])=>`<a href="${u}" target="_blank" rel="noopener" title="${tr('siguenos',n)}"${corto?` aria-label="${tr('siguenos',n)}"`:''}><svg viewBox="0 0 20 20" aria-hidden="true">${d}</svg>${corto?t:tr('siguenos',n)}</a>`).join('')}
@@ -1192,11 +1241,11 @@ let avisado=false;const rotIc=(i,k)=>{$(i).lastElementChild.textContent=$(i).tit
 const tinte=v=>v<.03?'#eceae6':`hsl(${36-30*v} 82% ${64-14*v}%)`;
 function hudBox(){if(op.danos){$('dmo').style.fill=tinte(yo.morro);$('dch').style.fill=tinte(yo.chasis);const v=Math.round(averia(yo)*50);$('hdan').textContent=v+' %';$('ddan').classList.toggle('mal',averia(yo)>.6)}
  const p=(id,v,mal)=>{$(id).style.setProperty('--v',Math.round(v*100)+'%');$(id).parentNode.classList.toggle('mal',mal)};
- p('hgas',yo.gas,yo.gas*AUTON[op.vueltas]<Math.min(1.25,quedan(yo)));p('hneu',yo.neu,yo.neu<.25);
+ p('hgas',yo.gas,yo.gas*AUTON[op.vueltas]<Math.min(1.25,quedan(yo)));p('hneu',yo.neu,yo.neu<.25||cambiaNeum());$('hneu').parentNode.classList.toggle('agua',!!yo.lluvia);
  if(yo.box=='para'&&modo=='corre'){decir(yo.tp<T_RUEDAS?tr('cambiando'):averia(yo)>0&&yo.gas>=1?tr('reparando',Math.ceil(averia(yo)*50)):tr('cargando',Math.round(yo.gas*100)))}
- else if(modo=='corre'){const f=pideBox();if(f&&!avisado&&aviso<=0){decir(op.danos&&averia(yo)>.6?tr('graves'):yo.gas*AUTON[op.vueltas]<1.25?tr('pocaGas'):tr('gastados'));avisado=true}if(!f)avisado=false;if(op.boxes&&yo.gas<=0&&yo.fin==null&&!yo.box&&aviso<=0)decir(tr('sinGas'))}}
+ else if(modo=='corre'){const f=pideBox();if(f&&!avisado&&aviso<=0){decir(op.danos&&averia(yo)>.6?tr('graves'):cambiaNeum()?tr(yo.lluvia?'ponLiso':'ponAgua'):yo.gas*AUTON[op.vueltas]<1.25?tr('pocaGas'):tr('gastados'));avisado=true}if(!f)avisado=false;if(op.boxes&&yo.gas<=0&&yo.fin==null&&!yo.box&&aviso<=0)decir(tr('sinGas'))}}
 function hud(){hudBox();const o=orden();$('hpos').textContent=o.indexOf(yo)+1+'/'+autos.length;$('hvta').textContent=Math.min(yo.max+1,VUELTAS[op.vueltas])+'/'+VUELTAS[op.vueltas];$('htmp').textContent=mmss(modo=='sale'?0:yo.fin??reloj);$('hmej').textContent=mmss(yo.mejor);$('hvel').textContent=String(Math.round(Math.abs(yo.f||0)*1.06)).padStart(3,'\u2007')}
-const mejorTxt=()=>tr(P.propio?'propio':P.id)+(op.rec3[P.id+'-'+op.cat]!=null?tr('tuMejor',mmss(op.rec3[P.id+'-'+op.cat])):'');
+const mejorTxt=()=>tr(P.id)+(op.rec3[P.id+'-'+op.cat]!=null?tr('tuMejor',mmss(op.rec3[P.id+'-'+op.cat])):'');
 function traducir(){rotula();$('modos').setAttribute('aria-label',tr('modosT'));pintaGira();document.documentElement.lang=op.idioma;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll('[data-tt]').forEach(e=>e.title=tr(e.dataset.tt));firma='';pintaSala();
  $('c').setAttribute('aria-label',tr('dibujo'));$('ddan').title=tr('danos');$('ddan').querySelector('svg').setAttribute('aria-label',tr('danos'));$('idiomas').setAttribute('aria-label',tr('idioma'));
  rotIc('bfull',document.fullscreenElement?'reducir':'ampliar');
@@ -1204,10 +1253,10 @@ function traducir(){rotula();$('modos').setAttribute('aria-label',tr('modosT'));
 function menuPinta(){
  contar();
  const c=mio(),pr=(id,k)=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k));
- fichasCoches();pr('cat',op.cat);$('ctxtcat').textContent=tr(categoria().n+'Txt');pr('coches',op.coche);if(zonaDe(P)!=zona&&$('circuitos').inert)fichas();[...$('circuitos').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==op.pista));pr('vueltas',op.vueltas);pr('nivel',op.nivel);[...$('extras').children].forEach((b,i)=>b.setAttribute('aria-pressed',!!op[EXTRAS[i]]));document.querySelectorAll('.dep').forEach(d=>d.hidden=d.id=='ddan'?!op.danos:!op.boxes);
+ fichasCoches();pr('cat',op.cat);$('ctxtcat').textContent=tr(categoria().n+'Txt');pr('coches',op.coche);if(zonaDe(P)!=zona&&$('circuitos').inert)fichas();[...$('circuitos').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==op.pista));pr('vueltas',op.vueltas);pr('tiempo',op.tiempo==2&&desierto(P)?1:op.tiempo);$('tiempo').lastElementChild.hidden=desierto(P);pr('nivel',op.nivel);[...$('extras').children].forEach((b,i)=>b.setAttribute('aria-pressed',!!op[EXTRAS[i]]));document.querySelectorAll('.dep').forEach(d=>d.hidden=d.id=='ddan'?!op.danos:!op.boxes);
  const ba=(n,v)=>`<span>${n}</span><i style="--v:${Math.round(v*100)}%"></i>`;
  $('ficha').innerHTML=ba(tr('velocidad'),(c.vmax-262)/68)+ba(tr('aceleracion'),(c.ace-140)/125)+ba(tr('agarre'),(c.agarre-3.5)/7);
- $('info').textContent=(P.propio?'':nomPista(P)+': ')+mejorTxt()+(P.propio?' ':'');if(P.propio){const b=document.createElement('button');b.textContent=tr('quitar');b.id='quita';b.onclick=quitar;$('info').append(b)}pr('parr',op.parr);
+ $('info').textContent=nomPista(P)+': '+mejorTxt();pr('parr',op.parr);
  
  for(const b of['bmus','bnota'])$(b).setAttribute('aria-pressed',!!op.musica);$('bnota').setAttribute('aria-label',tr('musica'));
  rotIc('bson',op.sonido?'silenciar':'conSonido');$('bson').classList.toggle('mudo',!op.sonido);rotIc('bvista',op.encima?'entero':'cerca');rotIc('bmus','musica');rotIc('bpausa','pausa');
@@ -1219,36 +1268,12 @@ const otra=()=>{colocar(false);for(let k=0;k<200;k++)paso(1/60)};
 $('cat').innerHTML=CATS.map(c=>`<button data-t="${c.n}"></button>`).join('');[...$('cat').children].forEach((b,i)=>b.onclick=()=>{op.cat=i;guarda();otra();menuPinta()});
 const letras=document.fonts?Promise.all(['800 italic 20px "Barlow Condensed"','600 20px "Barlow Condensed"','700 20px "Barlow Condensed"'].map(f=>document.fonts.load(f))).then(()=>{letras.ya=true;if(letras.tarde&&modo=='menu'){PISTAS.forEach(t=>t.fondo=t.listo=null);funde();elegirPista()}if(modo=='menu')menuPinta()},()=>{}):Promise.resolve();
 // circuitos por zonas, para no recorrer una lista larga
-const ZONAS=['eu','am','as','otros','mio'],zonaDe=t=>t.zona||'mio';let zona='';
+const ZONAS=['eu','am','as','otros'],zonaDe=t=>t.zona;let zona='';
 function fichas(){zona=zonaDe(PISTAS[op.pista]||PISTAS[0]);pintaZona()}
 function pintaZona(){const n=z=>PISTAS.filter(t=>zonaDe(t)==z).length;$('zonas').innerHTML=ZONAS.map(z=>`<button aria-pressed="${z==zona}">${tr(z)}${n(z)?` <small>${n(z)}</small>`:''}</button>`).join('');$('zonas').setAttribute('aria-label',tr('zonas'));[...$('zonas').children].forEach((b,i)=>b.onclick=()=>{zona=ZONAS[i];pintaZona();$('zonas').children[i].focus()});
- const c=$('circuitos');c.replaceChildren(...PISTAS.flatMap((t,i)=>{if(zonaDe(t)!=zona)return[];const m=miniatura(t),b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<svg viewBox="0 0 ${m.w} ${m.h}" stroke-width="5" aria-hidden="true"><path d="${m.d}"/></svg><span>${bandera(t)}</span>`;b.lastChild.append(nomPista(t));b.setAttribute('aria-pressed',i==op.pista);b.onclick=()=>{op.pista=i;guarda();funde();elegirPista();menuPinta()};return[b]}));
- if(zona=='mio'){const b=document.createElement('button');b.id='carga';b.innerHTML='<b>+</b><span></span>';b.lastChild.textContent=tr('cargar');b.onclick=()=>$('archivo').click();c.append(b)}}
-/* Cargar circuitos: GeoJSON, GPX, KML o CSV en metros (x,y) */
-function leer(txt,nombre){
- let L=[];const geo=c=>({c:c.map(p=>[+p[0],+p[1]]).filter(p=>isFinite(p[0])&&isFinite(p[1])),geo:true}),tt=txt.trimStart();
- if(tt[0]=='{'||tt[0]=='['){const ver=(o,n)=>{if(!o)return;if(Array.isArray(o)){o.forEach(x=>ver(x,n));return}n=o.properties?.Name||o.properties?.name||n;if(o.features)ver(o.features,n);else if(o.geometries)ver(o.geometries,n);else if(o.geometry)ver(o.geometry,n);else if(o.type=='LineString')L.push({...geo(o.coordinates),n});else if(o.type=='MultiLineString')o.coordinates.forEach(c=>L.push({...geo(c),n}));else if(o.type=='Polygon')L.push({...geo(o.coordinates[0]),n})};ver(JSON.parse(txt),nombre)}
- else if(tt[0]=='<'){const x=new DOMParser().parseFromString(txt,'text/xml'),p=e=>[e.getAttribute('lon'),e.getAttribute('lat')],n=x.getElementsByTagName('name')[0]?.textContent||nombre;
-  for(const s of[...x.getElementsByTagName('trkseg'),...x.getElementsByTagName('rte')])L.push({...geo([...s.querySelectorAll('trkpt,rtept')].map(p)),n});
-  for(const c of x.getElementsByTagName('coordinates'))L.push({...geo(c.textContent.trim().split(/\s+/).map(v=>v.split(','))),n})}
- else L.push({c:txt.split(/\r?\n/).map(l=>l.split(/[,;\t]/).map(parseFloat)).filter(p=>isFinite(p[0])&&isFinite(p[1])).map(p=>[p[0],p[1]]),n:nombre});
- L=L.filter(l=>l.c.length>1).map(l=>{const o=l.c[0],k=Math.cos(o[1]*Math.PI/180);return{n:l.n,g:l.geo,o,k,c:l.c}});if(!L.length)return[];
- const b0=L[0].o,kx=L[0].g?111320*L[0].k:1,ky=L[0].g?110950:1;L.forEach(l=>l.c=l.c.map(p=>[(p[0]-b0[0])*kx,(b0[1]-p[1])*ky]));
- const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),fin=c=>c[c.length-1],largo=c=>c.reduce((s,p,i)=>s+(i?D(p,c[i-1]):0),0);
- const cerr=L.filter(l=>l.c.length>7&&D(l.c[0],fin(l.c))<30),ab=L.filter(l=>!cerr.includes(l));
- while(ab.length){const l=ab.shift();for(let sigue=true;sigue;){sigue=false;for(let i=0;i<ab.length;i++){const c=ab[i].c;if(D(fin(l.c),c[0])<15){l.c=l.c.concat(c.slice(1))}else if(D(fin(l.c),fin(c))<15){l.c=l.c.concat([...c].reverse().slice(1))}else if(D(l.c[0],fin(c))<15){l.c=c.concat(l.c.slice(1))}else continue;ab.splice(i,1);sigue=true;break}}if(l.c.length>7&&D(l.c[0],fin(l.c))<Math.max(30,largo(l.c)*.25))cerr.push(l)}
- return cerr.map(l=>{let c=l.c;if(D(c[0],fin(c))<1)c=c.slice(0,-1);
-  // una grabación GPS puede traer varias vueltas: se queda con la primera
-  let ac=0;for(let i=1;i<c.length;i++){ac+=D(c[i],c[i-1]);if(ac>500&&D(c[i],c[0])<18&&largo(c)-ac>ac*.5){c=c.slice(0,i);break}}
-  const pa=Math.max(1,Math.ceil(c.length/500));return{n:String(l.n).slice(0,24),m:c.filter((_,i)=>i%pa==0).map(p=>p.map(v=>Math.round(v*10)/10)),L:largo(c)}}).filter(l=>l.L>250&&l.m.length>5).sort((a,b)=>b.L-a.L).slice(0,6);
-}
-const propio=(o,i)=>{const t={id:'mio-'+o.n+'-'+Math.round(o.m[1][0]*10+o.m[2][1]),n:o.n,m:o.m,propio:true,tema:['vega','lago','isla'][i%3]};trazar(t);return t};
-async function cargar(f){try{if(f.size>8e6)throw 0;if(sala&&!soyJefe())return;const v=leer(await f.text(),f.name.replace(/\.[^.]+$/,''));if(!v.length)throw 0;for(const o of v){const t=propio(o,op.propios.length),ya=PISTAS.findIndex(x=>x.id==t.id);if(ya>=0){op.pista=ya;continue}op.propios.push({n:o.n,m:o.m});PISTAS.push(t);op.pista=PISTAS.length-1}guarda();fichas();elegirPista();menuPinta()}
- catch{$('info').textContent=tr('malArchivo')}}
-function quitar(){const i=op.pista,j=PISTAS.slice(0,i).filter(t=>t.propio&&!t.prest).length;if(!PISTAS[i].prest)op.propios.splice(j,1);PISTAS.splice(i,1);op.pista=1;guarda();fichas();elegirPista();menuPinta()}
-op.propios=op.propios.filter((o,i)=>{try{PISTAS.push(propio(o,i));return true}catch{return false}});fichas();
-$('archivo').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)cargar(f)};
-addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&modo=='menu')cargar(f)});
+ const c=$('circuitos');c.replaceChildren(...PISTAS.flatMap((t,i)=>{if(zonaDe(t)!=zona)return[];const m=miniatura(t),b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<svg viewBox="0 0 ${m.w} ${m.h}" stroke-width="5" aria-hidden="true"><path d="${m.d}"/></svg><span>${bandera(t)}</span>`;b.lastChild.append(nomPista(t));b.setAttribute('aria-pressed',i==op.pista);b.onclick=()=>{op.pista=i;guarda();funde();elegirPista();menuPinta()};return[b]}));}
+fichas();
+$('tiempo').innerHTML=['t_azar','t_seco','t_lluvia'].map(k=>`<button data-t="${k}"></button>`).join('');[...$('tiempo').children].forEach((b,i)=>b.onclick=()=>{op.tiempo=i;guarda();menuPinta()});
 $('parr').innerHTML=PARR.map(v=>`<button>${v}</button>`).join('');[...$('parr').children].forEach((b,i)=>b.onclick=()=>{op.parr=i;guarda();colocar(false);for(let k=0;k<200;k++)paso(1/60);menuPinta()});
 $('vueltas').innerHTML=VUELTAS.map(v=>`<button>${v}</button>`).join('');[...$('vueltas').children].forEach((b,i)=>b.onclick=()=>{op.vueltas=i;guarda();menuPinta()});
 const EXTRAS=['boxes','danos'];$('extras').innerHTML=EXTRAS.map(e=>`<button data-t="${e}" data-tt="${e}T"></button>`).join('');[...$('extras').children].forEach((b,i)=>b.onclick=()=>{const k=EXTRAS[i];op[k]=op[k]?0:1;guarda();menuPinta()});
@@ -1321,7 +1346,7 @@ if(deVieja)fetch(SITIO+'/app.webmanifest',{cache:'no-store',signal:AbortSignal.t
  Todo viaja en la «presencia» de cada jugador dentro de una sala: siempre el último estado completo, así que perder un envío no importa.
  Cada uno calcula su coche. El primero de la lista que sigue en carrera calcula además los rivales y los coches de quien se haya ido,
  y su reloj es el de todos. Si se va, el siguiente toma el relevo sin que nadie tenga que decidirlo. */
-let room=null,sala=null,cod='',firma='',abierto=false,nota='',jefeDesde=0,ultR={},desfase=null,base=0,envio=0,lejos=0,trozos=null,uCfg='',uCar='',suelto=0;
+let room=null,sala=null,cod='',firma='',abierto=false,nota='',jefeDesde=0,ultR={},desfase=null,base=0,envio=0,lejos=0,uCfg='',uCar='';
 const MAXJ=8,ahora=()=>performance.now()/1000,num=v=>typeof v=='number'&&isFinite(v),tope=(v,m)=>num(v)?clamp(Math.floor(v),0,m):0;
 const nom=v=>typeof v=='string'&&v.replace(/[\p{C}\u200b-\u200f\u202a-\u202e]/gu,'').trim().slice(0,14)||'?';
 const gente=()=>sala?sala.peers().filter(p=>p.kind!='agent'):[],de=id=>gente().find(p=>p.peer==id)?.presence;
@@ -1329,11 +1354,11 @@ const jefe=()=>gente().filter(p=>p.presence.h).map(p=>p.peer).sort()[0]||'',soyJ
 // quien lleva 2 s sin dar señales cuenta como ausente hasta que vuelva
 let visto_={};const corre=id=>{const p=de(id);return!!p&&p.en==car.id&&!p.aus&&ahora()-(visto_[id]||car.t0+6)<2},director=()=>car.jug.find(j=>j[0]==mi?!lejos:corre(j[0]))?.[0]||'';
 const duenio=(a,d)=>a.peer&&(a.peer==mi?!lejos:corre(a.peer))?a.peer:d;
-const cfg=()=>({p:P.id,np:P.n,tm:P.tema,cat:op.cat,v:op.vueltas,ni:op.nivel,pa:op.parr,bo:op.boxes,da:op.danos});
+const cfg=()=>({p:P.id,cat:op.cat,v:op.vueltas,ni:op.nivel,pa:op.parr,bo:op.boxes,da:op.danos,ti:op.tiempo});
 function contar(){if(!sala||!soyJefe()||modo!='menu')return;const c=cfg();if(JSON.stringify(c)!=uCfg){uCfg=JSON.stringify(c);sala.presence({cfg:c})}anunciar()}
 function anunciar(){room?.presence({sala:sala&&soyJefe()?{c:cod,n:nom(op.nombre),j:gente().length}:null}).catch(()=>{})}
 // copia las reglas de la sala; devuelve false si aún falta el circuito
-function aplicar(c){const i=PISTAS.findIndex(t=>t.id==c.p),k=op.cat;if(i<0)return false;op.cat=tope(c.cat,CATS.length-1);op.vueltas=tope(c.v,2);op.nivel=tope(c.ni,2);op.parr=tope(c.pa,2);op.boxes=c.bo?1:0;op.danos=c.da?1:0;
+function aplicar(c){const i=PISTAS.findIndex(t=>t.id==c.p),k=op.cat;if(i<0)return false;op.cat=tope(c.cat,CATS.length-1);op.vueltas=tope(c.v,2);op.nivel=tope(c.ni,2);op.parr=tope(c.pa,2);op.boxes=c.bo?1:0;op.danos=c.da?1:0;op.tiempo=tope(c.ti,2);
  if(op.pista!=i||P!=PISTAS[i]){op.pista=i;if(modo=='menu')elegirPista()}else if(k!=op.cat&&modo=='menu')otra();return true}
 
 async function conectar(){if(room)return room;const c=window.claude;
@@ -1346,14 +1371,14 @@ async function entrar(c,nueva){c=c.trim().toLowerCase();if(!/^[a-z0-9]{4}$/.test
   const g=x.peers().filter(p=>p.kind!='agent'),y=g.find(p=>p.sameTab);
   if(!y)throw 0;if(!nueva&&!g.some(p=>p.presence.h)){x.leave();nota=room.web?'noHayWeb':'noHay';pintaSala();return}
   if(g.filter(p=>p.presence.n||p==y).length>MAXJ){x.leave();nota='llena';pintaSala();return}
-  sala=x;cod=c.toUpperCase();mi=y.peer;nota='';uCfg=uCar='';jefeDesde=0;trozos=null;lejos=0;ultR={};
-  previo={pista:op.pista,cat:op.cat,coche:op.coche,vueltas:op.vueltas,nivel:op.nivel,parr:op.parr,boxes:op.boxes,danos:op.danos};
+  sala=x;cod=c.toUpperCase();mi=y.peer;nota='';uCfg=uCar='';jefeDesde=0;lejos=0;ultR={};
+  previo={pista:op.pista,cat:op.cat,coche:op.coche,vueltas:op.vueltas,nivel:op.nivel,parr:op.parr,boxes:op.boxes,danos:op.danos,tiempo:op.tiempo};
   x.presence({n:nom(op.nombre),k:op.coche,...(nueva?{h:1,cfg:cfg()}:{})});
   const mal=()=>{if(sala==x)dejar('seCorto')};x.onPeers(e=>{if(sala==x)oir(e)},mal);let q=0;x.onConnection(v=>{clearTimeout(q);if(!v)q=setTimeout(()=>{if(sala==x&&car)decir(tr('sinRed'))},3000)},()=>{});
   if(nueva){anunciar();apunta('salas-creadas','Salas en línea creadas')}pintaSala()}
  catch(e){nota=room.web?'sinLineaWeb':'sinLinea';pintaSala()}}
 function dejar(n=''){const x=sala;if(!x)return;room?.presence({sala:null}).catch(()=>{});if(modo!='menu'){car=null}sala=null;x.leave().catch(()=>{});nota=n;
- for(let i=PISTAS.length-1;i>=0;i--)if(PISTAS[i].prest)PISTAS.splice(i,1);Object.assign(op,previo,{pista:Math.min(previo.pista,PISTAS.length-1)});previo=null;fichas();volver()}
+ Object.assign(op,previo,{pista:Math.min(previo.pista,PISTAS.length-1)});previo=null;fichas();volver()}
 // llega algo de los demás
 function oir({left}){
  if(sala.rapida){for(const p of left)if(car&&modo!='menu')decir(tr('seVa',nom(p.presence.n)));for(const p of gente())if(p.peer!=mi&&p.presence.p)recibir(p.peer,p.presence.p);return}
@@ -1361,18 +1386,12 @@ function oir({left}){
  if(!j){jefeDesde||=ahora();if(ahora()-jefeDesde>1.2&&gente().map(p=>p.peer).sort()[0]==mi){sala.presence({h:1,cfg:cfg()});anunciar()}else setTimeout(()=>{if(sala&&!jefe())oir({left:[]})},700)}else{jefeDesde=0;if(j!=mi&&de(mi)?.h){sala.presence({h:null,cfg:null,car:null});anunciar()}}
  for(const p of left)if(car&&modo!='menu'&&car.jug.some(q=>q[0]==p.peer))decir(tr('seVa',nom(p.presence.n)));
  if(h&&j!=mi){
-  const c=h.cfg;if(c&&typeof c=='object'&&modo=='menu'&&JSON.stringify(c)!=uCfg){if(aplicar(c)){uCfg=JSON.stringify(c);if(de(mi)?.q)sala.presence({q:null});menuPinta()}else{if(!de(mi)?.q)sala.presence({q:1});recoger(c,h.m)}}
+  const c=h.cfg;if(c&&typeof c=='object'&&modo=='menu'&&JSON.stringify(c)!=uCfg){if(aplicar(c)){uCfg=JSON.stringify(c);if(de(mi)?.q)sala.presence({q:null});menuPinta()}else{if(!de(mi)?.q)sala.presence({q:1})}}
   const k=h.car;if(k&&typeof k=='object'&&k.id!=uCar&&Array.isArray(k.jug)&&k.jug.some(q=>q?.[0]==mi)&&k.cfg&&aplicar(k.cfg)){arrancar({id:k.id,sem:tope(k.sem,2**31),cfg:k.cfg,jug:k.jug.slice(0,MAXJ).map(q=>[String(q?.[0]),tope(q?.[1],9),nom(q?.[2])])})}}
  if(car)for(const p of gente())if(p.peer!=mi&&p.presence.p)recibir(p.peer,p.presence.p);
  if(soyJefe()&&modo=='menu')anunciarSi();
  if(modo=='menu')pintaSala()}
 let nGente=0;function anunciarSi(){const n=gente().length;if(n!=nGente){nGente=n;anunciar()}}
-// un circuito cargado desde archivo no cabe en un envío: va en trozos, en rueda, hasta que todos lo tienen
-setInterval(()=>{if(!soyJefe()||modo!='menu')return;const pide=gente().some(p=>p.presence.q);if(!pide){if(de(mi)?.m)sala.presence({m:null});return}
- if(!P.propio)return;const n=Math.ceil(P.m.length/90);suelto=(suelto|0)%n;sala.presence({m:{id:P.id,i:suelto,n,d:P.m.slice(suelto*90,suelto*90+90).flat()}});suelto++},250);
-function recoger(c,m){if(!m||m.id!=c.p||!Array.isArray(m.d)||!(m.n>0&&m.n<8)||!(m.i>=0&&m.i<m.n)||!m.d.every(v=>num(v)&&Math.abs(v)<1e5))return;if(trozos?.id!=m.id)trozos={id:m.id,t:[]};trozos.t[m.i]=m.d;
- for(let i=0;i<m.n;i++)if(!trozos.t[i])return;const f=trozos.t.flat(),pts=[];for(let i=0;i+1<f.length;i+=2)pts.push([f[i],f[i+1]]);trozos=null;
- try{const t={id:String(c.p),n:String(c.np).slice(0,24),m:pts,propio:true,prest:true,tema:TEMAS[c.tm]?c.tm:'vega'};trazar(t);PISTAS.push(t);fichas()}catch{}}
 
 /* carrera */
 function lanzar(){if(!soyJefe()||bloqueo())return;const g=gente().filter(p=>p.presence.n),o=[mi,...g.map(p=>p.peer).filter(p=>p!=mi)].slice(0,MAXJ);
@@ -1387,13 +1406,13 @@ function compas(dt){const n=ahora(),d=director();
  if(sala.rapida){sala.lento=yo.fin!=null&&d!=mi;if(modo=='corre'&&yo.fin!=null&&autos.every(a=>!a.peer||a.fin!=null||!de(a.peer))){car.solo||=n;if(n-car.solo>2)sala.corta()}}
  if(n-envio>(sala.rapida?.08:.05)){envio=n;sala.presence({p:{id:car.id,r:Math.round(T*1000)/1000,c:autos.filter(a=>a.mio).map(empacar)}})}}
 const CAJA=[null,'entra','para','sale'],e2=v=>v==null?-1:Math.round(v*100);
-const empacar=a=>[a.n,Math.round(a.x*10),Math.round(a.y*10),Math.round(wrap(a.a)*1000),Math.round(a.vx),Math.round(a.vy),a.prog,CAJA.indexOf(a.box)+(a.frena?4:0),Math.round(a.gas*1000),Math.round(a.neu*1000),e2(a.morro),e2(a.chasis),a.max,e2(a.ini),e2(a.mejor),e2(a.fin),e2(a.tp||0)];
+const empacar=a=>[a.n,Math.round(a.x*10),Math.round(a.y*10),Math.round(wrap(a.a)*1000),Math.round(a.vx),Math.round(a.vy),a.prog,CAJA.indexOf(a.box)+(a.frena?4:0)+(a.lluvia?8:0),Math.round(a.gas*1000),Math.round(a.neu*1000),e2(a.morro),e2(a.chasis),a.max,e2(a.ini),e2(a.mejor),e2(a.fin),e2(a.tp||0)];
 const foto=(a,T)=>({r:T,x:a.x,y:a.y,a:a.a,vx:a.vx,vy:a.vy,prog:a.prog});
 function recibir(id,p){if(p.id!=car.id||!num(p.r)||!Array.isArray(p.c)||ultR[id]==p.r)return;ultR[id]=p.r;visto_[id]=ahora();const d=director(),T=ahora()+base;
  // el envío que menos ha tardado es el que mejor dice qué hora es allí
  if(id==d){const o=p.r-ahora();desfase=desfase==null?o:Math.max(desfase-.0005,o)}
  for(const c of p.c.slice(0,20)){if(!Array.isArray(c)||c.length<17||!c.every(num))continue;const a=autos[c[0]];if(!a||a.mio||duenio(a,d)!=id)continue;
-  const v=x=>x<0?null:x/100;a.red={r:p.r,x:c[1]/10,y:c[2]/10,a:c[3]/1000,vx:c[4],vy:c[5],prog:Math.round(c[6])};a.box=CAJA[c[7]&3];a.frena=c[7]>3;a.gas=c[8]/1000;a.neu=c[9]/1000;a.morro=c[10]/100;a.chasis=c[11]/100;a.max=c[12];a.ini=c[13]/100;a.mejor=v(c[14]);a.fin=v(c[15]);a.tp=c[16]/100;
+  const v=x=>x<0?null:x/100;a.red={r:p.r,x:c[1]/10,y:c[2]/10,a:c[3]/1000,vx:c[4],vy:c[5],prog:Math.round(c[6])};a.box=CAJA[c[7]&3];a.frena=!!(c[7]&4);a.lluvia=!!(c[7]&8);a.gas=c[8]/1000;a.neu=c[9]/1000;a.morro=c[10]/100;a.chasis=c[11]/100;a.max=c[12];a.ini=c[13]/100;a.mejor=v(c[14]);a.fin=v(c[15]);a.tp=c[16]/100;
   const q=preve(a,desfase!=null&&d!=mi?ahora()+desfase:T);a.ex=a.x-q.x;a.ey=a.y-q.y;a.ea=wrap(a.a-q.a);if(Math.hypot(a.ex,a.ey)>160)a.ex=a.ey=a.ea=0}}
 // dónde estará ahora el coche según su último envío: sigue la curva de la pista
 function preve(a,T){const q=a.red,u=clamp(T-q.r,0,.4),v=Math.hypot(q.vx,q.vy),m=v*u,N=P.N,i=((q.prog%N)+N)%N,n=Math.round(m/6);let g=0;const h=Math.atan2(q.vy,q.vx);
@@ -1411,7 +1430,7 @@ function pintaSala(){pintaModo();if(pintaRapida())return;if(sala?.rapida){firma=
  const g=gente(),j=jefe(),manda=!sala||j==mi,nj=nom(de(j)?.n),b=sala?bloqueo():'';
  $('ya').textContent=!sala?tr(op.vista=='azar'?'rBuscar':'correr'):manda?tr(b||'empezar'):tr(g.some(p=>p.presence.en)?'esperaCarrera':'esperaJefe',nj);$('ya').disabled=!!sala&&(!manda||!!b);$('ya').style.fontSize=sala?'22px':'';
  botones();if(!sala&&!car)$('botra').hidden=false;
- for(const e of[$('cat'),$('circuitos'),$('info')])e.inert=!manda;[...$('reglas').children].forEach((e,i)=>{if(i<3)e.inert=!manda});[...$('extras').children].forEach((e,i)=>e.inert=!manda&&i<2);
+ for(const e of[$('cat'),$('circuitos'),$('info')])e.inert=!manda;[...$('reglas').children].forEach((e,i)=>{if(i<4)e.inert=!manda});[...$('extras').children].forEach((e,i)=>e.inert=!manda&&i<2);
  const L=$('linea');L.hidden=!abierto&&!sala;if(L.hidden){firma='';return}
  const otras=room&&!sala?room.peers().map(p=>p.presence.sala).filter(x=>x&&/^[A-Z0-9]{4}$/.test(x.c)).slice(0,6):[];
  const f=JSON.stringify([op.idioma,cod,!!sala,!!room,nota,j,otras,g.map(p=>[p.peer,p.presence.n,p.presence.k,!!p.presence.en]),op.cat]);if(f==firma)return;firma=f;
@@ -1509,8 +1528,8 @@ try{gira=sana(JSON.parse(localStorage.getItem(GIRA)))}catch{}
 const boton=(x,f,o={})=>nodo('button',x,{onclick:f,...o}),secc=(t,...h)=>{const s=nodo('section');if(t)s.append(nodo('h2',t));s.append(...h);return s};
 const dibCoche=(i,cat=ficha_.cat)=>{const c=nodo('canvas');c.width=240;c.height=120;c.getContext('2d').drawImage(preparar({...CATS[cat].coches[i]}).img,0,-6);return c};
 let ficha_={cat:0,esc:0,nom:['',''],niv:1,otro:false};
-function ajustaGira(){if(!gira)return;Object.assign(op,{cat:gira.cat,coche:gira.esc,vueltas:0,nivel:gira.niv,parr:2,boxes:1,danos:1,pista:PISTAS.findIndex(t=>t.id==pistaDe(Math.min(gira.r,ORDEN.length-1)))})}
-function abreGira(){if(sala||espero)return;previo={pista:op.pista,cat:op.cat,coche:op.coche,vueltas:op.vueltas,nivel:op.nivel,parr:op.parr,boxes:op.boxes,danos:op.danos};enGira=true;gtab='prox';ficha_={cat:op.cat,esc:op.coche,nom:[/^\S+ \d+$/.test(op.nombre||'')?'':op.nombre||'',''],niv:1,otro:false};ajustaGira();if(gira)elegirPista();menuPinta();pintaGira()}
+function ajustaGira(){if(!gira)return;Object.assign(op,{cat:gira.cat,coche:gira.esc,vueltas:LARGA,nivel:gira.niv,parr:2,boxes:1,danos:1,pista:PISTAS.findIndex(t=>t.id==pistaDe(Math.min(gira.r,ORDEN.length-1)))})}
+function abreGira(){if(sala||espero)return;previo={pista:op.pista,cat:op.cat,coche:op.coche,vueltas:op.vueltas,nivel:op.nivel,parr:op.parr,boxes:op.boxes,danos:op.danos,tiempo:op.tiempo};enGira=true;gtab='prox';ficha_={cat:op.cat,esc:op.coche,nom:[/^\S+ \d+$/.test(op.nombre||'')?'':op.nombre||'',''],niv:1,otro:false};ajustaGira();if(gira)elegirPista();menuPinta();pintaGira()}
 function cierraGira(){enGira=false;Object.assign(op,previo);previo=null;elegirPista();menuPinta();pintaGira()}
 function correGira(){metaViva=objetivos()[gira.meta];apaisar();salir();decir(tr('meta')+': '+textoMeta(metaViva));aviso=3.4}
 function pintaGira(){
@@ -1533,7 +1552,7 @@ function traer(){const d=nodo('details'),t=nodo('textarea',null,{rows:3,ariaLabe
 function pantallaProx(cl,ce){
  if(acabada()){const p=cl.findIndex(x=>x[0]<2)+1,e=ce.findIndex(x=>!x[0])+1;return[secc(tr('finTemp',gira.temp),nodo('p',cl[0][0]<2?tr('erasCampeon',pilotoG(cl[0][0])):tr('campeonEs',pilotoG(cl[0][0]),equipoG(cl[0][0]).n)),nodo('p',tr('balance',p,e)),nodo('p',tr('siguienteT'))),boton(tr('otraTemp',gira.temp+1),()=>{otraTemporada();ajustaGira();elegirPista();menuPinta();pintaGira()},{className:'fuerte gra'})]}
  const t=P,m=miniatura(t),g=parrillaGira(),h=nodo('div',null,{className:'prx'}),i=nodo('div'),ob=objetivos();
- h.innerHTML=`<svg viewBox="0 0 ${m.w} ${m.h}" stroke-width="5" aria-hidden="true"><path d="${m.d}"/></svg>`;const n=nodo('h2');n.innerHTML=bandera(t);n.append(nomPista(t));i.append(nodo('p',tr('vas',gira.temp,gira.r+1,ORDEN.length)),n,nodo('p',tr(t.id)));h.append(i);
+ h.innerHTML=`<svg viewBox="0 0 ${m.w} ${m.h}" stroke-width="5" aria-hidden="true"><path d="${m.d}"/></svg>`;const n=nodo('h2');n.innerHTML=bandera(t);n.append(nomPista(t));i.append(nodo('p',tr('vas',gira.temp,gira.r+1,ORDEN.length)),n,nodo('p',tr(t.id)),nodo('p',tr('prevision',tr('c_'+CLIMAS[clima.k]))));h.append(i);
  const dos=(v,a,s)=>{const d=nodo('div',null,{className:'dos'});v.forEach(([x,y],k)=>{const b=boton(null,()=>{s(k);guardaGira();colocar(false);pintaGira();$('carr').querySelectorAll('.dos')[s==qu?0:1].children[k].focus()},{ariaPressed:a==k});b.append(nodo('b',x),nodo('span',y));d.append(b)});return d},qu=k=>gira.quien=k;
  return[h,secc(tr('quien'),dos([0,1].map(d=>[gira.nom[d],tr('sale',g.findIndex(a=>a.id==d)+1,gira.pts[d])]),gira.quien,qu)),secc(tr('meta'),dos(ob.map(o=>[textoMeta(o),'+'+o.din]),gira.meta,k=>gira.meta=k)),boton(tr('correr'),correGira,{className:'fuerte gra'})];
 }
@@ -1574,11 +1593,11 @@ function canal(w,yoId,personas){
   const p=g.get(m.d);if(!p||m.d==yoId||!m.p||typeof m.p!='object')return;const q=mezcla(p.presence,m.p);q.n=p.presence.n;q.k=p.presence.k;g.set(m.d,{...p,presence:q});ha()};
  w.onclose=()=>{x.corta();if(car&&yo.fin==null)decir(tr('sinRed'))};return x}
 function buscaRapida(){
- if(sala||espero||!hayModo('azar'))return;sonar();nota='';rFalla=false;abierto=false;const e=espero={w:null,m:null,t:ahora()};previo={pista:op.pista,cat:op.cat,coche:op.coche,vueltas:op.vueltas,nivel:op.nivel,parr:op.parr,boxes:op.boxes,danos:op.danos};
+ if(sala||espero||!hayModo('azar'))return;sonar();nota='';rFalla=false;abierto=false;const e=espero={w:null,m:null,t:ahora()};previo={pista:op.pista,cat:op.cat,coche:op.coche,vueltas:op.vueltas,nivel:op.nivel,parr:op.parr,boxes:op.boxes,danos:op.danos,tiempo:op.tiempo};
  const falla=()=>{if(espero!=e)return;{dejaRapida(true)}};let w;try{w=e.w=new WebSocket(SERVIDOR.replace(/^http/,'ws').replace(/\/$/,'')+'/play?cars='+CATS.map((_,j)=>fav(j)))}catch{return falla()}
  const lim=setTimeout(falla,12000);w.onerror=w.onclose=falla;
  w.onmessage=d=>{if(espero!=e)return;let m;try{m=JSON.parse(d.data)}catch{return}if(!Array.isArray(m.people)||!PISTAS.some(t=>t.id==m.track)||!m.people.every(p=>Array.isArray(p)&&typeof p[0]=='string'))return;clearTimeout(lim);
-  const G=m.people.slice(0,MAXJ).map(p=>[p[0],tope(p[1],9),nom(p[2])]),c={p:m.track,cat:tope(m.cls,CATS.length-1),v:0,ni:1,pa:2,bo:1,da:1};
+  const G=m.people.slice(0,MAXJ).map(p=>[p[0],tope(p[1],9),nom(p[2])]),c={p:m.track,cat:tope(m.cls,CATS.length-1),v:LARGA,ni:1,pa:2,bo:1,da:1};
   if(m.t=='wait'){if(!e.m)apunta('modo-online-azar','Online: búsquedas de rivales al azar');e.m={yo:m.me,g:G,hasta:ahora()+clamp(num(m.left)?m.left/1000:30,0,30)};aplicar(c);menuPinta();pintaRapida()}
   else if(m.t=='go'){espero=null;aplicar(c);mi=m.me;nota='';uCfg='';lejos=0;sala=canal(w,mi,G);sala.rapida=true;sala.onPeers(v=>{if(sala?.rapida)oir(v)});arrancar({id:String(m.id),sem:tope(m.seed,2**31),cfg:c,jug:G});pintaSala()}};
  pintaSala();$('linea').scrollIntoView({block:'center'})}
@@ -1619,13 +1638,13 @@ function bucle(t){requestAnimationFrame(bucle);const dt=Math.min(.05,(t-ult)/100
  if(modo!='menu'){if(toca)hud();if(aviso>0&&modo!='pausa'){aviso-=dt;if(aviso<=0)$('aviso').hidden=true}
   if(modo=='corre'&&yo.fin==null){const q=P.s[yo.i];if(yo.vx*q.tx+yo.vy*q.ty<-90&&yo.f>0&&aviso<=0){decir(tr('reves'));aviso=.8}}
   if(car&&yo.fin!=null&&!car.visto)acabar();if(toca&&yo.fin!=null&&!$('caja').hidden){tabla();if(car)botones()}}
- motor();pintar();plano();banderazo();if(yo.box!=cajaAntes){if(yo.box=='para'&&modo=='corre'){pistola();setTimeout(()=>yo.box=='para'&&pistola(),1900)}if(cajaAntes=='para'&&yo.box=='sale')pitido(990,.35);cajaAntes=yo.box}}
+ motor();pintar();plano();pintaClima();banderazo();if(yo.box!=cajaAntes){if(yo.box=='para'&&modo=='corre'){pistola();setTimeout(()=>yo.box=='para'&&pistola(),1900)}if(cajaAntes=='para'&&yo.box=='sale')pitido(990,.35);cajaAntes=yo.box}}
 $('idiomas').innerHTML=IDIOMAS.map(i=>`<button lang="${i[0]}" title="${i[1]}" aria-label="${i[1]}">${i[0].toUpperCase()}</button>`).join('');
 const pintaIdioma=()=>[...$('idiomas').children].forEach((b,i)=>b.setAttribute('aria-pressed',IDIOMAS[i][0]==op.idioma));
 [...$('idiomas').children].forEach((b,i)=>b.onclick=()=>{$('idiomas').classList.toggle('ab');if(IDIOMAS[i][0]==op.idioma)return;op.idioma=op.lengua=IDIOMAS[i][0];guarda();pintaIdioma();traducir();ponRedes();fichas();PISTAS.forEach(t=>t.fondo=null);elegirPista();menuPinta()});
 pintaIdioma();traducir();ponRedes();
 const mira=new ResizeObserver(talla);mira.observe($('pista'));
-op.cat=clamp(op.cat|0,0,CATS.length-1);op.coche=clamp(op.coche|0,0,9);op.parr=clamp(op.parr|0,0,2);{let bolsa=[];op.pista=0;const otro=()=>{if(!bolsa.length)bolsa=PISTAS.map((_,i)=>i).filter(i=>i!=op.pista&&!['otros','mio'].includes(zonaDe(PISTAS[i]))).sort(()=>Math.random()-.5);return bolsa.pop()};op.pista=otro();fichas();
+op.cat=clamp(op.cat|0,0,CATS.length-1);op.coche=clamp(op.coche|0,0,9);op.parr=clamp(op.parr|0,0,2);op.tiempo=clamp(op.tiempo|0,0,2);{let bolsa=[];op.pista=0;const otro=()=>{if(!bolsa.length)bolsa=PISTAS.map((_,i)=>i).filter(i=>i!=op.pista&&zonaDe(PISTAS[i])!='otros').sort(()=>Math.random()-.5);return bolsa.pop()};op.pista=otro();fichas();
  if(!calmo){const EV=['pointerdown','keydown','wheel','touchstart'];let fin=false,lista=null,desde=0;
   const libre=()=>modo=='menu'&&!sala&&!espero&&!enGira&&!$('pista').classList.contains('vacia'),para=()=>{fin=true;if(lista!=null)turno++;EV.forEach(e=>removeEventListener(e,para,true));$('menu').removeEventListener('pointermove',para)};
   const mide=t=>{if(fin)return;requestAnimationFrame(mide);if(!libre()){desde=0;return}if(!desde)desde=t;
@@ -1637,7 +1656,7 @@ $('pista').classList.add('vacia');sinDibujo=true;deprisa=false;elegirPista();sin
 if(!P.fondo){const de=P;Promise.race([letras,new Promise(s=>setTimeout(s,900))]).then(()=>{if(P!=de||P.fondo)return;letras.tarde=!letras.ya;prepara(P,16,()=>{muestra();talla()})})}
 pintar(true);requestAnimationFrame(bucle);
 apunta('/','Visitas al juego',false);
-window.boxbox={prepara,paisajeG,ponModo,get espero(){return espero},buscaRapida,get gira(){return gira},abreGira,nuevaGira,ajustaGira,cierraCarrera,parrillaGira,objetivos,clasiP,clasiE,reparte,otraTemporada,correGira,codigoGira,traeGira,pintaGira,otraG:g=>gira=g,motor,golpe,get mus(){return mus},get au(){return au},quiere,get car(){return car},get sala(){return sala},get mi(){return mi},director,remoto,get cam(){return cam},get autos(){return autos},get yo(){return yo},get P(){return P},get modo(){return modo},get reloj(){return reloj},set modo(m){modo=m},op,paso,tec,CATS,PISTAS,TEXTOS,elegirPista,salir,leer,cargar};
+window.boxbox={get clima(){return clima},agua,lluvia,rotuloClima,prepara,paisajeG,ponModo,get espero(){return espero},buscaRapida,get gira(){return gira},abreGira,nuevaGira,ajustaGira,cierraCarrera,parrillaGira,objetivos,clasiP,clasiE,reparte,otraTemporada,correGira,codigoGira,traeGira,pintaGira,otraG:g=>gira=g,motor,golpe,get mus(){return mus},get au(){return au},quiere,get car(){return car},get sala(){return sala},get mi(){return mi},director,remoto,get cam(){return cam},get autos(){return autos},get yo(){return yo},get P(){return P},get modo(){return modo},get reloj(){return reloj},set modo(m){modo=m},op,paso,tec,CATS,PISTAS,TEXTOS,elegirPista,salir};
 }
 </script>
 </body>
