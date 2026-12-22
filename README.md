@@ -7,7 +7,7 @@ Juego de carreras visto desde arriba, para el navegador. Nueve circuitos, dos ca
 Se juega en https://boxboxgame.github.io/. Para probarlo en tu ordenador, abre `index.html` desde un servidor web.
 
 - Flechas o W, A, S, D: acelerar, frenar y girar.
-- C cambia la vista, M quita el sonido, P abre la pausa.
+- C cambia la vista, M quita el sonido, N quita la música, P abre la pausa.
 
 ## Correr con amigos
 
@@ -24,6 +24,7 @@ Pulsa «Jugar en línea», crea una sala y pasa el enlace. Los navegadores se co
 ## Cambiar cosas
 
 - Los anunciantes de las vallas están en `ANUNCIOS`, los circuitos en `PISTAS` y los coches en `CATS`, todo en `index.html`.
+- La música (`sonidos/menu.mp3` y `sonidos/carrera.mp3`) y los efectos están hechos desde cero para este juego. La partitura está en `sonidos/musica.js`.
 - La voz de radio de boxes es `sonidos/box.mp3`. Para poner otra, sustituye ese archivo por una grabación tuya con el mismo nombre (MP3 de 2 o 3 segundos).
 - La conexión está en `fuente/red.js`. Tras cambiarla: `npm install && npm run red`.
 

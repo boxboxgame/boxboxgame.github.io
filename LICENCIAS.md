@@ -2,6 +2,7 @@
 
 - **Recorridos de los circuitos:** basados en [f1-circuits](https://github.com/bacinger/f1-circuits), © Tomislav Bacinger, licencia MIT. El texto completo está al principio de `index.html`.
 - **Tipografías Barlow y Barlow Condensed:** © The Barlow Project Authors, SIL Open Font License 1.1. Texto en `fuentes/LICENCIA-OFL.txt`.
+- **Música y efectos:** compuestos y sintetizados desde cero para este juego, sin grabaciones ni melodías ajenas.
 - **Voz de boxes:** hecha para este juego con el sintetizador [Flite](http://cmuflite.org), © Carnegie Mellon University, y efecto de radio propio. No procede de ninguna retransmisión.
 - **Trystero 0.27.0** (dentro de `red.js`), licencia MIT:
 
