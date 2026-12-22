@@ -1,4 +1,4 @@
-// Quick match server for Boxbox!
+// Server for the Online: Random mode of Boxbox!
 // Lobby: one object that knows which race is filling up. Race: one object per race; it waits, starts and relays.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -14,12 +14,13 @@ const FIRST = ['Rapid', 'Turbo', 'Bold', 'Lucky', 'Swift', 'Sunny', 'Cosmic', 'B
 const SECOND = ['Otter', 'Falcon', 'Badger', 'Comet', 'Panda', 'Lynx', 'Heron', 'Gecko', 'Puffin', 'Marlin', 'Bison', 'Koala', 'Tiger', 'Walrus', 'Moose', 'Robin'];
 
 const pick = list => list[Math.floor(Math.random() * list.length)];
+const seatCar = n => Math.min(9, Math.max(0, Math.floor(Number(n)) || 0));
 const code = () => crypto.randomUUID().slice(0, 8);
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== '/play') return new Response('Boxbox! quick match server: running\n');
+    if (url.pathname !== '/play') return new Response('Boxbox! server: running\n');
     if (request.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket only', { status: 426 });
     if (!env.ORIGINS.split(',').includes(request.headers.get('Origin') ?? '')) return new Response('Not allowed', { status: 403 });
     const lobby = env.LOBBY.get(env.LOBBY.idFromName('lobby'));
@@ -90,9 +91,11 @@ export class Race extends DurableObject {
     const taken = new Set(this.players().map(p => p.nick));
     let nick;
     do nick = pick(FIRST) + ' ' + pick(SECOND); while (taken.has(nick));
+    // one favourite car per class; the class is only known here
+    const car = seatCar(query.has('cars') ? query.get('cars').split(',')[this.race.cls] : query.get('car'));
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server);
-    server.serializeAttachment({ id: code(), nick, car: Math.min(9, Math.max(0, Math.floor(Number(query.get('car')) || 0))) });
+    server.serializeAttachment({ id: code(), nick, car });
     if (this.players().length >= SEATS) await this.go(); else this.announce();
     return new Response(null, { status: 101, webSocket: client });
   }
@@ -124,9 +127,20 @@ export class Race extends DurableObject {
   webSocketMessage(ws, message) {
     const second = Math.floor(Date.now() / 1000), r = this.rate.get(ws);
     if (r?.second === second) { if (++r.n > MAX_RATE) return ws.close(1008, 'Too many messages'); } else this.rate.set(ws, { second, n: 1 });
+    if (this.race && !this.race.started) return this.change(ws, message);
     if (!this.race?.started || typeof message !== 'string' || message.length > MAX_LENGTH || message[0] !== '{') return;
     const text = `{"p":${message},"d":"${ws.deserializeAttachment().id}"}`;
     for (const p of this.players(ws)) this.send(p.ws, text);
+  }
+
+  // before the start a player can only do one thing: switch cars
+  change(ws, message) {
+    if (typeof message !== 'string' || message.length > 40) return;
+    let car;
+    try { car = JSON.parse(message)?.car; } catch { return; }
+    if (!Number.isInteger(car)) return;
+    ws.serializeAttachment({ ...ws.deserializeAttachment(), car: seatCar(car) });
+    this.announce();
   }
 
   async webSocketClose(ws) { await this.gone(ws); }
