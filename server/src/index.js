@@ -9,7 +9,7 @@ const LONGEST = 8 * 60_000;   // a race is closed after this time, whatever happ
 const MAX_LENGTH = 3500;      // characters per message
 const MAX_RATE = 30;          // messages per second and player
 
-const TRACKS = ['valles', 'isla', 'parque', 'ardenas', 'lombardo', 'bahia', 'paulista', 'aerodromo', 'puerto', 'dunas', 'marrojo', 'delta', 'flamencos', 'algarrobos', 'estiria', 'danubio', 'alameda', 'caspio', 'bosforo', 'faroles', 'llanuras', 'volcanes', 'neon', 'perla', 'ocaso', 'mardelnorte'];
+const TRACKS = ['isla', 'parque', 'ardenas', 'lombardo', 'bahia', 'paulista', 'aerodromo', 'puerto', 'dunas', 'marrojo', 'delta', 'flamencos', 'algarrobos', 'estiria', 'danubio', 'alameda', 'caspio', 'bosforo', 'faroles', 'llanuras', 'volcanes', 'neon', 'perla', 'ocaso'];
 const FIRST = ['Rapid', 'Turbo', 'Bold', 'Lucky', 'Swift', 'Sunny', 'Cosmic', 'Brave', 'Calm', 'Misty', 'Rusty', 'Jolly', 'Sharp', 'Golden', 'Silver', 'Happy'];
 const SECOND = ['Otter', 'Falcon', 'Badger', 'Comet', 'Panda', 'Lynx', 'Heron', 'Gecko', 'Puffin', 'Marlin', 'Bison', 'Koala', 'Tiger', 'Walrus', 'Moose', 'Robin'];
 
