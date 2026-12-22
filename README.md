@@ -7,7 +7,7 @@ Juego de carreras visto desde arriba, para el navegador. Nueve circuitos, dos ca
 Se juega en https://boxboxgame.github.io/. Para probarlo en tu ordenador, abre `index.html` desde un servidor web.
 
 - Flechas o W, A, S, D: acelerar, frenar y girar.
-- En el móvil, en horizontal: el pulgar izquierdo gira y el derecho acelera (arriba) o frena (abajo).
+- En el móvil, en horizontal: el pulgar izquierdo apunta hacia donde quieres ir y el derecho frena. El coche acelera solo.
 - C cambia la vista, M quita el sonido, N quita la música, P abre la pausa.
 
 ## Correr con amigos

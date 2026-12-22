@@ -88,14 +88,15 @@ button:disabled{opacity:.55;cursor:default}[inert]{opacity:.5}
 #clis{max-height:42vh;overflow-y:auto}
 /* mandos del móvil: dos zonas amplias; el dibujo aparece bajo el pulgar y vuelve a su sitio al soltar */
 #tactil{position:absolute;inset:0;display:none}.tac .corre #tactil{display:block}
-.zona{position:absolute;top:0;bottom:0;width:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#zgiro{left:0}#zgas{right:0}
-.mando{position:absolute;pointer-events:none;border-radius:40px;background:#14161966;border:1.5px solid #eceae64d;color:#eceae6b8;opacity:.75;transition:opacity .15s}
-.zona.on .mando{opacity:1;border-color:#eceae699}
-#zgiro .mando{width:152px;height:64px;left:calc(22px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom))}
-#zgas .mando{width:64px;height:152px;right:calc(26px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
-.mando svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.mando i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#eceae6c4;box-shadow:0 1px 4px #0007}
-.zona.gas .mando i{background:#6cc286e0}.zona.fre .mando i{background:#ef6a4ce6}
+.zona{position:absolute;top:0;bottom:0;width:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#zgiro{left:0}#zfre{right:0}
+.mando{position:absolute;pointer-events:none;background:#14161959;border:2px solid #eceae64d;color:#eceae6;opacity:.8;transition:opacity .15s}
+.zona.on .mando{opacity:1;border-color:#eceae6a6}
+#zgiro .mando{width:132px;height:132px;border-radius:50%;left:calc(26px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom))}
+#zgiro .mando i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#1a1c1fd9;border:2px solid #eceae6b3}#zgiro.on .mando i{border-color:var(--rojo)}
+#zgiro .mando svg{position:absolute;inset:0;width:100%;height:100%}#zgiro .mando i svg{padding:7px}
+#zfre .mando{width:104px;height:104px;border-radius:22px;right:calc(26px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));display:grid;place-content:center;justify-items:center;gap:3px;font:700 20px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}#zfre .mando svg{width:46px;height:40px}
+#zfre.on .mando{background:#c8402ce6;border-color:#fff;transform:scale(.95)}
+.pista_{position:absolute;bottom:calc(168px + env(safe-area-inset-bottom));max-width:44vw;padding:6px 12px;border-radius:8px;background:#1a1c1fe6;font:600 18px/1.2 "Barlow Condensed","Arial Narrow",Arial,sans-serif;pointer-events:none}#zgiro .pista_{left:calc(22px + env(safe-area-inset-left))}#zfre .pista_{right:calc(22px + env(safe-area-inset-right));text-align:right}#tactil:not(.ensena) .pista_{display:none}@media(max-height:350px){.pista_{bottom:calc(150px + env(safe-area-inset-bottom));font-size:16px}}
 #gira{position:absolute;inset:0;z-index:3;background:#1a1c1ff2;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px}#gira b{font-size:30px;line-height:1.1}#gira svg{width:84px;height:84px;fill:none;stroke:var(--rojo);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 #cop{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#cop:empty{display:none}
 @media(max-width:1400px){.hud{font-size:16px}.hud b{font-size:23px}.hud button{font-size:16px;padding:6px 10px}}
@@ -154,12 +155,12 @@ SOFTWARE.
   <canvas id="c" aria-label="Circuito visto desde arriba"></canvas>
   <div id="luces" hidden><i></i><i></i><i></i></div>
   <div id="aviso" hidden></div>
-  <div id="tactil"><div class="zona" id="zgiro"><div class="mando"><svg viewBox="0 0 152 64" aria-hidden="true"><path d="M24 22L14 32l10 10M128 22l10 10-10 10"/></svg><i></i></div></div><div class="zona" id="zgas"><div class="mando"><svg viewBox="0 0 64 152" aria-hidden="true"><path d="M22 24L32 14l10 10M22 134h20"/></svg><i></i></div></div></div>
+  <div id="tactil"><div class="zona" id="zgiro"><p class="pista_" data-t="apunta"></p><div class="mando"><svg viewBox="0 0 132 132" aria-hidden="true" fill="#eceae699"><path d="M66 8l7 9H59zM66 124l7-9H59zM8 66l9-7v14zM124 66l-9-7v14z"/></svg><i><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M43 23l-9 5H16l-4 5H7V13h5l4 5h18z" fill="#eceae6"/><path d="M12 9h7v6h-7zM12 31h7v6h-7zM30 11h6v5h-6zM30 30h6v5h-6z" fill="#8d9298"/><circle cx="22" cy="23" r="3.5" fill="#dd6b2d"/></svg></i></div></div><div class="zona" id="zfre"><p class="pista_" data-t="aceleraSolo"></p><div class="mando"><svg viewBox="0 0 46 40" aria-hidden="true"><rect x="8" y="3" width="30" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 10h18M14 15.5h18M14 21h18M23 28v9" stroke="currentColor" stroke-width="3" fill="none"/></svg><span data-t="freno"></span></div></div></div>
   <div id="gira" hidden><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="8" y="30" width="62" height="36" rx="6"/><path d="M60 48h.1M34 10h14a16 16 0 0 1 16 12M57 17l7 6 6-7"/></svg><b data-t="giraMovil"></b><button id="bvert" data-t="asiVale"></button></div>
   <div id="caja" hidden><div role="dialog" aria-labelledby="ctit"><h2 id="ctit"></h2><p id="ctxt"></p><ol id="clis"></ol><div class="fila"><button class="fuerte" id="bseguir"></button><button id="botra" data-t="repetir">Repetir carrera</button><button id="bmenu" data-t="cambiar">Cambiar coche o circuito</button></div><div id="cop"></div></div></div>
  </div>
  <main id="menu">
-  <div id="cab"><div id="arriba"><button id="bnota" data-tt="musicaT"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 15.5V4l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="4.8" cy="15.5" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="14.8" cy="13.5" rx="3" ry="2.3" fill="currentColor"/></svg></button><div class="fila" id="idiomas" role="group"></div></div><h1 aria-label="Boxbox!"><span>Box</span><span>box!</span></h1><p data-t="intro">Tú llevas el coche: gira solo cuando pulsas. Frena antes de las curvas cerradas.</p></div>
+  <div id="cab"><div id="arriba"><button id="bnota" data-tt="musicaT"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 15.5V4l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="4.8" cy="15.5" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="14.8" cy="13.5" rx="3" ry="2.3" fill="currentColor"/></svg></button><div class="fila" id="idiomas" role="group"></div></div><h1 aria-label="Boxbox!"><span>Box</span><span>box!</span></h1><p id="pintro" data-t="intro">Tú llevas el coche: gira solo cuando pulsas. Frena antes de las curvas cerradas.</p></div>
   <section id="linea" hidden></section>
   <section><div class="ops"><section><h2 data-t="categoria">Categoría</h2><div class="fila" id="cat"></div></section></div><p id="ctxtcat"></p><div class="rej" id="coches"></div><div id="ficha"></div></section>
   <section><h2 data-t="circuito">Elige circuito</h2><div class="rej" id="circuitos"></div><input type="file" id="archivo" accept=".geojson,.json,.gpx,.kml,.csv,.txt" hidden><p id="info"></p></section>
@@ -206,7 +207,9 @@ const TEXTOS={
  repetir:'Repetir carrera|Race again|Recommencer|Noch einmal',cambiar:'Cambiar coche o circuito|Change car or circuit|Changer de voiture ou de circuit|Auto oder Strecke wechseln',seguir:'Seguir|Resume|Reprendre|Weiter',enPausa:'En pausa|Paused|En pause|Pause',
  anonimo:' Contamos visitas y carreras de forma anónima con GoatCounter: sin cookies y sin guardar tu IP ni tu nombre.| We count visits and races anonymously with GoatCounter: no cookies, and your IP and name are never stored.| Nous comptons les visites et les courses de façon anonyme avec GoatCounter : sans cookies, sans enregistrer votre IP ni votre nom.| Wir zählen Besuche und Rennen anonym mit GoatCounter: ohne Cookies, ohne deine IP oder deinen Namen zu speichern.',
  giraMovil:'Gira el móvil para jugar|Turn your phone to play|Tournez le téléphone pour jouer|Zum Spielen das Handy drehen',asiVale:'Jugar en vertical|Play upright|Jouer à la verticale|Hochkant spielen',
- ayudaTactil:'Pulgar izquierdo: gira a los lados. Pulgar derecho: arriba acelera y abajo frena. Cuanto más deslizas, más fuerte. El carril de boxes sale a la {0}, justo antes de meta, y la parada es automática.|Left thumb: steer sideways. Right thumb: up to accelerate, down to brake. The further you slide, the stronger it is. The pit lane is on the {0}, just before the finish line, and the stop is automatic.|Pouce gauche : tournez sur les côtés. Pouce droit : vers le haut pour accélérer, vers le bas pour freiner. Plus vous glissez, plus c’est fort. La voie des stands est à {0}, juste avant l’arrivée, et l’arrêt est automatique.|Linker Daumen: seitlich lenken. Rechter Daumen: nach oben Gas, nach unten Bremse. Je weiter du schiebst, desto stärker. Die Boxengasse liegt {0}, kurz vor dem Ziel, der Stopp läuft automatisch.',
+ freno:'Freno|Brake|Frein|Bremse',apunta:'Apunta hacia donde quieres ir|Point where you want to go|Visez où vous voulez aller|Zeig, wohin du fahren willst',aceleraSolo:'Aceleras solo. Toca para frenar|You accelerate automatically. Touch to brake|L’accélération est automatique. Touchez pour freiner|Du gibst automatisch Gas. Tippen zum Bremsen',
+ introTactil:'El coche acelera solo: apunta con el pulgar izquierdo y frena con el derecho antes de las curvas.|The car accelerates by itself: point with your left thumb and brake with your right before corners.|La voiture accélère seule : visez avec le pouce gauche et freinez avec le droit avant les virages.|Das Auto gibt selbst Gas: Ziel mit dem linken Daumen, bremse mit dem rechten vor den Kurven.',
+ ayudaTactil:'Con el pulgar izquierdo apunta hacia donde quieres que vaya el coche. Acelera solo: con el derecho, frena antes de las curvas. Si te quedas atascado, mantén el freno para ir marcha atrás. El carril de boxes sale a la {0}, justo antes de meta, y la parada es automática.|Use your left thumb to point where you want the car to go. It accelerates by itself: use your right thumb to brake before corners. If you get stuck, hold the brake to reverse. The pit lane is on the {0}, just before the finish line, and the stop is automatic.|Avec le pouce gauche, visez où la voiture doit aller. Elle accélère seule : avec le droit, freinez avant les virages. Si vous êtes bloqué, maintenez le frein pour reculer. La voie des stands est à {0}, juste avant l’arrivée, et l’arrêt est automatique.|Zeig mit dem linken Daumen, wohin das Auto fahren soll. Es gibt selbst Gas: Mit dem rechten bremst du vor den Kurven. Wenn du feststeckst, halte die Bremse, um rückwärts zu fahren. Die Boxengasse liegt {0}, kurz vor dem Ziel, der Stopp läuft automatisch.',
  ayudaPausa:'Flechas o W, A, S, D para conducir. El carril de boxes sale a la {0}, justo antes de meta: el coche para, cambia ruedas, carga gasolina, repara los daños y sale solo. Si quieres salir antes con menos gasolina, acelera. C cambia la vista, M quita el sonido, N la música y P sigue la carrera.|Arrow keys or W, A, S, D to drive. The pit lane is on the {0}, just before the finish line: the car stops, changes tyres, refuels, repairs damage and leaves by itself. To leave early with less fuel, accelerate. C changes the view, M mutes the sound, N the music and P resumes the race.|Flèches ou W, A, S, D pour conduire. La voie des stands est à {0}, juste avant l’arrivée : la voiture s’arrête, change de pneus, ravitaille, répare et repart seule. Pour repartir plus tôt avec moins d’essence, accélérez. C change la vue, M coupe le son, N la musique et P reprend la course.|Pfeiltasten oder W, A, S, D zum Fahren. Die Boxengasse liegt {0}, kurz vor dem Ziel: Das Auto hält, wechselt Reifen, tankt, wird repariert und fährt von selbst weiter. Mit Gas fährst du früher mit weniger Sprit los. C wechselt die Ansicht, M schaltet den Ton aus, N die Musik, P setzt das Rennen fort.',
  izquierda:'izquierda|left|gauche|links',derecha:'derecha|right|droite|rechts',
  tu:'Tú|You|Vous|Du',enPista:'en pista|on track|en piste|unterwegs',ganas:'¡Has ganado!|You won!|Vous avez gagné !|Gewonnen!',quedas:'Has quedado {0}.º|You finished in position {0}|Vous terminez en position {0}|Du bist auf Platz {0}',resumen:'{0}, {1} vueltas. Tu mejor vuelta: {2}.|{0}, {1} laps. Your best lap: {2}.|{0}, {1} tours. Votre meilleur tour : {2}.|{0}, {1} Runden. Deine beste Runde: {2}.',
@@ -498,7 +501,7 @@ let previo=null;   // mis ajustes de antes de entrar en una sala: son los que se
 const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify({...op,...previo}))}catch{}};
 let car=null,mi='';   // carrera en línea y mi identificador en ella
 let P,autos=[],yo=null,modo='menu',reloj=0,cuenta=0,zoom=1,cam={x:0,y:0},aviso=0,vivas=0;
-const tec={izq:0,der:0,ace:0,fre:0},huella=[],lamina=lienzo(1,1);
+let suelta1,suelta2,ensena=false;const tec={izq:0,der:0,ace:0,fre:0,rumbo:null},huella=[],lamina=lienzo(1,1);
 const mmss=s=>s==null?'--':coma(Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0'));
 
 // fuerza lateral disponible a la velocidad v: el radio mínimo de giro es v²/lateral
@@ -564,10 +567,12 @@ function danar(a,nx,ny,u,min,div){
  const z=Math.cos(a.a)*nx+Math.sin(a.a)*ny>.45?'morro':'chasis';a[z]=Math.min(1,a[z]+d);
  if(a==yo&&d>.05)decir(averia(a)>.6?tr('graves'):z=='morro'?tr('morro'):tr('chasis'))}
 // a rebufo: justo detrás de otro coche se corre algo más
+// con los dedos: gas siempre que no se frena, y giro hacia el rumbo señalado, con la fuerza que pide lo que falta por girar
+function conDedos(a){const va=modo=='corre'&&$('gira').hidden;tec.ace=va&&!tec.fre?1:0;let s=0;if(va&&tec.rumbo!=null){const d=wrap(tec.rumbo-a.a);s=clamp(d*4,-1,1);if(a.f<-5)s=-s}tec.der=s>0?s:0;tec.izq=s<0?-s:0}
 const rebufo=a=>{const x=Math.cos(a.a),y=Math.sin(a.a);for(const b of autos)if(b!=a&&!b.box){const dx=b.x-a.x,dy=b.y-a.y,f=dx*x+dy*y;if(junto(a,b)&&f>20&&f<150&&Math.abs(dy*x-dx*y)<15&&b.vx*x+b.vy*y>170)return true}return false};
 function rodar(a,dt){
  if((a.tr=(a.tr||0)+1)%6==0)a.reb=rebufo(a);
- const t=P,c=a.c,m=a.humano&&!a.fin?{s:tec.der-tec.izq,g:tec.ace,b:tec.fre}:(a.turno=!a.turno)||!a.orden?a.orden=piloto(a,dt*2):a.orden;
+ const t=P,c=a.c,m=a.humano&&!a.fin?(tactil&&conDedos(a),{s:tec.der-tec.izq,g:tec.ace,b:tec.fre}):(a.turno=!a.turno)||!a.orden?a.orden=piloto(a,dt*2):a.orden;
  // pedales progresivos: la presión sube al mantener la tecla y un toque corto apenas frena
  a.pf+=clamp(m.b-a.pf,-6*dt,(1.1+2.2*a.pf)*dt);a.pg+=clamp(m.g-a.pg,-7*dt,3.5*dt);
  const E=a.humano&&a.fin==null?MANDO:null;
@@ -767,7 +772,7 @@ function pintar(ya){
  g.globalAlpha=.3;for(const a of autos)if(ve(a)&&!abajo(a))sp(100,a,3.5);g.globalAlpha=1;base();
  if(yo.humano&&modo!='menu'&&yo.box!='para'&&(op.boxes||op.danos)){const k=plaza(yo.n),falta=pideBox();g.strokeStyle='#ff8a45';g.lineWidth=3;g.beginPath();for(const[u,o]of[[-3.4,72+DB],[-3.4,91+DB],[3.4,91+DB],[3.4,72+DB]]){const q=punto(P,k+u,o);g.lineTo(q.x,q.y)}g.closePath();g.stroke();
   if(falta&&!yo.box)for(let i=0;i<4;i++){const kk=-58+i*5,q=punto(P,kk,carril(kk)+2),q2=punto(P,kk+1,carril(kk+1)+2);g.save();g.translate(q.x,q.y);g.rotate(Math.atan2(q2.y-q.y,q2.x-q.x));g.globalAlpha=calmo||Math.floor(reloj*6)%4==i?1:.45;g.beginPath();g.moveTo(-5,-10);g.lineTo(5,0);g.lineTo(-5,10);g.lineWidth=5;g.stroke();g.restore()}}
- if(yo.humano&&modo!='menu'&&yo.box!='para'){g.strokeStyle='#fff';g.lineWidth=2/Math.min(1,zoom);g.beginPath();g.arc(yo.x,yo.y,25*ev,0,TAU);g.stroke()}
+ if(yo.humano&&modo!='menu'&&yo.box!='para'){g.strokeStyle='#fff';g.lineWidth=2/Math.min(1,zoom);g.beginPath();g.arc(yo.x,yo.y,25*ev,0,TAU);g.stroke();if(tactil&&tec.rumbo!=null){const c=Math.cos(tec.rumbo),z=Math.sin(tec.rumbo),q=(u,v)=>g.lineTo(yo.x+(c*u-z*v)*ev,yo.y+(z*u+c*v)*ev);g.fillStyle='#ff8a45';g.beginPath();q(45,0);q(31,-9);q(31,9);g.fill()}}
  for(const a of autos){if(!ve(a)||abajo(a))continue;sp(0,a,0);base();if(a.frena){g.save();g.translate(a.x,a.y);g.rotate(a.a);g.fillStyle='#ff3a28';g.fillRect(-18,-7,2.4,4);g.fillRect(-18,3,2.4,4);g.restore()}
   if(op.danos&&averia(a)>.6&&modo!='menu'){g.fillStyle='#c9cbce';for(let i=0;i<5;i++){const q=(reloj*1.6+i/5+a.n*.13)%1,l=14+q*46;g.globalAlpha=.34*(1-q);g.beginPath();g.arc(a.x-Math.cos(a.a)*l+Math.sin(i*9+a.n)*5,a.y-Math.sin(a.a)*l+Math.cos(i*7)*5,3+q*9,0,TAU);g.fill()}g.globalAlpha=1}
   if(a.box=='para'||a.box=='sale')parada(a,e)}
@@ -849,15 +854,15 @@ const EXTRAS=['boxes','danos'];$('extras').innerHTML=EXTRAS.map(e=>`<button data
 $('nivel').innerHTML=NIVEL.map(v=>`<button data-t="${v[0]}"></button>`).join('');[...$('nivel').children].forEach((b,i)=>b.onclick=()=>{op.nivel=i;guarda();menuPinta()});
 
 function salir(){ // empieza la carrera
- sonar();au?.x.resume();for(const k in tec)tec[k]=0;document.activeElement?.blur();window.focus();
- $('app').classList.add('corre');$('caja').hidden=true;$('aviso').hidden=true;modo='sale';cuenta=3.2;vivas=0;reloj=0;colocar(true);cam={x:yo.x,y:yo.y};[...$('luces').children].forEach(l=>l.className='');$('luces').hidden=false;miraGiro();talla();hud();apuntaSalida();
+ sonar();au?.x.resume();sueltaTodo();document.activeElement?.blur();window.focus();
+ $('app').classList.add('corre');$('caja').hidden=true;$('aviso').hidden=true;modo='sale';cuenta=3.2;vivas=0;reloj=0;colocar(true);cam={x:yo.x,y:yo.y};[...$('luces').children].forEach(l=>l.className='');$('luces').hidden=false;ensena=true;miraGiro();talla();hud();apuntaSalida();
 }
 function volver(){if(car){car=null;sala?.presence({en:null,p:null})}modo='menu';miraGiro();$('app').classList.remove('corre');$('caja').hidden=true;$('luces').hidden=true;$('aviso').hidden=true;elegirPista();menuPinta();pintaSala();$('ya').focus()}
 let antes='';
 function pausa(si){
- if(car){if(si&&modo!='menu'&&yo.fin==null&&$('caja').hidden){$('ctit').textContent=tr('pausa');$('ctxt').textContent=tr('sigue')+' '+tr(tactil?'ayudaTactil':'ayudaPausa',tr(P.z>0?'izquierda':'derecha'));$('clis').innerHTML='';$('bseguir').hidden=false;$('bseguir').textContent=tr('seguir');$('botra').hidden=true;$('caja').hidden=false;$('bseguir').focus();for(const k in tec)tec[k]=0}
+ if(car){if(si&&modo!='menu'&&yo.fin==null&&$('caja').hidden){$('ctit').textContent=tr('pausa');$('ctxt').textContent=tr('sigue')+' '+tr(tactil?'ayudaTactil':'ayudaPausa',tr(P.z>0?'izquierda':'derecha'));$('clis').innerHTML='';$('bseguir').hidden=false;$('bseguir').textContent=tr('seguir');$('botra').hidden=true;$('caja').hidden=false;$('bseguir').focus();sueltaTodo()}
   else if(yo.fin==null){$('caja').hidden=true;document.activeElement?.blur()}return}
- if(si&&(modo=='corre'||modo=='sale')&&!yo.fin){antes=modo;modo='pausa';$('ctit').textContent=tr('enPausa');$('ctxt').textContent=tr(tactil?'ayudaTactil':'ayudaPausa',tr(P.z>0?'izquierda':'derecha'));$('clis').innerHTML='';$('bseguir').hidden=false;$('bseguir').textContent=tr('seguir');$('botra').className='';$('caja').hidden=false;$('bseguir').focus();for(const k in tec)tec[k]=0}
+ if(si&&(modo=='corre'||modo=='sale')&&!yo.fin){antes=modo;modo='pausa';$('ctit').textContent=tr('enPausa');$('ctxt').textContent=tr(tactil?'ayudaTactil':'ayudaPausa',tr(P.z>0?'izquierda':'derecha'));$('clis').innerHTML='';$('bseguir').hidden=false;$('bseguir').textContent=tr('seguir');$('botra').className='';$('caja').hidden=false;$('bseguir').focus();sueltaTodo()}
  else if(!si&&modo=='pausa'){modo=antes;$('caja').hidden=true;document.activeElement?.blur()}}
 const limpio=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let visto=false;
@@ -872,22 +877,27 @@ const MAPA={ArrowLeft:'izq',KeyA:'izq',ArrowRight:'der',KeyD:'der',ArrowUp:'ace'
 addEventListener('keydown',e=>{if(modo=='menu'||e.ctrlKey||e.metaKey||e.altKey)return;const k=MAPA[e.code];
  if(k&&$('caja').hidden){ponTactil(false);tec[k]=1;e.preventDefault()}else if(!e.repeat){if(e.code=='KeyP'||e.code=='Escape')pausa(car?$('caja').hidden:modo!='pausa');if(e.code=='KeyC')vis();if(e.code=='KeyM')son();if(e.code=='KeyN')quitaMusica()}});
 addEventListener('keyup',e=>{const k=MAPA[e.code];if(k)tec[k]=0});
-addEventListener('blur',()=>{if(car)for(const k in tec)tec[k]=0;else pausa(true)});document.addEventListener('visibilitychange',()=>{if(car)ausente(document.hidden);else if(document.hidden)pausa(true)});
-// --- móvil: el pulgar izquierdo gira y el derecho acelera (arriba) o frena (abajo). El centro es el punto donde se apoya cada dedo
-let tactil=null,verticalVale=false;const HUELGO=4,TOPE=42;
-function ponTactil(si){if(tactil===si)return;tactil=si;document.documentElement.classList.toggle('tac',si);(si?$('cop'):$('bpausa').parentNode).prepend($('bvista'),$('bson'),$('bmus'),$('bfull'));miraGiro()}
-// curva suave: poco recorrido, poca fuerza; a tope con unos 7 mm
-const fuerza=d=>{const v=clamp((Math.abs(d)-HUELGO)/(TOPE-HUELGO),0,1);return v**1.15};
-function mando(z,eje,manda){const m=z.querySelector('.mando'),b=m.querySelector('i');let id=null,c=0;
- const suelta=e=>{if(id==null||e&&e.pointerId!=id)return;id=null;z.className='zona';m.style.cssText=b.style.transform='';manda(0)};
- const mueve=e=>{if(e.pointerId!=id)return;const v=eje?e.clientY:e.clientX;let d=v-c;if(Math.abs(d)>TOPE+2){c=v-Math.sign(d)*(TOPE+2);d=v-c;coloca(e)}/* el centro sigue al dedo: al cambiar de sentido responde al momento */b.style.transform=eje?`translateY(${clamp(d,-TOPE,TOPE)}px)`:`translateX(${clamp(d,-TOPE,TOPE)}px)`;manda(Math.sign(d)*fuerza(d))};
- let otro=0;const coloca=()=>{const r=z.getBoundingClientRect(),w=eje?64:152,h=eje?152:64;m.style.cssText=`left:${(eje?otro:c)-r.left-w/2}px;top:${(eje?c:otro)-r.top-h/2}px;right:auto;bottom:auto`};
- z.addEventListener('pointerdown',e=>{e.preventDefault();if(id!=null)return;id=e.pointerId;c=eje?e.clientY:e.clientX;otro=eje?e.clientX:e.clientY;z.classList.add('on');coloca();b.style.transform='';manda(0);try{z.setPointerCapture(id)}catch{}});
- z.addEventListener('pointermove',mueve);
- for(const t of['pointerup','pointercancel','lostpointercapture'])z.addEventListener(t,suelta);z.addEventListener('contextmenu',e=>e.preventDefault());return suelta}
-const sueltas=[mando($('zgiro'),0,v=>{tec.izq=v<0?-v:0;tec.der=v>0?v:0}),mando($('zgas'),1,v=>{tec.ace=v<0?-v:0;tec.fre=v>0?v:0;$('zgas').classList.toggle('gas',v<0);$('zgas').classList.toggle('fre',v>0)})];
+addEventListener('blur',()=>{if(car)sueltaTodo();else pausa(true)});document.addEventListener('visibilitychange',()=>{if(car)ausente(document.hidden);else if(document.hidden)pausa(true)});
+// --- móvil: el pulgar izquierdo apunta en la pantalla hacia donde se quiere ir, el coche acelera solo y el derecho frena.
+// No conduce por ti: el coche gira hacia donde apuntas con el mismo giro y el mismo agarre que con las teclas
+let tactil=null,verticalVale=false;
+function ponTactil(si){if(tactil===si)return;tactil=si;document.documentElement.classList.toggle('tac',si);$('pintro').dataset.t=si?'introTactil':'intro';$('pintro').textContent=tr($('pintro').dataset.t);(si?$('cop'):$('bpausa').parentNode).prepend($('bvista'),$('bson'),$('bmus'),$('bfull'));miraGiro()}
+const HUELGO=9,RADIO=44;
+// el centro es el punto donde se apoya el pulgar; si se aleja mucho, el centro lo sigue
+{const z=$('zgiro'),m=z.querySelector('.mando'),b=m.querySelector('i'),dib=b.querySelector('svg');let id=null,X=0,Y=0;
+ const pon=()=>{const r=z.getBoundingClientRect();m.style.cssText=`left:${X-r.left-66}px;top:${Y-r.top-66}px;bottom:auto`};
+ const mueve=e=>{if(e.pointerId!=id)return;let x=e.clientX-X,y=e.clientY-Y,d=Math.hypot(x,y);if(d>RADIO+14){const k=1-(RADIO+14)/d;X+=x*k;Y+=y*k;x=e.clientX-X;y=e.clientY-Y;d=RADIO+14;pon()}
+  const q=Math.min(1,RADIO/(d||1));b.style.transform=`translate(${x*q}px,${y*q}px)`;if(d>HUELGO){tec.rumbo=Math.atan2(y,x);dib.style.transform=`rotate(${tec.rumbo}rad)`}else tec.rumbo=null};
+ z.addEventListener('pointerdown',e=>{e.preventDefault();if(id!=null)return;id=e.pointerId;X=e.clientX;Y=e.clientY;z.classList.add('on');ensena=false;pon();b.style.transform='';try{z.setPointerCapture(id)}catch{}});
+ z.addEventListener('pointermove',mueve);suelta1=e=>{if(id==null||e&&e.pointerId!=id)return;id=null;z.classList.remove('on');m.style.cssText=b.style.transform='';tec.rumbo=null};for(const t of['pointerup','pointercancel','lostpointercapture'])z.addEventListener(t,suelta1)}
+// freno: vale tocar en cualquier punto de la mitad derecha
+{const z=$('zfre'),dedos=new Set(),pinta=()=>{const si=dedos.size>0;tec.fre=si?1:0;z.classList.toggle('on',si)};
+ z.addEventListener('pointerdown',e=>{e.preventDefault();dedos.add(e.pointerId);pinta();try{z.setPointerCapture(e.pointerId);navigator.vibrate?.(12)}catch{}});
+ for(const t of['pointerup','pointercancel','lostpointercapture'])z.addEventListener(t,e=>{dedos.delete(e.pointerId);pinta()});suelta2=()=>{dedos.clear();pinta()}}
+for(const z of document.querySelectorAll('.zona'))z.addEventListener('contextmenu',e=>e.preventDefault());
+const sueltaTodo=()=>{suelta1();suelta2();for(const k in tec)tec[k]=k=='rumbo'?null:0};
 // aviso de girar el móvil: la carrera en solitario espera; en línea no se puede parar
-const vertical=matchMedia('(orientation:portrait)');function miraGiro(){const si=!!tactil&&modo!='menu'&&vertical.matches&&!verticalVale;if(si==!$('gira').hidden)return;$('gira').hidden=!si;if(si)sueltas.forEach(f=>f())}
+const vertical=matchMedia('(orientation:portrait)');function miraGiro(){const si=!!tactil&&modo!='menu'&&vertical.matches&&!verticalVale;if(si==!$('gira').hidden)return;$('gira').hidden=!si;if(si)sueltaTodo()}
 vertical.addEventListener('change',()=>{miraGiro();setTimeout(talla,250)});$('bvert').onclick=()=>{verticalVale=true;miraGiro()};
 const espera=()=>!car&&!$('gira').hidden;
 ponTactil(movil);addEventListener('pointerdown',e=>{if(e.pointerType=='touch')ponTactil(true)},true);
@@ -977,7 +987,7 @@ function preve(a,T){const q=a.red,u=clamp(T-q.r,0,.4),v=Math.hypot(q.vx,q.vy),m=
  return{x:q.x+Math.cos(h+g/2)*m,y:q.y+Math.sin(h+g/2)*m,a:q.a+g,h:h+g,v,p:q.prog+n}}
 function remoto(a,dt){if(!a.red)return;const q=preve(a,reloj),k=Math.exp(-9*dt);a.ex=(a.ex||0)*k;a.ey=(a.ey||0)*k;a.ea=(a.ea||0)*k;a.x=q.x+a.ex;a.y=q.y+a.ey;a.a=q.a+a.ea;a.vx=Math.cos(q.h)*q.v;a.vy=Math.sin(q.h)*q.v;a.f=q.v;a.prog=q.p;a.i=((q.p%P.N)+P.N)%P.N;a.d=0;a.patina=0;a.chir=false}
 // con la pestaña oculta el navegador detiene el juego: el coche pasa al piloto automático y vuelve al regresar
-function ausente(si){if(si){lejos=ahora();for(const k in tec)tec[k]=0;sala.presence({aus:1})}
+function ausente(si){if(si){lejos=ahora();sueltaTodo();sala.presence({aus:1})}
  else if(lejos){const t=ahora()-lejos,solo=!car.jug.some(j=>j[0]!=mi&&corre(j[0]));if(solo){base-=t;lejos=0;sala.presence({aus:null})}else setTimeout(()=>{if(car&&!document.hidden){lejos=0;sala.presence({aus:null})}},400)}}
 
 /* panel */
@@ -1012,7 +1022,7 @@ function bucle(t){requestAnimationFrame(bucle);const dt=Math.min(.05,(t-ult)/100
  if(modo!='pausa'&&!espera()&&!(modo=='menu'&&calmo)){const n=Math.max(1,Math.ceil(dt/FI-.01));for(let i=0;i<n;i++)paso(dt/n)}
  if(modo=='sale'){const n=clamp(3-Math.floor(cuenta),0,3);if(n!=vivas){vivas=n;pitido(440,.2)}[...$('luces').children].forEach((l,i)=>l.className=i<n?'r':'')}
  else if(modo=='corre'&&!$('luces').hidden)[...$('luces').children].forEach(l=>l.className='v');
- dtp=dt;const toca=t-uh>100;if(toca){uh=t;musica()}
+ dtp=dt;const toca=t-uh>100;if(toca){uh=t;musica();$('tactil').classList.toggle('ensena',ensena&&(modo=='sale'||modo=='corre'&&reloj<4))}
  if(modo!='menu'){if(toca)hud();if(aviso>0&&modo!='pausa'){aviso-=dt;if(aviso<=0)$('aviso').hidden=true}
   if(modo=='corre'&&yo.fin==null){const q=P.s[yo.i];if(yo.vx*q.tx+yo.vy*q.ty<-90&&yo.f>0&&aviso<=0){decir(tr('reves'));aviso=.8}}
   if(car&&yo.fin!=null&&!car.visto)acabar();if(toca&&yo.fin!=null&&!$('caja').hidden){tabla();if(car)botones()}}
