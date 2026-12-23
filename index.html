@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fG4141LR+9Yx35Q400U67qQ/GvYyA3b98owO4z2q1s8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KgDVHEDuSYsTwDos4Y4O9iUwfMyput4sSUTKs+DVSIo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Boxbox! The Game | Free top-down racing</title>
 <meta name="description" content="Boxbox! The Game is a free top-down racing game for your browser. 33 tracks, 20 cars, pit stops, damage and online rooms to race your friends.">
 <link rel="canonical" href="https://boxboxthegame.com/">
@@ -151,6 +151,10 @@ button:disabled{opacity:.55;cursor:default}[inert]{opacity:.5}
  h1{margin-bottom:6px}h1 svg{height:50px;margin-bottom:-11px}h1 path:last-child{display:none}#ya{min-height:46px;font-size:24px}#barra{box-shadow:0 0 0 8px var(--sol),0 24px 0 8px var(--sol)}
  #caja{padding:8px}#caja>div{padding:12px 16px;width:min(620px,100%)}#caja h2{font-size:27px;margin-bottom:3px}#caja p{margin-bottom:8px;font-size:15px;line-height:1.35}#caja ol{margin-bottom:8px;font-size:16px}#caja li{padding:3px 8px}.pod canvas{display:none}#podio .pod{margin-bottom:6px;max-width:380px}.pod .p1 b{padding:7px 0 6px}.pod .p2 b{padding:4px 0}.pod .p3 b{padding:1px 0}.lo{margin-bottom:8px}#clis{max-height:38vh}#caja button{min-height:42px;padding:5px 12px;font-size:17px}
 }
+#capaL{position:fixed;inset:0;z-index:99;border:0;width:100%;height:100%;background:#fff}#pie{margin-top:26px;padding-top:18px;border-top:1px solid #34383e;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:center;font-size:14px}#barra[hidden]+#pie{margin-top:10px}
+.emp{display:flex;align-items:center;gap:9px}.emp svg{width:32px;height:32px}.emp p{display:grid;line-height:1}.emp b{font-size:21px;font-weight:700}.emp span{font-size:13px;margin-top:2px;color:#c6c9cd}
+#pieN{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 18px}#pieN a{color:var(--tinta);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}#pieN a:hover{text-decoration:underline;text-underline-offset:4px}#pieN a:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;border-radius:4px}#pieC{grid-column:1/-1;font-size:13px;color:#a9adb3}
+@media(max-width:560px){#pie{grid-template-columns:minmax(0,1fr)}#pieN{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -206,8 +210,7 @@ Copyright (c) 2020 @catamphetamine <purecatamphetamine@gmail.com>
   <section id="sPista"><h2 data-t="circuito">Choose your track</h2><div class="fila" id="zonas" role="group"></div><div class="rej" id="circuitos"></div><p id="info"></p><p id="marcas"></p></section>
   <div class="ops" id="reglas"><section><h2 data-t="vueltas">Laps</h2><div class="fila" id="vueltas"></div></section><section><h2 data-t="rivales">Rivals</h2><div class="fila" id="nivel"></div></section><section><h2 data-t="clima_">Weather</h2><div class="fila" id="tiempo"></div></section><section><h2 data-t="coches">Cars</h2><div class="fila" id="parr"></div></section><section><h2 data-t="con">Include</h2><div class="fila" id="extras"></div></section></div>
   <div id="barra"><button id="ya" data-t="correr">Start race</button></div>
-  <p id="pintro" data-t="intro"></p>
-  <p id="fuente"></p>
+  <footer id="pie"><div class="emp"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#f4f1ea" fill-rule="evenodd" d="M9 4h12a12 12 0 0 1 0 24h-5v8H9zM21 10a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/><circle cx="21" cy="16" r="2.6" fill="#ff6a1a"/></svg><p><b>Pippin</b><span>the Company</span></p></div><nav id="pieN"></nav><p id="pieC">© 2026 Pippin the Company</p></footer>
  </main>
 </div>
 <script>
@@ -273,7 +276,7 @@ const TEXTOS={
  boxes:'Boxes|Pits|Stands|Boxen|Box|Boxes',danos:'Daños|Damage|Dégâts|Schäden|Danni|Danos',
  boxesT:'Paradas para repostar y cambiar ruedas|Pit stops for fuel and fresh tyres|Arrêts pour ravitailler et changer les pneus|Stopps zum Tanken und Reifenwechseln|Soste per rifornire e cambiare le gomme|Paradas para reabastecer e trocar os pneus',danosT:'Los choques estropean el coche|Crashes damage your car|Les chocs abîment la voiture|Unfälle beschädigen das Auto|Gli incidenti danneggiano l’auto|As batidas danificam o carro',
  correr:'Correr|Start race|Lancer la course|Rennen starten|Corri|Correr',
- fuente:'Recorridos basados en los datos abiertos de {0}, © Tomislav Bacinger, licencia MIT. Juego no oficial: los nombres de circuitos, equipos, pilotos y anunciantes son inventados.|Track layouts based on open data from {0}, © Tomislav Bacinger, MIT licence. Unofficial game: all track, team, driver and sponsor names are fictional.|Tracés basés sur les données ouvertes de {0}, © Tomislav Bacinger, licence MIT. Jeu non officiel : les noms de circuits, d’équipes, de pilotes et d’annonceurs sont inventés.|Strecken auf Basis der offenen Daten von {0}, © Tomislav Bacinger, MIT-Lizenz. Inoffizielles Spiel: Namen von Strecken, Teams, Fahrern und Werbepartnern sind erfunden.|Tracciati basati sui dati aperti di {0}, © Tomislav Bacinger, licenza MIT. Gioco non ufficiale: i nomi di circuiti, squadre, piloti e inserzionisti sono inventati.|Traçados baseados nos dados abertos de {0}, © Tomislav Bacinger, licença MIT. Jogo não oficial: os nomes de circuitos, equipes, pilotos e anunciantes são inventados.',
+ pieT:'Información legal|Legal information|Informations légales|Rechtliches|Informazioni legali|Informações legais',pie_privacidad:'Privacidad|Privacy|Confidentialité|Datenschutz|Privacy|Privacidade',pie_cookies:'Cookies|Cookies|Cookies|Cookies|Cookie|Cookies',pie_creditos:'Créditos|Credits|Crédits|Credits|Crediti|Créditos',
  posicion:'Posición|Position|Position|Platz|Posizione|Posição',vuelta:'Vuelta|Lap|Tour|Runde|Giro|Volta',tiempo:'Tiempo|Time|Temps|Zeit|Tempo|Tempo',mejor:'Mejor|Best|Record|Beste|Migliore|Melhor',gasolina:'Gasolina|Fuel|Essence|Sprit|Benzina|Gasolina',neumaticos:'Neumáticos|Tyres|Pneus|Reifen|Gomme|Pneus',
  entero:'Ver entero|Full track|Vue entière|Ganze Strecke|Vista intera|Ver tudo',cerca:'Ver de cerca|Close-up|Vue proche|Nahansicht|Vista ravvicinata|Ver de perto',silenciar:'Silenciar|Mute|Muet|Ton aus|Disattiva audio|Silenciar',conSonido:'Con sonido|Unmute|Son activé|Ton an|Attiva audio|Com som',ampliar:'Ampliar|Full screen|Plein écran|Vollbild|Schermo intero|Tela cheia',reducir:'Reducir|Exit full screen|Réduire|Verkleinern|Riduci|Reduzir',pausa:'Pausa|Pause|Pause|Pause|Pausa|Pausa',
  repetir:'Repetir carrera|Race again|Recommencer|Noch einmal|Corri di nuovo|Correr de novo',cambiar:'Cambiar coche o circuito|Change car or track|Changer de voiture ou de circuit|Auto oder Strecke wechseln|Cambia auto o circuito|Trocar carro ou circuito',seguir:'Seguir|Resume|Reprendre|Weiter|Riprendi|Continuar',enPausa:'En pausa|Paused|En pause|Pause|In pausa|Em pausa',
@@ -1356,7 +1359,8 @@ async function llegaRec(){const b=REC.buena,pase=REC.pase,k=P.id+'-'+op.cat,cls=
 function traducir(){rotula();$('modos').setAttribute('aria-label',tr('modosT'));pintaGira();document.documentElement.lang=op.idioma;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll('[data-tt]').forEach(e=>e.title=tr(e.dataset.tt));firma='';pintaSala();
  $('c').setAttribute('aria-label',tr('dibujo'));$('ddan').title=tr('danos');$('ddan').querySelector('svg').setAttribute('aria-label',tr('danos'));$('idiomas').setAttribute('aria-label',tr('idioma'));
  rotIc('bfull',document.fullscreenElement?'reducir':'ampliar');
- const[a,b]=tr('fuente').split(/f1-circuits|undefined/),e=$('fuente'),l=document.createElement('a');l.href='https://github.com/bacinger/f1-circuits';l.textContent='f1-circuits';e.replaceChildren(a,l,b,PANEL?tr('anonimo'):'')}
+ const h=op.idioma=='es'?'es':'en';$('pieN').setAttribute('aria-label',tr('pieT'));$('pieN').replaceChildren(...['privacidad','cookies','creditos'].map(d=>{const a=document.createElement('a');a.href='legal.html#'+h+'-'+d;a.textContent=tr('pie_'+d);a.onclick=e=>{if(!sala&&!espero&&!window.claude)return;e.preventDefault();const f=document.createElement('iframe');f.id='capaL';f.title=a.textContent;f.src=a.getAttribute('href');document.body.append(f);f.focus()};return a}))}
+addEventListener('message',e=>{const f=$('capaL');if(f&&e.source==f.contentWindow&&e.data=='cierra-legal')f.remove()});
 function menuPinta(){
  contar();
  const c=mio(),pr=(id,k)=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k));
@@ -1426,7 +1430,7 @@ addEventListener('blur',()=>{if(car)sueltaTodo();else pausa(true)});document.add
 // --- móvil: el pulgar izquierdo apunta en la pantalla hacia donde se quiere ir, el coche acelera solo y el derecho frena.
 // No conduce por ti: el coche gira hacia donde apuntas con el mismo giro y el mismo agarre que con las teclas
 let tactil=null,girado=0;
-function ponTactil(si){if(tactil===si)return;tactil=si;document.documentElement.classList.toggle('tac',si);$('pintro').dataset.t=si?'introTactil':'intro';$('pintro').textContent=tr($('pintro').dataset.t);(si?$('cop'):$('bpausa').parentNode).prepend($('bvista'),$('bson'),$('bmus'),$('bfull'));miraGiro();if(P)talla()}
+function ponTactil(si){if(tactil===si)return;tactil=si;document.documentElement.classList.toggle('tac',si);(si?$('cop'):$('bpausa').parentNode).prepend($('bvista'),$('bson'),$('bmus'),$('bfull'));miraGiro();if(P)talla()}
 const HUELGO=12,RADIO=42;
 // el mando no se mueve de su sitio: el rumbo va de su centro al dedo, aunque el dedo caiga fuera del dibujo
 {const z=$('zgiro'),m=z.querySelector('.mando'),b=m.querySelector('i'),dib=b.querySelector('svg');let id=null;
@@ -1734,7 +1738,7 @@ function pintaModo(){
  const m=op.vista,en=!!sala&&!sala.rapida,ve=(i,si)=>{$(i).hidden=!si};
  for(const[k,t,d]of MODOS){const b=$('m_'+k);b.hidden=!hayModo(k);b.setAttribute('aria-pressed',k==m);b.disabled=!!sala||!!espero;b.children[1].textContent=tr(t);b.children[2].textContent=k=='carrera'&&gira?acabada()?tr('temporada',gira.temp):tr('vas',gira.temp,gira.r+1,ORDEN.length):tr(d)}
  ve('sCoches',!espero&&(m=='sola'||m=='amigos'&&en));if(m=='azar'&&!espero)pintaFavs();ve('sPista',m=='sola'||m=='amigos'&&en);ve('reglas',m=='sola'||m=='amigos'&&en);
- ve('sAzar',m=='azar'&&!espero);$('azarT').textContent=tr('rBots');$('azarE').textContent=rFalla?tr('rNo'):'';ve('barra',m=='sola'||m=='azar'||m=='amigos'&&en);ve('pintro',m!='carrera'&&!espero)}
+ ve('sAzar',m=='azar'&&!espero);$('azarT').textContent=tr('rBots');$('azarE').textContent=rFalla?tr('rNo'):'';ve('barra',m=='sola'||m=='azar'||m=='amigos'&&en)}
 
 /* ---------- Bucle ---------- */
 let ult=0,uh=0,cajaAntes=null;const FI=1/120;
