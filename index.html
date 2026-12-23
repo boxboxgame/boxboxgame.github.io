@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KgDVHEDuSYsTwDos4Y4O9iUwfMyput4sSUTKs+DVSIo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LC0oFmVWUpMnTna3xLIweMtl7kPUTN7PlUw7HdC8P5E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Boxbox! The Game | Free top-down racing</title>
 <meta name="description" content="Boxbox! The Game is a free top-down racing game for your browser. 33 tracks, 20 cars, pit stops, damage and online rooms to race your friends.">
 <link rel="canonical" href="https://boxboxthegame.com/">
@@ -268,7 +268,8 @@ const TEXTOS={
  siguenos:'Síguenos en {0}|Follow us on {0}|Suivez-nous sur {0}|Folge uns auf {0}|Seguici su {0}|Siga a gente no {0}',
  zonas:'Zonas|Regions|Régions|Regionen|Zone|Regiões',eu:'Europa|Europe|Europe|Europa|Europa|Europa',am:'América|Americas|Amériques|Amerika|Americhe|Américas',as:'Asia y Pacífico|Asia-Pacific|Asie-Pacifique|Asien-Pazifik|Asia e Pacifico|Ásia-Pacífico',otros:'Otros|Others|Autres|Weitere|Altri|Outros',
  tuMejor:'Tu mejor vuelta: {0}|Your best lap: {0}|Votre meilleur tour : {0}|Deine beste Runde: {0}|Il tuo miglior giro: {0}|Sua melhor volta: {0}',
- recMun:'Récord mundial: {0}|World record: {0}|Record du monde : {0}|Weltrekord: {0}|Record mondiale: {0}|Recorde mundial: {0}',recNadie:'sé el primero|be the first|à vous de jouer|hol ihn dir|prova a prenderlo|seja o primeiro',
+ recMun:'Récord mundial: {0}|World record: {0}|Record du monde : {0}|Weltrekord: {0}|Record mondiale: {0}|Recorde mundial: {0}',batir:'Tiempo a batir: {0}|Time to beat: {0}|Temps à battre : {0}|Zu schlagende Zeit: {0}|Tempo da battere: {0}|Tempo a bater: {0}',
+ recMojado:'Con la pista mojada no cuentan los récords|Records only count on a dry track|Les records ne comptent que sur piste sèche|Rekorde zählen nur auf trockener Strecke|I record contano solo con la pista asciutta|Os recordes só contam com a pista seca',recNoVa:'No se ha podido comprobar tu vuelta: no cuenta para los récords|Your lap could not be checked, so it does not count for records|Votre tour n’a pas pu être vérifié : il ne compte pas pour les records|Deine Runde konnte nicht geprüft werden und zählt nicht für Rekorde|Non è stato possibile verificare il tuo giro: non conta per i record|Não foi possível verificar sua volta: ela não conta para os recordes',
  batew:'¡Récord mundial!|World record!|Record du monde !|Weltrekord!|Record mondiale!|Recorde mundial!',baten:'¡Récord de {0}!|National record: {0}!|Record national : {0} !|Landesrekord: {0}!|Record nazionale ({0})!|Recorde nacional ({0})!',batem:'¡Récord del mes!|Record of the month!|Record du mois !|Rekord des Monats!|Record del mese!|Recorde do mês!',bates:'¡Récord de la semana!|Record of the week!|Record de la semaine !|Rekord der Woche!|Record della settimana!|Recorde da semana!',
  cercaw:'A {0} s del récord mundial|{0} s off the world record|À {0} s du record du monde|{0} s hinter dem Weltrekord|A {0} s dal record mondiale|A {0} s do recorde mundial',cercan:'A {0} s del récord de {1}|{0} s off the national record ({1})|À {0} s du record national ({1})|{0} s hinter dem Landesrekord ({1})|A {0} s dal record nazionale ({1})|A {0} s do recorde nacional ({1})',cercam:'A {0} s del récord del mes|{0} s off the record of the month|À {0} s du record du mois|{0} s hinter dem Rekord des Monats|A {0} s dal record del mese|A {0} s do recorde do mês',cercas:'A {0} s del récord de la semana|{0} s off the record of the week|À {0} s du record de la semaine|{0} s hinter dem Rekord der Woche|A {0} s dal record della settimana|A {0} s do recorde da semana',
 
@@ -1078,7 +1079,9 @@ function rodar(a,dt){
  a.vx=f*cx-l*cy;a.vy=f*cy+l*cx;a.f=f;a.frena=a.pf>.12&&f>0;a.gas_=m.g;if(a==yo&&a.humano&&a.fin==null)a.atasco=m.g&&Math.abs(f)<15&&modo=='corre'?a.atasco+dt:0;
  if(modo=='corre'&&op.boxes&&a.fin==null){const au=AUTON[op.vueltas],z=Math.abs(f)*dt/t.L;a.gas=Math.max(0,a.gas-z/au);a.neu=Math.max(0,a.neu-(z/au*.8+(a.chir?dt*.012/au:0))*(c.gasta||1)*(a.lluvia&&agua()<.3?2:1))}
  a.x+=a.vx*dt;a.y+=a.vy*dt;
- let b=a.i,bd=1e9;for(let k=-9;k<=9;k++){const j=(a.i+k+t.N)%t.N,s=t.s[j],d=(s.x-a.x)**2+(s.y-a.y)**2;if(d<bd)bd=d,b=j}
+ let b=a.i,bd=1e9;const cerca=k=>{const j=(a.i+k+t.N)%t.N,s=t.s[j],d=(s.x-a.x)**2+(s.y-a.y)**2;if(d<bd)bd=d,b=j};for(let k=-9;k<=9;k++)cerca(k);
+ // lejos del centro se mira más allá: por dentro de una curva cerrada lo más cercano es ya la recta siguiente, y si no se ve parece que tocas el muro
+ if(bd>1600)for(let k=10;k<=45;k++){cerca(k);cerca(-k)}
  let di=b-a.i;if(di>t.N/2)di-=t.N;if(di<-t.N/2)di+=t.N;a.i=b;a.prog+=di;
  const s=t.s[b],r=Math.sqrt(bd),k=kDe(t,b),ob=((a.x-s.x)*s.ty-(a.y-s.y)*s.tx)*t.z;a.d=ob>0&&Math.abs(k)>=KM&&Math.abs(k)<KE?0:r;
  const entra=a.entra||a==yo;
@@ -1334,8 +1337,12 @@ const mejorTxt=()=>tr(P.id);
 // --- récords de todos los jugadores (solo en la web): uno por circuito y clase, en seco y sin las mejoras del modo carrera.
 // Al elegir circuito, tu mejor vuelta y el mundial; los cuatro (mundial, del país, del mes y de la semana), solo al terminar.
 // La vuelta va con su recorrido y el servidor la comprueba. Si algo falla no se enseña nada
+// tiempo a batir donde aún no hay récord, en décimas y por clase: un 15 % más que un piloto casi perfecto. Lo sustituye la primera vuelta real
+const BATIR={valles:[410,437,406],isla:[378,402,367],parque:[453,481,442],ardenas:[570,607,559],lombardo:[486,514,467],bahia:[504,536,495],paulista:[391,416,387],aerodromo:[520,553,509],puerto:[451,481,447],dunas:[490,523,484],marrojo:[517,550,502],delta:[504,538,501],flamencos:[476,506,467],algarrobos:[429,459,426],estiria:[383,407,376],danubio:[397,425,396],alameda:[469,501,469],caspio:[522,554,511],bosforo:[481,512,477],faroles:[440,468,438],llanuras:[496,529,493],volcanes:[380,405,374],neon:[542,574,529],perla:[483,515,479],ocaso:[469,499,464],mardelnorte:[390,418,390],romana:[425,452,415],eifel:[462,495,460],lavanda:[506,538,496],selva:[506,540,502],sabana:[403,430,398],pampa:[404,432,403],lagos:[477,507,469]};
 const REC={w:null,t:-1e9,pase:null,msj:null,vta:null,buena:null},hayRec=()=>!!SERVIDOR&&!window.claude;
-const pideRec=async(ruta,mas)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),8000);try{const q=await fetch(SERVIDOR.replace(/\/$/,'')+'/records'+ruta,{credentials:'omit',signal:a.signal,...mas});return q.ok?await q.json():null}catch{return null}finally{clearTimeout(t)}};
+// si la red falla se insiste un poco: en el móvil, un corte de un segundo no debe costar un récord
+const pideRec=async(ruta,mas,n=mas?2:3)=>{for(let i=1;;i++){const q=await pideUna(ruta,mas);if(q!==undefined||i>=n)return q??null;await new Promise(k=>setTimeout(k,i*1500))}};
+const pideUna=async(ruta,mas)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),8000);try{const q=await fetch(SERVIDOR.replace(/\/$/,'')+'/records'+ruta,{credentials:'omit',signal:a.signal,...mas});return q.ok?await q.json():q.status==429||q.status>=500?undefined:null}catch{return}finally{clearTimeout(t)}};
 const esMs=x=>Number.isFinite(x)&&x>0,enMs=t=>Math.round(t*1000);
 // tu marca. En la web solo vale la que el servidor ha aceptado o la que no mejora el récord mundial; así las dos líneas siempre cuadran.
 // rec3 guarda todas, también las de antes de haber récords: aparecen solas cuando el mundial las supera
@@ -1344,16 +1351,16 @@ function apuntaMia(k,t){t=enMs(t)/1000;if(!(op.mia[k]<=t)){op.mia[k]=t;guarda();
 function repasaMias(){for(const k in op.rec3)if(esMs(REC.w[k])&&enMs(op.rec3[k])>=REC.w[k])apuntaMia(k,op.rec3[k])}
 async function traeRec(){if(!hayRec()||performance.now()-REC.t<6e4)return;REC.t=performance.now();const q=await pideRec('');if(q&&q.w&&typeof q.w=='object'){REC.w=q.w;repasaMias();pintaRec()}}
 function pintaRec(){const k=P.id+'-'+op.cat,m=marca(k),w=REC.w,z=$('marcas');z.textContent='';const pon=x=>{const d=document.createElement('span');d.textContent=x;z.append(d)};
- if(m!=null)pon(tr('tuMejor',mmss(m)));if(w)pon(tr('recMun',esMs(w[k])||m!=null?mmss(Math.min(w[k]??1e9,m!=null?enMs(m):1e9)/1000):tr('recNadie')));traeRec()}
+ if(m!=null)pon(tr('tuMejor',mmss(m)));if(w)pon(esMs(w[k])||m!=null?tr('recMun',mmss(Math.min(w[k]??1e9,m!=null?enMs(m):1e9)/1000)):tr('batir',mmss(BATIR[P.id][op.cat]/10)));traeRec()}
 function saleRec(){REC.msj=REC.vta=REC.buena=REC.pase=null;if(hayRec()&&!enGira&&clima.k!=2)REC.pase=pideRec('/start?track='+P.id+'&cls='+op.cat)}
 // apunta por dónde va tu coche cada 0,2 s; la primera vuelta no cuenta, porque empieza parado
 function trazaRec(){const v=REC.vta;if(!v)return;if(!yo.humano||agua()>0||reloj-v.t>.5){REC.vta=null;return}if(reloj-v.t>=.2-1e-6&&v.p.length<900){v.t+=.2;v.p.push(Math.round(yo.x)+','+Math.round(yo.y))}}
 function vueltaRec(tv){const v=REC.vta,aqui=Math.round(yo.x)+','+Math.round(yo.y);if(v&&(!REC.buena||tv<REC.buena.tv)){v.p.push(aqui);REC.buena={tv,p:v.p}}
  REC.vta=REC.pase&&yo.humano&&agua()==0?{t:reloj,p:[aqui]}:null}
 const paisRec=c=>{try{return new Intl.DisplayNames([op.idioma],{type:'region'}).of(c)}catch{return c}};
-async function llegaRec(){const b=REC.buena,pase=REC.pase,k=P.id+'-'+op.cat,cls=op.cat,track=P.id,suya=enGira?null:yo.mejor,vale0=w=>{if(suya!=null&&esMs(w)&&enMs(suya)>=w)apuntaMia(k,suya)};REC.vta=null;if(!hayRec())return;vale0(REC.w?.[k]);if(!b||!pase)return;const ms=Math.round(b.tv*1000);let q=await pideRec('/'+track+'/'+cls);if(!q)return;vale0(q.w);if(REC.pase!=pase)return;const re=()=>{if(modo!='menu'&&yo.fin!=null&&!$('podio').hidden)podio()};re();
+async function llegaRec(){const b=REC.buena,pase=REC.pase,k=P.id+'-'+op.cat,cls=op.cat,track=P.id,suya=enGira?null:yo.mejor,vale0=w=>{if(suya!=null&&esMs(w)&&enMs(suya)>=w)apuntaMia(k,suya)};REC.vta=null;if(!hayRec())return;vale0(REC.w?.[k]);const re=()=>{if(modo!='menu'&&yo.fin!=null&&!$('podio').hidden)podio()},no=t=>{if(REC.pase!=pase)return;REC.msj=[[tr(t),false]];re()};if(enGira||yo.mejor==null)return;if(!b||!pase){no(clima.k>1?'recMojado':'recNoVa');return}const ms=Math.round(b.tv*1000);let q=await pideRec('/'+track+'/'+cls);if(!q){no('recNoVa');return}vale0(q.w);if(REC.pase!=pase)return;re();
  const L=['w','n','m','s'],vale=x=>x!='n'||/^[A-Z]{2}$/.test(q.country||''),pais=()=>paisRec(q.country);let msj=null;
- if(L.some(x=>vale(x)&&!(q[x]<=ms&&esMs(q[x])))){const t=(await pase)?.token,e=t&&await pideRec('',{method:'POST',body:JSON.stringify({track,cls,ms,token:t,trace:b.p.join(';')})});apunta(e?.ok?'records/aceptados':e?'records/rechazados':'records/sin-respuesta',e?.ok?'Récords aceptados':e?'Récords rechazados':'Récords sin respuesta');if(!e||!e.ok)return;apuntaMia(k,b.tv);q=e;const ba=L.filter(x=>vale(x)&&(e.beaten||[]).includes(x));if(ba.length){msj=ba.map(x=>[tr('bate'+x,pais()),true]);if(ba[0]=='w'&&REC.w)REC.w[k]=ms}}
+ if(L.some(x=>vale(x)&&!(q[x]<=ms&&esMs(q[x])))){const t=(await pase)?.token,e=t&&await pideRec('',{method:'POST',body:JSON.stringify({track,cls,ms,token:t,trace:b.p.join(';')})});apunta(e?.ok?'records/aceptados':e?'records/rechazados':'records/sin-respuesta',e?.ok?'Récords aceptados':e?'Récords rechazados':'Récords sin respuesta');if(!e||!e.ok){no('recNoVa');return}apuntaMia(k,b.tv);q=e;const ba=L.filter(x=>vale(x)&&(e.beaten||[]).includes(x));if(ba.length){msj=ba.map(x=>[tr('bate'+x,pais()),true]);if(ba[0]=='w'&&REC.w)REC.w[k]=ms}}
  if(!msj){const c=L.filter(x=>vale(x)&&esMs(q[x])&&q[x]<=ms);if(!c.length)return;const x=c[Math.floor(Math.random()*c.length)],d=(ms-q[x])/1000;msj=[[tr('cerca'+x,coma(d.toFixed(d<.095?2:1)),pais()),false]]}
  if(REC.pase!=pase)return;REC.msj=msj;re()}
 function traducir(){rotula();$('modos').setAttribute('aria-label',tr('modosT'));pintaGira();document.documentElement.lang=op.idioma;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll('[data-tt]').forEach(e=>e.title=tr(e.dataset.tt));firma='';pintaSala();
