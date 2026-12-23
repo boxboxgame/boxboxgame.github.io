@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-18ejmAZx/YF5dVSbG+shFjxSg/7gG2Hqkrp5xWnIdHE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UD5nzmP9NSSilECtOg5SEfIHdMsoKNhZajku7yMoBOU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Boxbox! The Game | Free top-down racing</title>
 <meta name="description" content="Boxbox! The Game is a free top-down racing game for your browser. 33 tracks, 20 cars, pit stops, damage and online rooms to race your friends.">
 <link rel="canonical" href="https://boxboxthegame.com/">
@@ -1024,7 +1024,7 @@ function piloto(a,dt){
  a.atasco=v<15&&modo!='sale'?a.atasco+dt:0;
  return{s:clamp(2*Math.max(v,60)*Math.sin(clamp(e,-1.5,1.5))/Math.max(24,Math.hypot(d.y+d.tx*o-a.y,d.x-d.ty*o-a.x))/giroDe(a.c,Math.max(v,30))*1.12,-1,1),g:v<obj&&reloj>a.reac?1:0,b:clamp((v-obj-2)/FINO[op.nivel],0,1)};
 }
-function mover(a,dt){if(a.box)enBoxes(a,dt);else rodar(a,dt);cruce(a)}
+function mover(a,dt){if(a.box)enBoxes(a,dt);else rodar(a,dt);if(a==yo&&REC.vta)trazaRec();cruce(a)}
 // Daños: el morro roto quita giro y agarre; la carrocería rota quita velocidad y aceleración. Solo se arreglan en boxes.
 // (nx,ny) apunta hacia lo golpeado y u es la velocidad del golpe; los toques suaves no cuentan
 const averia=a=>a.morro+a.chasis;
@@ -1037,7 +1037,7 @@ function danar(a,nx,ny,u,min,div){
 function conDedos(a){const va=modo=='corre';tec.ace=va&&!tec.fre?1:0;let s=0;if(va&&tec.rumbo!=null){const d=wrap(tec.rumbo-a.a);s=clamp(d*4,-1,1);if(a.f<-5)s=-s}tec.der=s>0?s:0;tec.izq=s<0?-s:0}
 const rebufo=a=>{const x=Math.cos(a.a),y=Math.sin(a.a);for(const b of autos)if(b!=a&&!b.box){const dx=b.x-a.x,dy=b.y-a.y,f=dx*x+dy*y;if(junto(a,b)&&f>20&&f<150&&Math.abs(dy*x-dx*y)<15&&b.vx*x+b.vy*y>170)return true}return false};
 function rodar(a,dt){
- if((a.tr=(a.tr||0)+1)%6==0)a.reb=rebufo(a);if(a==yo&&REC.vta)trazaRec();
+ if((a.tr=(a.tr||0)+1)%6==0)a.reb=rebufo(a);
  const t=P,c=a.c,m=a.humano&&!a.fin?(tactil&&conDedos(a),{s:tec.der-tec.izq,g:tec.ace,b:tec.fre}):(a.turno=!a.turno)||!a.orden?a.orden=piloto(a,dt*2):a.orden;
  const ag=mojado(a);
  // pedales progresivos: la presión sube al mantener la tecla y un toque corto apenas frena
@@ -1328,11 +1328,11 @@ const esMs=x=>Number.isFinite(x)&&x>0;
 async function traeRec(){if(!hayRec()||performance.now()-REC.t<6e4)return;REC.t=performance.now();const q=await pideRec('');if(q&&q.w&&typeof q.w=='object'){REC.w=q.w;pintaRec()}}
 function pintaRec(){const k=P.id+'-'+op.cat,m=op.rec3[k],w=REC.w,z=$('marcas');z.textContent='';const pon=x=>{const d=document.createElement('span');d.textContent=x;z.append(d)};
  if(m!=null)pon(tr('tuMejor',mmss(m)));if(w)pon(tr('recMun',esMs(w[k])?mmss(w[k]/1000):tr('recNadie')));traeRec()}
-function saleRec(){REC.msj=REC.vta=REC.buena=REC.pase=null;if(hayRec()&&!enGira&&clima.k<=1)REC.pase=pideRec('/start?track='+P.id+'&cls='+op.cat)}
+function saleRec(){REC.msj=REC.vta=REC.buena=REC.pase=null;if(hayRec()&&!enGira&&clima.k!=2)REC.pase=pideRec('/start?track='+P.id+'&cls='+op.cat)}
 // apunta por dónde va tu coche cada 0,2 s; la primera vuelta no cuenta, porque empieza parado
 function trazaRec(){const v=REC.vta;if(!v)return;if(!yo.humano||agua()>0||reloj-v.t>.5){REC.vta=null;return}if(reloj-v.t>=.2-1e-6&&v.p.length<900){v.t+=.2;v.p.push(Math.round(yo.x)+','+Math.round(yo.y))}}
 function vueltaRec(tv){const v=REC.vta,aqui=Math.round(yo.x)+','+Math.round(yo.y);if(v&&(!REC.buena||tv<REC.buena.tv)){v.p.push(aqui);REC.buena={tv,p:v.p}}
- REC.vta=REC.pase&&yo.humano&&clima.k<=1?{t:reloj,p:[aqui]}:null}
+ REC.vta=REC.pase&&yo.humano&&agua()==0?{t:reloj,p:[aqui]}:null}
 const paisRec=c=>{try{return new Intl.DisplayNames([op.idioma],{type:'region'}).of(c)}catch{return c}};
 async function llegaRec(){const b=REC.buena,pase=REC.pase,k=P.id+'-'+op.cat,cls=op.cat,track=P.id;REC.vta=null;if(!b||!pase)return;const ms=Math.round(b.tv*1000);let q=await pideRec('/'+track+'/'+cls);if(!q||REC.pase!=pase)return;
  const L=['w','n','m','s'],vale=x=>x!='n'||/^[A-Z]{2}$/.test(q.country||''),pais=()=>paisRec(q.country);let msj=null;
@@ -1382,7 +1382,7 @@ function salir(){ // empieza la carrera
  sonar();au?.x.resume();sueltaTodo();document.activeElement?.blur();window.focus();
  $('app').classList.add('corre');$('caja').hidden=true;$('aviso').hidden=true;modo='sale';cuenta=3.2;vivas=0;reloj=0;colocar(true);cam={x:yo.x,y:yo.y};[...$('luces').children].forEach(l=>l.className='');$('luces').hidden=false;ensena=true;recAntes=op.rec3[P.id+'-'+op.cat]??null;ponTeclas(!tactil&&!op.sabe);miraGiro();talla();hud();apuntaSalida();saleRec();
 }
-function volver(){$('teclas').hidden=true;if(sala?.rapida){dejar();return}if(car){car=null;sala?.presence({en:null,p:null})}modo='menu';if(enGira)ajustaGira();miraGiro();$('app').classList.remove('corre');$('caja').hidden=true;$('gan').hidden=true;$('luces').hidden=true;$('aviso').hidden=true;elegirPista();menuPinta();pintaSala();rotula();if(enGira){pintaGira();$('menu').scrollTop=0;$('app').scrollIntoView();$('carr').querySelector('.gtabs button[aria-pressed=true]')?.focus()}else $('ya').focus()}
+function volver(){if(modo!='menu'&&yo?.fin==null&&REC.buena)llegaRec();$('teclas').hidden=true;if(sala?.rapida){dejar();return}if(car){car=null;sala?.presence({en:null,p:null})}modo='menu';if(enGira)ajustaGira();miraGiro();$('app').classList.remove('corre');$('caja').hidden=true;$('gan').hidden=true;$('luces').hidden=true;$('aviso').hidden=true;elegirPista();menuPinta();pintaSala();rotula();if(enGira){pintaGira();$('menu').scrollTop=0;$('app').scrollIntoView();$('carr').querySelector('.gtabs button[aria-pressed=true]')?.focus()}else $('ya').focus()}
 // el botón del cuadro que saca de la carrera
 const rotula=()=>{if(sala?.rapida)return;const fin=enGira&&modo!='menu'&&yo.fin!=null;$('bmenu').textContent=tr(enGira?fin?'sigueG':'alEquipo':'cambiar');$('bmenu').className=fin?'fuerte':''};
 let antes='';const ponAyuda=t=>{$('cop').hidden=false;$('redesF').hidden=true;$('podio').innerHTML=dibMandos();$('podio').hidden=false;$('ctxt').textContent=t+tr('tBox',tr(P.z>0?'izquierda':'derecha'))};
