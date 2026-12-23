@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "red": "esbuild fuente/red.js --bundle --minify --format=esm --legal-comments=eof --outfile=red.js"
+    "directo": "esbuild fuente/directo.js --bundle --minify --format=esm --legal-comments=eof --outfile=directo.js"
   },
   "devDependencies": {
-    "esbuild": "^0.27.0",
+    "esbuild": "^0.28.2",
     "trystero": "0.27.0"
   }
 }

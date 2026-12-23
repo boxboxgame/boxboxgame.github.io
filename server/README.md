@@ -1,11 +1,14 @@
-# Boxbox! server for Online: Random
+# Boxbox! servers
 
-Finds players for the Online: Random mode of [Boxbox!](https://boxboxthegame.com/) and relays each race between them.
+One Cloudflare Worker with four Durable Objects, on the free plan. It is deployed from this repository using `wrangler.jsonc` in the root folder.
 
-- A race starts 30 seconds after the first player arrives, or as soon as 8 are in.
-- Players only ever talk to this server, so nobody sees anyone else's IP address.
-- Nicknames, track and class are picked here. No text written by players is passed on, and nothing about them is stored.
+- **Race and Lobby** (`src/index.js`): Online: Random. A race starts 30 seconds after the first player arrives, or as soon as 8 are in. Nicknames, track and class are picked here.
+- **Room** (`src/room.js`): rooms for friends. The server creates the code, decides who is the host and keeps the place of anyone whose connection drops.
+- **Records** (`src/records.js`): best laps by track and class: ever, by country, this month and this week. No names, no addresses.
+- **Referee** (`src/guard.js`): every race message is checked and rebuilt before it is passed on. `src/tracks.json` is generated from the game and must be regenerated if tracks or physics change.
 
-It runs on Cloudflare's free plan, which deploys it from this repository using `wrangler.jsonc` in the root folder. If the daily allowance runs out, this mode stops until 00:00 UTC and the rest of the game keeps working.
+Players only ever talk to this server, so nobody sees anyone else's IP address. Addresses are kept in memory for one minute to limit abuse and are never stored. Rooms and races are deleted when they empty.
 
-To try it on your own computer: `npx wrangler dev --var ORIGINS:http://localhost:8099`.
+If the free daily allowance runs out, the online modes stop until 00:00 UTC and the rest of the game keeps working.
+
+To try it on your own computer: `npx wrangler dev --var ORIGINS:http://localhost:8787`.

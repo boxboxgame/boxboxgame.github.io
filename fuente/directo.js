@@ -1,4 +1,5 @@
-// Conexión directa entre navegadores (WebRTC) para las salas de Boxbox!
+// Plan B de las salas de Boxbox!: conexión directa entre navegadores (WebRTC), solo si el servidor no responde y la persona lo elige.
+// Los jugadores ven la dirección IP de los demás, y en algunas redes no funciona.
 // Ofrece la misma forma que el canal de salas que usa el juego: join(código) → { peers, presence, onPeers, onConnection, leave }.
 // Los relés públicos solo sirven para que los jugadores se encuentren; la carrera viaja de navegador a navegador.
 import {joinRoom} from 'trystero';
@@ -69,8 +70,11 @@ async function join(codigo) {
   };
 }
 
-// En la web no hay lista pública de salas: se entra con el código o el enlace
+const LETRAS = 'ABCDEFGHJKLMNPQRTUVWXY346789';
+const nuevo = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => LETRAS[b % 28]).join('');
+
 export async function abrir() {
   if (!globalThis.RTCPeerConnection || !globalThis.crypto?.subtle) return null;
-  return {web: true, espera: 20, join, peers: () => [], onPeers: () => () => {}, presence: async () => {}};
+  const entra = async codigo => { const c = codigo || nuevo(), x = await join('bb-' + c.toLowerCase()); x.codigo = c.toUpperCase(); return x; };
+  return {web: true, directo: true, espera: 20, join: entra, peers: () => [], onPeers: () => () => {}, presence: async () => {}};
 }

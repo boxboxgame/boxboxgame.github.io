@@ -29,7 +29,7 @@
     TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
     SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-- **Trystero 0.27.0** (inside `red.js`), MIT licence:
+- **Trystero 0.27.0** (inside `directo.js`), MIT licence:
 
     Copyright (c) 2021 Dan Motzenbecker
     
@@ -54,7 +54,7 @@
     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
     OTHER DEALINGS IN THE SOFTWARE.
 
-- **@noble/secp256k1** (inside `red.js`), MIT licence:
+- **@noble/secp256k1** (inside `directo.js`), MIT licence:
 
     The MIT License (MIT)
     

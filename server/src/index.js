@@ -1,13 +1,19 @@
-// Server for the Online: Random mode of Boxbox!
-// Lobby: one object that knows which race is filling up. Race: one object per race; it waits, starts and relays.
+// Server for the online modes of Boxbox!
+// Lobby: one object that knows which race is filling up and how often each address knocks. Race: one object per race against strangers; it waits, starts and relays.
+// Room (room.js): rooms for friends. Records (records.js): world records. guard.js checks what the players send.
 import { DurableObject } from 'cloudflare:workers';
+import { Bucket, Referee, MAX_LENGTH, network } from './guard.js';
+import { records } from './records.js';
+export { Room } from './room.js';
+export { Records } from './records.js';
 
 const SEATS = 8;
 const WAIT = 29_000;          // longest wait before the start
 const LAST_CALL = 3_000;      // nobody joins a race this close to the start
 const LONGEST = 8 * 60_000;   // a race is closed after this time, whatever happens
-const MAX_LENGTH = 3500;      // characters per message
-const MAX_RATE = 30;          // messages per second and player
+// times per minute that one address may do each thing
+const LIMITS = { play: 20, create: 8, join: 20, start: 20, send: 15 };
+const SAME = 4;               // players from one address in the same race
 
 const TRACKS = ['isla', 'parque', 'ardenas', 'lombardo', 'bahia', 'paulista', 'aerodromo', 'puerto', 'dunas', 'marrojo', 'delta', 'flamencos', 'algarrobos', 'estiria', 'danubio', 'alameda', 'caspio', 'bosforo', 'faroles', 'llanuras', 'volcanes', 'neon', 'perla', 'ocaso'];
 const FIRST = ['Rapid', 'Turbo', 'Bold', 'Lucky', 'Swift', 'Sunny', 'Cosmic', 'Brave', 'Calm', 'Misty', 'Rusty', 'Jolly', 'Sharp', 'Golden', 'Silver', 'Happy'];
@@ -17,38 +23,67 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
 const seatCar = n => Math.min(9, Math.max(0, Math.floor(Number(n)) || 0));
 const code = () => crypto.randomUUID().slice(0, 8);
 
+// room codes: 6 characters that cannot be mistaken for one another, 480 million combinations
+const LETTERS = 'ABCDEFGHJKLMNPQRTUVWXY346789';
+const roomCode = () => { let c = ''; while (c.length < 6) for (const b of crypto.getRandomValues(new Uint8Array(12))) if (b < 252 && c.length < 6) c += LETTERS[b % 28]; return c; };
+const SAFE = { 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
+const say = (text, status) => new Response(text, { status, headers: SAFE });
+
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-    if (url.pathname !== '/play') return new Response('Boxbox! server: running\n');
-    if (request.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket only', { status: 426 });
-    if (!env.ORIGINS.split(',').includes(request.headers.get('Origin') ?? '')) return new Response('Not allowed', { status: 403 });
-    const lobby = env.LOBBY.get(env.LOBBY.idFromName('lobby'));
+    const url = new URL(request.url), path = url.pathname;
+    const ours = env.ORIGINS.split(',').includes(request.headers.get('Origin') ?? '');
+    const lobby = env.LOBBY.get(env.LOBBY.idFromName('lobby')), address = network(request.headers.get('CF-Connecting-IP') ?? '');
+    const may = kind => lobby.allow(address, kind);
+    if (path === '/records' || path.startsWith('/records/')) return records(request, env, url, ours, may);
+    if (path !== '/play' && path !== '/room') return say('Not found\n', 404);
+    if (request.headers.get('Upgrade') !== 'websocket') return say('WebSocket only', 426);
+    if (!ours) return say('Not allowed', 403);
+    if (path === '/room') {
+      const fresh = url.searchParams.has('new'), asked = (url.searchParams.get('code') ?? '').toUpperCase();
+      if (!fresh && !/^[A-Z0-9]{6}$/.test(asked)) return say('Bad code', 400);
+      if (!await may(fresh ? 'create' : 'join')) return say('Too many attempts', 429);
+      for (let i = 0; i < 4; i++) {
+        const name = fresh ? roomCode() : asked, room = env.ROOM.get(env.ROOM.idFromName(name));
+        if (!fresh || await room.create(name)) return room.fetch(request);
+      }
+      return say('Try again', 503);
+    }
     for (let i = 0; i < 3; i++) {
-      const name = await lobby.seat(request.headers.get('CF-Connecting-IP') ?? '');
-      if (!name) return new Response('Too many attempts', { status: 429 });
+      const name = await lobby.seat(address);
+      if (!name) return say('Too many attempts', 429);
       const forward = new URL(request.url);
       forward.searchParams.set('race', name);
       const reply = await env.RACE.get(env.RACE.idFromName(name)).fetch(new Request(forward, request));
       if (reply.status === 101) return reply;
       await lobby.close(name);
     }
-    return new Response('Try again', { status: 503 });
+    return say('Try again', 503);
   },
 };
 
 export class Lobby extends DurableObject {
-  recent = new Map(); // connections in the last minute by address; only in memory
+  recent = new Map();                      // what each address did in the last minute; only in memory, never stored
+  inside = { name: '', from: new Map() };  // addresses in the race that is filling up; same
+
+  allow(address, kind) {
+    const now = Date.now();
+    if (this.recent.size > 5000 || now - (this.swept ?? 0) > 30_000) { this.swept = now; for (const [a, r] of this.recent) if (now - r.since > 60_000) this.recent.delete(a); }
+    let r = this.recent.get(address);
+    if (!r || now - r.since > 60_000) this.recent.set(address, r = { since: now });
+    r[kind] = (r[kind] ?? 0) + 1;
+    return r[kind] <= LIMITS[kind];
+  }
 
   async seat(address) {
+    if (!this.allow(address, 'play')) return null;
     const now = Date.now();
-    for (const [a, r] of this.recent) if (now - r.since > 60_000) this.recent.delete(a);
-    const r = this.recent.get(address) ?? { since: now, n: 0 };
-    r.n++;
-    this.recent.set(address, r);
-    if (r.n > 40) return null;
     let open = await this.ctx.storage.get('open');
     if (!open || open.n >= SEATS || now > open.until) open = { name: code(), n: 0, until: now + WAIT - LAST_CALL };
+    if (this.inside.name !== open.name) this.inside = { name: open.name, from: new Map() };
+    const same = this.inside.from.get(address) ?? 0;
+    if (same >= SAME) return null;
+    this.inside.from.set(address, same + 1);
     open.n++;
     await this.ctx.storage.put('open', open);
     return open.name;
@@ -68,6 +103,7 @@ export class Lobby extends DurableObject {
 export class Race extends DurableObject {
   race = null;
   rate = new Map();
+  referee = null;
 
   constructor(ctx, env) {
     super(ctx, env);
@@ -100,6 +136,9 @@ export class Race extends DurableObject {
     return new Response(null, { status: 101, webSocket: client });
   }
 
+  // every race has the same rules: 5 laps, 20 cars, pit stops
+  judge(order) { return new Referee(this.race.name, { p: this.race.track, cat: this.race.cls, v: 1, pa: 2, bo: 1 }, order); }
+
   announce(except) {
     const all = this.players(except), { track, cls, start } = this.race;
     const people = all.map(p => [p.id, p.car, p.nick]);
@@ -113,6 +152,7 @@ export class Race extends DurableObject {
     await this.ctx.storage.setAlarm(Date.now() + LONGEST);
     for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
     const message = { t: 'go', id: this.race.name, seed: Math.floor(Math.random() * 2 ** 31), track: this.race.track, cls: this.race.cls, people: all.map(p => [p.id, p.car, p.nick]) };
+    this.referee = this.judge(all.map(p => p.id));
     for (const p of all) this.send(p.ws, JSON.stringify({ ...message, me: p.id }));
     await this.lobby().close(this.race.name);
   }
@@ -123,13 +163,24 @@ export class Race extends DurableObject {
     await this.clear();
   }
 
-  // the sender's id goes last, so nobody can pass a message off as someone else's
+  // only race packets go through, rebuilt field by field after the referee has checked them; the sender's id is ours, not theirs
   webSocketMessage(ws, message) {
-    const second = Math.floor(Date.now() / 1000), r = this.rate.get(ws);
-    if (r?.second === second) { if (++r.n > MAX_RATE) return ws.close(1008, 'Too many messages'); } else this.rate.set(ws, { second, n: 1 });
-    if (this.race && !this.race.started) return this.change(ws, message);
-    if (!this.race?.started || typeof message !== 'string' || message.length > MAX_LENGTH || message[0] !== '{') return;
-    const text = `{"p":${message},"d":"${ws.deserializeAttachment().id}"}`;
+    let r = this.rate.get(ws);
+    if (!r) this.rate.set(ws, r = { bucket: new Bucket(25, 100), dropped: 0 });
+    if (!r.bucket.take()) { if (++r.dropped > 200) ws.close(1008, 'Too many messages'); return; }
+    if (typeof message !== 'string' || message.length > MAX_LENGTH || !this.race) return;
+    if (!this.race.started) return this.change(ws, message);
+    if (!this.referee) return;
+    let m;
+    try { m = JSON.parse(message); } catch { return; }
+    if (!m || typeof m !== 'object') return;
+    const { id } = ws.deserializeAttachment(), out = {};
+    if (Object.hasOwn(m, 'en')) out.en = m.en === this.race.name ? m.en : null;
+    if (Object.hasOwn(m, 'aus')) { out.aus = m.aus ? 1 : null; this.referee[m.aus ? 'leave' : 'back'](id); }
+    if (m.p === null) out.p = null;
+    else if (m.p) { const p = this.referee.check(id, m.p); if (p) out.p = p; if (this.referee.out(id)) return ws.close(1008, 'Not a fair race'); }
+    if (!Object.keys(out).length) return;
+    const text = JSON.stringify({ d: id, p: out });
     for (const p of this.players(ws)) this.send(p.ws, text);
   }
 
@@ -148,6 +199,7 @@ export class Race extends DurableObject {
 
   async gone(ws) {
     this.rate.delete(ws);
+    if (this.race?.started) this.referee?.leave(ws.deserializeAttachment().id);
     try { ws.close(); } catch { /* already closed */ }
     if (!this.race) return;
     const rest = this.players(ws);
@@ -159,7 +211,7 @@ export class Race extends DurableObject {
   send(ws, text) { try { ws.send(text); } catch { /* gone */ } }
 
   async clear() {
-    this.race = null;
+    this.race = this.referee = null;
     await this.ctx.storage.deleteAlarm();
     await this.ctx.storage.deleteAll();
   }

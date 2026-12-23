@@ -1,5 +1,5 @@
 {
-  // The game (static files) and the server for Online: Random. Cloudflare deploys both from this repository on every push to main.
+  // The game (static files) and the server for the online modes. Cloudflare deploys both from this repository on every push to main.
   "name": "boxboxgame-github-io",
   "main": "server/src/index.js",
   "compatibility_date": "2026-06-01",
@@ -13,13 +13,17 @@
   "preview_urls": false,
   "vars": {
     // Web pages allowed to connect, separated by commas
-    "ORIGINS": "https://boxboxthegame.com,https://www.boxboxthegame.com,https://boxboxgame.github.io"
+    "ORIGINS": "https://boxboxthegame.com,https://www.boxboxthegame.com,https://boxboxgame.github.io",
+    // Record times to ignore, in milliseconds by track and class. {"isla-0": 42000} hides everything under 42 s there
+    "RECORDS_FLOOR": "{}"
   },
   "durable_objects": {
     "bindings": [
       { "name": "LOBBY", "class_name": "Lobby" },
-      { "name": "RACE", "class_name": "Race" }
+      { "name": "RACE", "class_name": "Race" },
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "RECORDS", "class_name": "Records" }
     ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby", "Race"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby", "Race"] }, { "tag": "v2", "new_sqlite_classes": ["Room", "Records"] }]
 }

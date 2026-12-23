@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IaACSEpUAeOTDu1SOZiXXNvBwqKw03iFzkMRZyy1TkU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Boxbox! The Game | Free top-down racing</title>
 <meta name="description" content="Boxbox! The Game is a free top-down racing game for your browser. 33 tracks, 20 cars, pit stops, damage and online rooms to race your friends.">
 <link rel="canonical" href="https://boxboxthegame.com/">
@@ -298,11 +299,12 @@ const TEXTOS={
  eligeCoche:'Elige tu coche. {0} decide el circuito y cuándo se empieza.|Pick your car. {0} chooses the track and starts the race.|Choisissez votre voiture. {0} choisit le circuit et lance la course.|Wähle dein Auto. {0} bestimmt Strecke und Start.',
  empezar:'Empezar para todos|Start for everyone|Lancer pour tous|Für alle starten',esperaJefe:'Esperando a {0}|Waiting for {0}|En attente de {0}|Warten auf {0}',esperaCarrera:'Hay una carrera en marcha|Race in progress|Course en cours|Rennen läuft',esperaPista:'Enviando el circuito…|Sending the track…|Envoi du circuit…|Strecke wird gesendet…',
  conectando:'Conectando…|Connecting…|Connexion…|Verbinden…',sinLinea:'No se puede conectar. Abre el juego en claude.ai con tu sesión iniciada y con invitación de quien lo comparte.|Can’t connect. Open the game on claude.ai, signed in, with an invitation from whoever shared it.|Connexion impossible. Ouvrez le jeu sur claude.ai, connecté et invité par la personne qui le partage.|Keine Verbindung. Öffne das Spiel auf claude.ai, angemeldet und mit Einladung der Person, die es teilt.',
+ sinServ:'El servidor de salas no responde. Prueba otra vez dentro de un rato o usad todos la conexión directa.|The room server isn’t responding. Try again in a while, or all of you can use a direct connection.|Le serveur des salles ne répond pas. Réessayez plus tard ou utilisez tous la connexion directe.|Der Raum-Server antwortet nicht. Versucht es später noch einmal oder nutzt alle die direkte Verbindung.',directa:'Usar conexión directa|Use a direct connection|Utiliser la connexion directe|Direkte Verbindung nutzen',
  noHay:'No hay ninguna sala abierta con ese código.|There’s no open room with that code.|Aucune salle ouverte avec ce code.|Mit diesem Code ist kein Raum offen.',llena:'Esa sala está llena.|That room is full.|Cette salle est pleine.|Dieser Raum ist voll.',seCorto:'Se ha cortado la conexión con la sala.|You lost connection to the room.|La connexion à la salle a été perdue.|Die Verbindung zum Raum ist abgebrochen.',sinRed:'Sin conexión con los demás|Connection lost|Connexion perdue|Verbindung verloren',
  sigue:'La carrera sigue para todos mientras miras esto.|The race carries on while you’re in here.|La course continue pour tous pendant ce temps.|Das Rennen läuft für alle weiter, während du das liest.',volverSala:'Volver a la sala|Back to the room|Retour à la salle|Zurück zum Raum',seVa:'{0} ha salido|{0} has left|{0} est parti|{0} ist weg',
  copiar:'Copiar enlace|Copy link|Copier le lien|Link kopieren',copiado:'Enlace copiado|Link copied|Lien copié|Link kopiert',
  codigoWeb:'Crea una sala y pasa el enlace a tus amigos, o escribe el código que te den.|Create a room and send your friends the link, or enter the code they gave you.|Créez une salle et envoyez le lien à vos amis, ou saisissez le code reçu.|Erstelle einen Raum und schick deinen Freunden den Link, oder gib ihren Code ein.',
- aviso:'Los jugadores de una sala se conectan directamente entre sí, por lo que sus ordenadores ven la dirección IP de los demás. Juega solo con gente que conozcas.|Players in a room connect directly to one another, so they can see each other’s IP address. Only play with people you know.|Les joueurs d’une salle se connectent directement entre eux : leurs ordinateurs voient l’adresse IP des autres. Ne jouez qu’avec des gens que vous connaissez.|Spieler in einem Raum verbinden sich direkt miteinander, ihre Computer sehen also die IP-Adressen der anderen. Spiele nur mit Leuten, die du kennst.',
+ aviso:'Con la conexión directa, los jugadores de la sala se conectan entre sí, por lo que sus ordenadores ven la dirección IP de los demás. Juega solo con gente que conozcas.|With a direct connection, players in a room connect to one another, so they can see each other’s IP address. Only play with people you know.|Les joueurs d’une salle se connectent directement entre eux : leurs ordinateurs voient l’adresse IP des autres. Ne jouez qu’avec des gens que vous connaissez.|Spieler in einem Raum verbinden sich direkt miteinander, ihre Computer sehen also die IP-Adressen der anderen. Spiele nur mit Leuten, die du kennst.',
  noHayWeb:'No encuentro esa sala. Comprueba el código. Si es correcto, puede que una de las dos redes no permita la conexión directa: prueba con otra red.|Couldn’t find that room. Check the code. If it’s right, one of your networks may be blocking direct connections, so try a different one.|Salle introuvable. Vérifiez le code. S’il est correct, l’un des deux réseaux bloque peut-être la connexion directe : essayez-en un autre.|Raum nicht gefunden. Prüfe den Code. Stimmt er, blockiert vielleicht eines der Netze die direkte Verbindung: Versuche ein anderes.',
  sinLineaWeb:'No se puede conectar. Comprueba tu conexión a internet y vuelve a intentarlo.|Can’t connect. Check your internet connection and try again.|Connexion impossible. Vérifiez votre connexion internet et réessayez.|Keine Verbindung. Prüfe deine Internetverbindung und versuche es erneut.',
  musica:'Música|Music|Musique|Musik',musicaT:'Poner o quitar la música|Music on or off|Activer ou couper la musique|Musik ein- oder ausschalten',
@@ -873,18 +875,20 @@ const buena=SITIO?new URL(SITIO).hostname:'',deVieja=!!SITIO&&(location.hostname
 if(SITIO&&location.hostname==buena&&location.protocol=='http:')location.protocol='https:';
 const lee=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 function maleta(){const o=lee(CLAVES[0]),g=lee(CLAVES[1]);if(!o&&!g)return'';const pon=d=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');let t=pon({o,g});if(o&&o.propios){delete o.propios;t=pon({o,g})}return'~'+t}
-function deshaz(t){const{o,g}=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),y=lee(CLAVES[0]),n=y||{},ent=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;
+function deshaz(t){const{o,g}=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),y=lee(CLAVES[0]),n=y||{},ent=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;if(n.traido)return;
  if(o&&typeof o=='object'){if(!y){n.nueve=1;for(const[k,b]of[['coche',9],['cat',2],['tiempo',2],['danos',1],['boxes',1],['vueltas',2],['nivel',2],['parr',2],['pista',25],['sabe',1]])if(ent(o[k],b))n[k]=o[k];for(const k of['sonido','musica','encima'])if(typeof o[k]=='boolean')n[k]=o[k];if(['es','en','fr','de'].includes(o.lengua))n.lengua=o.lengua;if(typeof o.nombre=='string')n.nombre=o.nombre.slice(0,14);if(['sola','carrera','azar','amigos'].includes(o.vista))n.vista=o.vista;if(Array.isArray(o.fav)&&o.fav.length<4&&o.fav.every(v=>ent(v,9)))n.fav=o.fav;}
-  const R=n.rec3={...n.rec3};for(const[k,v]of Object.entries(o.rec3||{}))if(typeof v=='number'&&v>5&&v<3000&&k.length<80&&!(R[k]<=v))R[k]=v}
- if(g&&!n.traido&&!lee(CLAVES[1]))localStorage.setItem(CLAVES[1],JSON.stringify(g));n.traido=1;localStorage.setItem(CLAVES[0],JSON.stringify(n))}
-{const m=location.hash.match(/^(#[A-Za-z0-9]{0,4})~([\w-]+)$/);if(m){if(SITIO&&location.hostname==buena)try{deshaz(m[2])}catch{}history.replaceState(null,'',location.pathname+location.search+(m[1].length>1?m[1]:''))}}
-const CLAVE='rasante-v1';let mem={};try{mem=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
+  const R=n.rec3={...n.rec3};for(const[k,v]of Object.entries(o.rec3||{}))if(typeof v=='number'&&v>25&&v<3000&&/^[a-z]{3,14}-[0-2]$/.test(k)&&!(R[k]<=v))R[k]=v}
+ if(g&&typeof g=='object'&&g.v==1&&!lee(CLAVES[1]))localStorage.setItem(CLAVES[1],JSON.stringify(g));n.traido=1;localStorage.setItem(CLAVES[0],JSON.stringify(n))}
+{const m=location.hash.match(/^(#[A-Za-z0-9]{0,6})~([\w-]+)$/),dela=(()=>{try{const h=new URL(document.referrer).hostname;return h==VIEJA||h=='www.'+buena||h.endsWith('.boxboxgame.workers.dev')}catch{return false}})();if(m){if(SITIO&&location.hostname==buena&&dela)try{deshaz(m[2])}catch{}history.replaceState(null,'',location.pathname+location.search+(m[1].length>1?m[1]:''))}}
+const CLAVE='rasante-v1';let mem={};try{mem=JSON.parse(localStorage.getItem(CLAVE))||{};if(typeof mem!='object'||Array.isArray(mem))mem={};for(const[k,b]of[['coche',9],['cat',2],['danos',1],['vueltas',2],['nivel',2],['boxes',1],['parr',2],['tiempo',2]])if(k in mem&&!(Number.isInteger(mem[k])&&mem[k]>=0&&mem[k]<=b))delete mem[k];const R=mem.rec3;mem.rec3={};if(R&&typeof R=='object')for(const[k,v]of Object.entries(R))if(typeof v=='number'&&v>5&&v<3000&&k.length<80)mem.rec3[k]=v}catch{}
 // --- estadísticas anónimas. Solo en la web: PANEL es la dirección de GoatCounter y, vacía, no se envía nada.
 // Nunca van nombres, códigos de sala ni nombres de circuitos cargados. Si el servicio falla, el juego ni se entera
 const PANEL='https://boxboxgame.goatcounter.com';// de dónde llega: ?de=instagram en el enlace (va antes de #CODIGO) o, si no, la web anterior
 const ORIGEN=(()=>{const d=(new URLSearchParams(location.search).get('de')||'').toLowerCase();if(/^[a-z0-9-]{1,24}$/.test(d))return d;try{const o=new URL(document.referrer).origin;return o==location.origin||new URL(o).hostname==VIEJA?'':o}catch{return''}})();const porEnviar=[];let enviando=deVieja?1:0;
-function apunta(ruta,titulo,siempre=true){if(!PANEL||navigator.globalPrivacyControl)return;porEnviar.push([ruta,titulo,siempre]);if(!enviando)envia()}
-function envia(){const x=porEnviar.shift();enviando=x?setTimeout(envia,450):0;if(!x)return;const[p,t,ns]=x,q=new URLSearchParams({p,t,rnd:Math.random().toString(36).slice(2,7)});if(p!='/')q.set('e','true');if(ORIGEN)q.set('r',ORIGEN);if(ns)q.set('ns','true');if(navigator.webdriver)q.set('b','153');
+// ?pruebas=1 deja de contar este navegador y ?pruebas=0 vuelve a contarlo
+const deVerdad=(()=>{try{const v=new URLSearchParams(location.search).get('pruebas');if(v!=null)v=='0'?localStorage.removeItem('boxbox-pruebas'):localStorage.setItem('boxbox-pruebas','1');if(localStorage.getItem('boxbox-pruebas'))return false}catch{}return!navigator.webdriver&&(location.hostname==buena||deVieja)})();
+function apunta(ruta,titulo,siempre=true){if(!PANEL||!deVerdad||navigator.globalPrivacyControl)return;porEnviar.push([ruta,titulo,siempre]);if(!enviando)envia()}
+function envia(){const x=porEnviar.shift();enviando=x?setTimeout(envia,450):0;if(!x)return;const[p,t,ns]=x,q=new URLSearchParams({p,t,rnd:Math.random().toString(36).slice(2,7)});if(p!='/')q.set('e','true');if(ORIGEN)q.set('r',ORIGEN);if(ns)q.set('ns','true');
  try{fetch(PANEL+'/count?'+q,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,cache:'no-store'}).catch(()=>{})}catch{}}
 // con qué nombre se cuenta cada coche: el primero que tuvo, para que cambiar el visible no parta las cuentas
 const CUENTA={Kestrin:'cierzo',Halvora:'aneto',Brennark:'galena',Ozumi:'orbayo',Veltane:'lebeche',Norrska:'basalto',Aldermoor:'ártica',Marovic:'numancia',Quandor:'solano',Solvenne:'magnolia',Nightjar:'skylark'};
@@ -1407,7 +1411,7 @@ ponTactil(movil);addEventListener('pointerdown',e=>{if(e.pointerType=='touch')po
 document.addEventListener('touchmove',e=>{if(modo!='menu'&&!e.target.closest?.('#caja'))e.preventDefault()},{passive:false});for(const t of['gesturestart','dblclick'])document.addEventListener(t,e=>{if(tactil)e.preventDefault()});
 function apaisar(){if(!tactil||document.fullscreenElement||!document.fullscreenEnabled||window.claude)return;Promise.resolve(document.documentElement.requestFullscreen({navigationUI:'hide'})).catch(()=>{})}
 
-if(deVieja)fetch(SITIO+'/app.webmanifest',{cache:'no-store',signal:AbortSignal.timeout?.(6000)}).then(r=>r.ok?r.json():0).then(j=>{if(j?.short_name!='Boxbox!'||modo!='menu'||sala||espero)throw 0;location.replace(SITIO+'/'+location.search+(/^#[A-Za-z0-9]{4}$/.test(location.hash)?location.hash:'#')+maleta())}).catch(()=>{enviando=0;envia()});
+if(deVieja)fetch(SITIO+'/app.webmanifest',{cache:'no-store',signal:AbortSignal.timeout?.(6000)}).then(r=>r.ok?r.json():0).then(j=>{if(j?.short_name!='Boxbox!'||modo!='menu'||sala||espero)throw 0;location.replace(SITIO+'/'+location.search+(/^#[A-Za-z0-9]{4,6}$/.test(location.hash)?location.hash:'#')+maleta())}).catch(()=>{enviando=0;envia()});
 
 /* ---------- En línea ----------
  Todo viaja en la «presencia» de cada jugador dentro de una sala: siempre el último estado completo, así que perder un envío no importa.
@@ -1432,18 +1436,18 @@ async function conectar(){if(room)return room;const c=window.claude;
  // dentro de claude.ai se usa su canal; en la web, conexión directa entre navegadores (red.js)
  if(c?.use)room=await Promise.race([c.use('room').catch(()=>null),new Promise(r=>setTimeout(r,15000,null))]);else room=await import('./red.js').then(m=>m.abrir()).catch(()=>null);
  room?.onPeers(()=>{if(abierto&&!sala)pintaSala()},()=>{});return room}
-async function entrar(c,nueva){c=c.trim().toLowerCase();if(!/^[a-z0-9]{4}$/.test(c)){nota='noHay';pintaSala();return}nota='conectando';pintaSala();
- try{const x=await room.join('bb-'+c);
+async function entrar(c,nueva){c=c.trim().toLowerCase();if(!nueva&&!(room.web?/^[a-z0-9]{6}$/:/^[a-z0-9]{4}$/).test(c)){nota='noHay';pintaSala();return}nota='conectando';pintaSala();
+ try{const x=await room.join(room.web?nueva?'':c.toUpperCase():'bb-'+c);if(x.codigo)c=x.codigo;
   const t0=ahora(),hay=()=>x.peers().some(p=>p.presence.h);if(nueva)await new Promise(r=>setTimeout(r,300));else while(!hay()&&ahora()-t0<(room.espera||2.5))await new Promise(r=>setTimeout(r,100));if(!nueva)await new Promise(r=>setTimeout(r,400));
   const g=x.peers().filter(p=>p.kind!='agent'),y=g.find(p=>p.sameTab);
-  if(!y)throw 0;if(!nueva&&!g.some(p=>p.presence.h)){x.leave();nota=room.web?'noHayWeb':'noHay';pintaSala();return}
+  if(!y)throw 0;if(!nueva&&!g.some(p=>p.presence.h)){x.leave();nota=room.directo?'noHayWeb':'noHay';pintaSala();return}
   if(g.filter(p=>p.presence.n||p==y).length>MAXJ){x.leave();nota='llena';pintaSala();return}
   sala=x;cod=c.toUpperCase();mi=y.peer;nota='';uCfg=uCar='';jefeDesde=0;lejos=0;ultR={};
   previo={pista:op.pista,cat:op.cat,coche:op.coche,vueltas:op.vueltas,nivel:op.nivel,parr:op.parr,boxes:op.boxes,danos:op.danos,tiempo:op.tiempo};
   x.presence({n:nom(op.nombre),k:op.coche,...(nueva?{h:1,cfg:cfg()}:{})});
   const mal=()=>{if(sala==x)dejar('seCorto')};x.onPeers(e=>{if(sala==x)oir(e)},mal);let q=0;x.onConnection(v=>{clearTimeout(q);if(!v)q=setTimeout(()=>{if(sala==x&&car)decir(tr('sinRed'))},3000)},()=>{});
   if(nueva){anunciar();apunta('salas-creadas','Salas en línea creadas')}pintaSala()}
- catch(e){nota=room.web?'sinLineaWeb':'sinLinea';pintaSala()}}
+ catch(e){nota=!room.web?'sinLinea':e?.message=='none'?'noHay':e?.message=='full'?'llena':room.directo?'sinLineaWeb':'sinServ';pintaSala()}}
 function dejar(n=''){const x=sala;if(!x)return;room?.presence({sala:null}).catch(()=>{});if(modo!='menu'){car=null}sala=null;x.leave().catch(()=>{});nota=n;
  Object.assign(op,previo,{pista:Math.min(previo.pista,PISTAS.length-1)});previo=null;fichas();volver()}
 // llega algo de los demás
@@ -1475,10 +1479,10 @@ function compas(dt){const n=ahora(),d=director();
 const CAJA=[null,'entra','para','sale'],e2=v=>v==null?-1:Math.round(v*100);
 const empacar=a=>[a.n,Math.round(a.x*10),Math.round(a.y*10),Math.round(wrap(a.a)*1000),Math.round(a.vx),Math.round(a.vy),a.prog,CAJA.indexOf(a.box)+(a.frena?4:0)+(a.lluvia?8:0),Math.round(a.gas*1000),Math.round(a.neu*1000),e2(a.morro),e2(a.chasis),a.max,e2(a.ini),e2(a.mejor),e2(a.fin),e2(a.tp||0)];
 const foto=(a,T)=>({r:T,x:a.x,y:a.y,a:a.a,vx:a.vx,vy:a.vy,prog:a.prog});
-function recibir(id,p){if(p.id!=car.id||!num(p.r)||!Array.isArray(p.c)||ultR[id]==p.r)return;ultR[id]=p.r;visto_[id]=ahora();const d=director(),T=ahora()+base;
+function recibir(id,p){if(!p||p.id!=car.id||!num(p.r)||p.r>ahora()-car.t0||p.r<-10||!Array.isArray(p.c)||ultR[id]==p.r)return;ultR[id]=p.r;visto_[id]=ahora();const d=director(),T=ahora()+base;
  // el envío que menos ha tardado es el que mejor dice qué hora es allí
  if(id==d){const o=p.r-ahora();desfase=desfase==null?o:Math.max(desfase-.0005,o)}
- for(const c of p.c.slice(0,20)){if(!Array.isArray(c)||c.length<17||!c.every(num))continue;const a=autos[c[0]];if(!a||a.mio||duenio(a,d)!=id)continue;
+ for(const c of p.c.slice(0,20)){if(!Array.isArray(c)||c.length<17||!c.every(v=>num(v)&&Math.abs(v)<1e7)||Math.hypot(c[4],c[5])>500||Math.abs(c[6])>P.N*30||c[12]<0||c[12]>VUELTAS[op.vueltas])continue;const a=autos[c[0]];if(!a||a.mio||duenio(a,d)!=id)continue;
   const v=x=>x<0?null:x/100;a.red={r:p.r,x:c[1]/10,y:c[2]/10,a:c[3]/1000,vx:c[4],vy:c[5],prog:Math.round(c[6])};a.box=CAJA[c[7]&3];a.frena=!!(c[7]&4);a.lluvia=!!(c[7]&8);a.gas=c[8]/1000;a.neu=c[9]/1000;a.morro=c[10]/100;a.chasis=c[11]/100;a.max=c[12];a.ini=c[13]/100;a.mejor=v(c[14]);a.fin=v(c[15]);a.tp=c[16]/100;
   const q=preve(a,desfase!=null&&d!=mi?ahora()+desfase:T);a.ex=a.x-q.x;a.ey=a.y-q.y;a.ea=wrap(a.a-q.a);if(Math.hypot(a.ex,a.ey)>160)a.ex=a.ey=a.ea=0}}
 // dónde estará ahora el coche según su último envío: sigue la curva de la pista
@@ -1504,16 +1508,17 @@ function pintaSala(){pintaModo();if(pintaRapida())return;if(sala?.rapida){firma=
  if(sala){const t=nodo('h2');const[a,z]=tr('sala','\0').split('\0');t.append(a,nodo('b',cod),z);const u=nodo('ul');
   for(const p of g){const l=nodo('li');l.append(nodo('span',nom(p.presence.n)+(p.peer==mi?` (${tr('tu')})`:'')),nodo('span',[categoria().coches[tope(p.presence.k,9)].n,p.peer==j&&tr('manda'),p.presence.en&&tr('corriendo')].filter(Boolean).join(' · ')));u.append(l)}
   L.replaceChildren(t,u,nodo('p',manda?tr('pasaCodigo'):tr('eligeCoche',nj)),fila(...(room.web?[nodo('button',tr('copiar'),{onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.origin+location.pathname+'#'+cod);b.textContent=tr('copiado')}catch{b.textContent=location.origin+location.pathname+'#'+cod}}})]:[]),nodo('button',tr('salirSala'),{onclick:()=>dejar()})));return}
- const foco=document.activeElement?.id,cv=$('lcod')?.value||'',in1=nodo('input',null,{id:'lnom',maxLength:14,value:op.nombre,autocomplete:'off',oninput:e=>{op.nombre=e.target.value.slice(0,14);guarda()}}),in2=nodo('input',null,{id:'lcod',maxLength:4,value:cv,autocomplete:'off',onkeydown:e=>{if(e.key=='Enter')entrar(in2.value)}});
+ const foco=document.activeElement?.id,cv=$('lcod')?.value||'',in1=nodo('input',null,{id:'lnom',maxLength:14,value:op.nombre,autocomplete:'off',oninput:e=>{op.nombre=e.target.value.slice(0,14);guarda()}}),in2=nodo('input',null,{id:'lcod',maxLength:room?.web?6:4,value:cv,autocomplete:'off',onkeydown:e=>{if(e.key=='Enter')entrar(in2.value)}});
  const l1=nodo('label',tr('nombre')),l2=nodo('label',tr('codigo'));l1.append(in1);l2.append(in2);const no=!room||nota=='conectando',azar=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPQRTUVWXY346789'[Math.floor(Math.random()*28)]).join('');
  const h=[fila(l1,nodo('button',tr('crear'),{id:'lcrea',disabled:no,onclick:()=>entrar(azar(),true)})),fila(l2,nodo('button',tr('entrar'),{id:'lentra',disabled:no,onclick:()=>entrar(in2.value)}))];
  if(nota)h.push(nodo('p',tr(nota),{role:'status'}));
- if(room?.web)h.push(nodo('p',tr('codigoWeb')),nodo('p',tr('aviso')));else if(room){h.push(nodo('h2',tr('abiertas')));if(otras.length){const u=nodo('ul');for(const o of otras){const l=nodo('li');l.append(nodo('span',tr('salaDe',nom(o.n))+` · ${tope(o.j,99)}/${MAXJ}`),nodo('button',tr('entrar'),{disabled:no,onclick:()=>entrar(o.c)}));u.append(l)}h.push(u)}else h.push(nodo('p',tr('ninguna')))}
+ if(nota=='sinServ')h.push(nodo('p',tr('aviso')),fila(nodo('button',tr('directa'),{onclick:async()=>{nota='conectando';pintaSala();const d=await room.directo_().catch(()=>null);if(d)room=d;nota=d?'':'sinLineaWeb';pintaSala()}})));
+ if(room?.web)h.push(nodo('p',tr('codigoWeb')),...room.directo?[nodo('p',tr('aviso'))]:[]);else if(room){h.push(nodo('h2',tr('abiertas')));if(otras.length){const u=nodo('ul');for(const o of otras){const l=nodo('li');l.append(nodo('span',tr('salaDe',nom(o.n))+` · ${tope(o.j,99)}/${MAXJ}`),nodo('button',tr('entrar'),{disabled:no,onclick:()=>entrar(o.c)}));u.append(l)}h.push(u)}else h.push(nodo('p',tr('ninguna')))}
  L.replaceChildren(...h);if(foco=='lnom'||foco=='lcod')$(foco).focus()}
 op.nombre=typeof op.nombre=='string'&&op.nombre||tr('piloto',Math.floor(10+Math.random()*89));
 async function abreAmigos(){if(room)return;nota='conectando';pintaSala();const n=await conectar()?'':window.claude?'sinLinea':'sinLineaWeb';if(nota=='conectando')nota=n;pintaSala()}
 // un enlace con #CODIGO abre el panel con la sala escrita
-if(/^#[A-Za-z0-9]{4}$/.test(location.hash)&&!window.claude)setTimeout(async()=>{ponModo('amigos');await abreAmigos();const i=$('lcod');if(i)i.value=location.hash.slice(1).toUpperCase()});
+if(/^#[A-Za-z0-9]{4,6}$/.test(location.hash)&&!window.claude)setTimeout(async()=>{ponModo('amigos');await abreAmigos();const i=$('lcod');if(i)i.value=location.hash.slice(1).toUpperCase()});
 
 /* ---------- Modo carrera: una temporada por todos los circuitos con un equipo de dos coches ----------
    Se guarda aparte (GIRA) y nunca toca las carreras sueltas ni las de en línea: al salir vuelven los ajustes de antes.
@@ -1585,11 +1590,11 @@ const FUERA=[[10,14],[11,15]]; // su sitio en las temporadas impares y en las pa
 // nombres de pilotos cambiados: las temporadas empezadas los traducen al cargarse
 const ANTES={Quintela:'Dufresne','Valcárcel':'Varga',Tanabe:'Hoshida',Duarte:'Silveira',Salgado:'Chandran',Olmedo:'Kaltenbach',Bastida:'Meng',McCrae:'Dunmore'};
 function sana(o){
- if(!o||o.v!=1)return null;const E=(v,a,b)=>{v=Math.floor(v);if(!(v>=a&&v<=b))throw 0;return v},R=(v,a,b)=>{if(!num(v))throw 0;return clamp(v,a,b)},L=(v,n,f)=>{if(!Array.isArray(v)||v.length!=n)throw 0;return v.map(f)};
+ if(!o||o.v!=1||o.p>3)return null;const E=(v,a,b)=>{v=Math.floor(v);if(!(v>=a&&v<=b))throw 0;return v},R=(v,a,b)=>{if(!num(v))throw 0;return clamp(v,a,b)},L=(v,n,f)=>{if(!Array.isArray(v)||v.length!=n)throw 0;return v.map(f)};
  const vieja=o.p!==3,r=E(o.r,0,ORDEN.length+(vieja?2:0)),g={v:1,p:3,s:E(o.s,0,1e9),cat:E(o.cat,0,CATS.length-1),esc:E(o.esc,0,9),nom:L(o.nom,2,nom),niv:E(o.niv,0,2),temp:E(o.temp,1,999),r,din:E(o.din,0,1e6),coche:L(o.coche,5,v=>E(v,0,TOPE)),hab:L(o.hab,2,h=>L(h,3,v=>E(v,0,TOPE))),quien:E(o.quien,0,1),meta:E(o.meta,0,1),
   riv:L(o.riv,9,q=>({e:E(q.e,0,9),f0:R(q.f0,0,TOPE),f:R(q.f,0,TOPE),h:L(q.h,2,v=>R(v,0,TOPE)),n:L(q.n,2,nom).map(n=>ANTES[n]||n)})),pts:L(o.pts,20,v=>E(v,0,1e4)),vic:L(o.vic,20,v=>E(v,0,99)),res:L(o.res,r,p=>L(p,2,v=>E(v,1,20))),hit:HITOS.map(h=>h[0]).filter(h=>o.hit.includes(h)),racha:E(o.racha,0,1e4),limp:E(o.limp,0,1e5),mapas:ORDEN.filter(p=>o.mapas.includes(p)),pal:(Array.isArray(o.pal)?o.pal:[]).slice(-30).map(p=>L(p,3,v=>E(v,1,999)))};
  if(vieja&&o.p!==2)reparteDeNuevo(g);if(vieja){const x=FUERA[1-g.temp%2];g.res=g.res.filter((_,i)=>!x.includes(i));g.r=g.res.length}if(new Set([g.esc,...g.riv.map(q=>q.e)]).size!=10)throw 0;return g}
-try{gira=sana(JSON.parse(localStorage.getItem(GIRA)))}catch{}
+{let g=null;try{g=localStorage.getItem(GIRA);gira=sana(JSON.parse(g))}catch{}if(g&&!gira)try{localStorage.setItem(GIRA+'-copia',g)}catch{}}
 
 /* pantallas */
 const boton=(x,f,o={})=>nodo('button',x,{onclick:f,...o}),secc=(t,...h)=>{const s=nodo('section');if(t)s.append(nodo('h2',t));s.append(...h);return s};
@@ -1719,11 +1724,11 @@ op.cat=clamp(op.cat|0,0,CATS.length-1);op.coche=clamp(op.coche|0,0,9);op.parr=cl
    else if(lista<0&&t-desde>8500){op.pista=-1-lista;lista=null;desde=t;funde();deprisa=false;elegirPista();deprisa=true;$('circuitos').classList.add('entra');fichas();menuPinta();setTimeout(()=>$('circuitos').classList.remove('entra'),900)}};
   requestAnimationFrame(mide);EV.forEach(e=>addEventListener(e,para,true));$('menu').addEventListener('pointermove',para)}}
 // primero sale el menú; el paisaje se dibuja en cuanto hay letras y aparece poco a poco
-$('pista').classList.add('vacia');sinDibujo=true;deprisa=false;elegirPista();sinDibujo=false;deprisa=true;menuPinta();if(!MODOS.some(m=>m[0]==op.vista)||!hayModo(op.vista))op.vista='sola';if(/^#[A-Za-z0-9]{4}$/.test(location.hash)&&op.vista=='carrera')op.vista='sola';{const v=op.vista;op.vista='';ponModo(v)}
+$('pista').classList.add('vacia');sinDibujo=true;deprisa=false;elegirPista();sinDibujo=false;deprisa=true;menuPinta();if(!MODOS.some(m=>m[0]==op.vista)||!hayModo(op.vista))op.vista='sola';if(/^#[A-Za-z0-9]{4,6}$/.test(location.hash)&&op.vista=='carrera')op.vista='sola';{const v=op.vista;op.vista='';ponModo(v)}
 if(!P.fondo){const de=P;Promise.race([letras,new Promise(s=>setTimeout(s,900))]).then(()=>{if(P!=de||P.fondo)return;letras.tarde=!letras.ya;prepara(P,16,()=>{muestra();talla()})})}
 pintar(true);requestAnimationFrame(bucle);
 apunta('/','Visitas al juego',false);
-window.boxbox={get clima(){return clima},agua,lluvia,rotuloClima,prepara,paisajeG,ponModo,get espero(){return espero},buscaRapida,get gira(){return gira},abreGira,nuevaGira,ajustaGira,cierraCarrera,parrillaGira,objetivos,clasiP,clasiE,reparte,otraTemporada,correGira,codigoGira,traeGira,pintaGira,otraG:g=>gira=g,motor,golpe,get mus(){return mus},get au(){return au},quiere,get car(){return car},get sala(){return sala},get mi(){return mi},director,remoto,get cam(){return cam},get autos(){return autos},get yo(){return yo},get P(){return P},get modo(){return modo},get reloj(){return reloj},set modo(m){modo=m},op,paso,tec,CATS,PISTAS,TEXTOS,elegirPista,salir};
+if(!SITIO||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.boxbox={get clima(){return clima},agua,lluvia,rotuloClima,prepara,paisajeG,ponModo,get espero(){return espero},buscaRapida,get gira(){return gira},abreGira,nuevaGira,ajustaGira,cierraCarrera,parrillaGira,objetivos,clasiP,clasiE,reparte,otraTemporada,correGira,codigoGira,traeGira,pintaGira,otraG:g=>gira=g,motor,golpe,get mus(){return mus},get au(){return au},quiere,get car(){return car},get sala(){return sala},get mi(){return mi},director,remoto,get cam(){return cam},get autos(){return autos},get yo(){return yo},get P(){return P},get modo(){return modo},get reloj(){return reloj},set modo(m){modo=m},op,paso,tec,CATS,PISTAS,TEXTOS,elegirPista,salir};
 }
 </script>
 </body>
