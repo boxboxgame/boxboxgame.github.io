@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UD5nzmP9NSSilECtOg5SEfIHdMsoKNhZajku7yMoBOU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1NuNjYveRGxHUIzhY5Ig/d1PiAvlLW6Su4JmvWol/Z0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Boxbox! The Game | Free top-down racing</title>
 <meta name="description" content="Boxbox! The Game is a free top-down racing game for your browser. 33 tracks, 20 cars, pit stops, damage and online rooms to race your friends.">
 <link rel="canonical" href="https://boxboxthegame.com/">
@@ -265,7 +265,7 @@ const TEXTOS={
  siguenos:'Síguenos en {0}|Follow us on {0}|Suivez-nous sur {0}|Folge uns auf {0}|Seguici su {0}',
  zonas:'Zonas|Regions|Régions|Regionen|Zone',eu:'Europa|Europe|Europe|Europa|Europa',am:'América|Americas|Amériques|Amerika|Americhe',as:'Asia y Pacífico|Asia-Pacific|Asie-Pacifique|Asien-Pazifik|Asia e Pacifico',otros:'Otros|Others|Autres|Weitere|Altri',
  tuMejor:'Tu mejor vuelta: {0}|Your best lap: {0}|Votre meilleur tour : {0}|Deine beste Runde: {0}|Il tuo miglior giro: {0}',
- recMun:'Récord mundial: {0}|World record: {0}|Record du monde : {0}|Weltrekord: {0}|Record mondiale: {0}',recNadie:'aún sin marcar|not set yet|à établir|noch offen|ancora da stabilire',
+ recMun:'Récord mundial: {0}|World record: {0}|Record du monde : {0}|Weltrekord: {0}|Record mondiale: {0}',recNadie:'sé el primero|be the first|à vous de jouer|hol ihn dir|prova a prenderlo',
  batew:'¡Récord mundial!|World record!|Record du monde !|Weltrekord!|Record mondiale!',baten:'¡Récord de {0}!|National record: {0}!|Record national : {0} !|Landesrekord: {0}!|Record nazionale ({0})!',batem:'¡Récord del mes!|Record of the month!|Record du mois !|Rekord des Monats!|Record del mese!',bates:'¡Récord de la semana!|Record of the week!|Record de la semaine !|Rekord der Woche!|Record della settimana!',
  cercaw:'A {0} s del récord mundial|{0} s off the world record|À {0} s du record du monde|{0} s hinter dem Weltrekord|A {0} s dal record mondiale',cercan:'A {0} s del récord de {1}|{0} s off the national record ({1})|À {0} s du record national ({1})|{0} s hinter dem Landesrekord ({1})|A {0} s dal record nazionale ({1})',cercam:'A {0} s del récord del mes|{0} s off the record of the month|À {0} s du record du mois|{0} s hinter dem Rekord des Monats|A {0} s dal record del mese',cercas:'A {0} s del récord de la semana|{0} s off the record of the week|À {0} s du record de la semaine|{0} s hinter dem Rekord der Woche|A {0} s dal record della settimana',
 
@@ -1336,7 +1336,7 @@ function vueltaRec(tv){const v=REC.vta,aqui=Math.round(yo.x)+','+Math.round(yo.y
 const paisRec=c=>{try{return new Intl.DisplayNames([op.idioma],{type:'region'}).of(c)}catch{return c}};
 async function llegaRec(){const b=REC.buena,pase=REC.pase,k=P.id+'-'+op.cat,cls=op.cat,track=P.id;REC.vta=null;if(!b||!pase)return;const ms=Math.round(b.tv*1000);let q=await pideRec('/'+track+'/'+cls);if(!q||REC.pase!=pase)return;
  const L=['w','n','m','s'],vale=x=>x!='n'||/^[A-Z]{2}$/.test(q.country||''),pais=()=>paisRec(q.country);let msj=null;
- if(L.some(x=>vale(x)&&!(q[x]<=ms&&esMs(q[x])))){const t=(await pase)?.token,e=t&&await pideRec('',{method:'POST',body:JSON.stringify({track,cls,ms,token:t,trace:b.p.join(';')})});if(!e||!e.ok)return;q=e;const ba=L.filter(x=>vale(x)&&(e.beaten||[]).includes(x));if(ba.length){msj=ba.map(x=>[tr('bate'+x,pais()),true]);if(ba[0]=='w'&&REC.w)REC.w[k]=ms}}
+ if(L.some(x=>vale(x)&&!(q[x]<=ms&&esMs(q[x])))){const t=(await pase)?.token,e=t&&await pideRec('',{method:'POST',body:JSON.stringify({track,cls,ms,token:t,trace:b.p.join(';')})});apunta(e?.ok?'records/aceptados':e?'records/rechazados':'records/sin-respuesta',e?.ok?'Récords aceptados':e?'Récords rechazados':'Récords sin respuesta');if(!e||!e.ok)return;q=e;const ba=L.filter(x=>vale(x)&&(e.beaten||[]).includes(x));if(ba.length){msj=ba.map(x=>[tr('bate'+x,pais()),true]);if(ba[0]=='w'&&REC.w)REC.w[k]=ms}}
  if(!msj){const c=L.filter(x=>vale(x)&&esMs(q[x])&&q[x]<=ms);if(!c.length)return;const x=c[Math.floor(Math.random()*c.length)],d=(ms-q[x])/1000;msj=[[tr('cerca'+x,coma(d.toFixed(d<.095?2:1)),pais()),false]]}
  if(REC.pase!=pase)return;REC.msj=msj;if(modo!='menu'&&yo.fin!=null&&!$('podio').hidden)podio()}
 function traducir(){rotula();$('modos').setAttribute('aria-label',tr('modosT'));pintaGira();document.documentElement.lang=op.idioma;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll('[data-tt]').forEach(e=>e.title=tr(e.dataset.tt));firma='';pintaSala();
