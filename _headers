@@ -4,6 +4,10 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /index.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/legal
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/legal.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /red.js
   Cache-Control: public, max-age=0, must-revalidate
 /*
