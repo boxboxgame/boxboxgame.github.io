@@ -10,7 +10,7 @@
     for (const a of document.querySelectorAll('article')) a.hidden = a.id !== 'doc-' + idioma + '-' + doc;
     for (const a of document.querySelectorAll('#docs a')) { if (a.hash === '#' + idioma + '-' + doc) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
     for (const a of document.querySelectorAll('#lenguas a')) { a.hash = a.lang + '-' + doc; if (a.lang === idioma) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
-    document.title = $('article:not([hidden]) h1').textContent + ' | Pippin the Company';
+    document.title = $('article:not([hidden]) h1').textContent + ' | The Pippin Company';
     scrollTo(0, 0);
   };
   // abierta encima del juego (con una sala en marcha): volver solo cierra la capa
