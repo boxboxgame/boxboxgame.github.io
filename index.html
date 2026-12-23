@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HGAAVKNhouR5DMPkz6DUxvWo7m8gSauPxAbN9KFuSrs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-18ejmAZx/YF5dVSbG+shFjxSg/7gG2Hqkrp5xWnIdHE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boxboxthegame.com https://boxboxgame.goatcounter.com wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Boxbox! The Game | Free top-down racing</title>
 <meta name="description" content="Boxbox! The Game is a free top-down racing game for your browser. 33 tracks, 20 cars, pit stops, damage and online rooms to race your friends.">
 <link rel="canonical" href="https://boxboxthegame.com/">
@@ -1378,7 +1378,7 @@ const dibMandos=()=>{const li=(k,t)=>`<li><svg viewBox="0 0 20 20" aria-hidden="
 const ponTeclas=si=>{const e=$('teclas');if(si)e.innerHTML=dibMandos();e.hidden=!si};
 let recAntes=null;
 function salir(){ // empieza la carrera
- turno++;if(!P.fondo)muestra();$('funde').hidden=true;
+ turno++;if(!P.fondo?.isConnected)muestra();$('funde').hidden=true;
  sonar();au?.x.resume();sueltaTodo();document.activeElement?.blur();window.focus();
  $('app').classList.add('corre');$('caja').hidden=true;$('aviso').hidden=true;modo='sale';cuenta=3.2;vivas=0;reloj=0;colocar(true);cam={x:yo.x,y:yo.y};[...$('luces').children].forEach(l=>l.className='');$('luces').hidden=false;ensena=true;recAntes=op.rec3[P.id+'-'+op.cat]??null;ponTeclas(!tactil&&!op.sabe);miraGiro();talla();hud();apuntaSalida();saleRec();
 }
